@@ -33,12 +33,12 @@ export default async function AtsAppLayout({ children }: LayoutProps<"/ats">) {
             <span className="block text-[10px] font-semibold tracking-[0.22em] text-brand uppercase">Talent</span>
           </span>
         </Link>
-        <nav aria-label="ATS" className="md:mt-6">
+        <nav aria-label="ATS" className="min-w-0 flex-1 overflow-x-auto max-md:[scrollbar-width:none] md:mt-6 md:flex-none md:overflow-visible">
           <Suspense fallback={<NavLinks />}>
             <SideNav />
           </Suspense>
         </nav>
-        <div className="ml-auto md:mt-auto md:ml-0 md:border-t md:border-line md:pt-4">
+        <div className="ml-auto shrink-0 md:mt-auto md:ml-0 md:border-t md:border-line md:pt-4">
           <Suspense fallback={<Skeleton className="h-9 w-40" />}>
             <UserMenu />
           </Suspense>

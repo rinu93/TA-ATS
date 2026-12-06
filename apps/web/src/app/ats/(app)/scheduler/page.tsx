@@ -101,7 +101,7 @@ async function Scheduler({ searchParams }: Pick<PageProps<"/ats/scheduler">, "se
         <Stat label="No-show rate · 30 days" value={stats.noShowRate === null ? "—" : `${stats.noShowRate}%`} />
       </dl>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[24rem_minmax(0,1fr)]">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[24rem_minmax(0,1fr)]">
         <Card
           title="Scheduling queue"
           actions={<Badge className="bg-brand-soft text-brand">{home.queue.length} open</Badge>}
@@ -191,7 +191,7 @@ async function Scheduler({ searchParams }: Pick<PageProps<"/ats/scheduler">, "se
         </Card>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2 xl:grid-cols-3">
         <Card
           title={
             <span className="flex items-center gap-2">
@@ -257,9 +257,12 @@ async function Scheduler({ searchParams }: Pick<PageProps<"/ats/scheduler">, "se
           )}
         </Card>
 
-        <Card title="Interviewer load · this week">
+        <Card title={`Interviewer load · ${home.loadWeek.next ? "next week" : "this week"}`}>
+          <p className="-mt-1 mb-3 text-xs text-muted">
+            {dayLabel(home.loadWeek.monday)} to {dayLabel(addDays(home.loadWeek.monday, 6))}
+          </p>
           {home.load.length === 0 ? (
-            <EmptyState title="No interviews booked this week" />
+            <EmptyState title={`No interviews booked ${home.loadWeek.next ? "next" : "this"} week`} />
           ) : (
             <ul className="space-y-2.5">
               {home.load.map((p) => (

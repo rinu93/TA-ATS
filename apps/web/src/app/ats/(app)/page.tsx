@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { InterviewerHome } from "@/components/ats/interviewer-home";
 import { Card, EmptyState, PageHeader, PageSkeleton } from "@/components/ats/ui";
 import { getStaff } from "@/lib/ats/auth";
 import { TatBadge, TatTrack, tatSummary } from "@/components/ats/tat";
 import { getDashboard, listRequisitions, myPendingSignoffs } from "@/lib/ats/data";
+import { getMyInterviews } from "@/lib/ats/scheduler";
 import { ago } from "@/lib/ats/format";
 import { APPLICATION_STATUS_LABELS, type ApplicationStatus } from "@/lib/ats/types";
 
@@ -32,8 +34,12 @@ async function Forbidden({ searchParams }: Pick<PageProps<"/ats">, "searchParams
 }
 
 async function Dashboard() {
-  const [staff, data, reqs, signoffs] = await Promise.all([
-    getStaff(),
+  const staff = await getStaff();
+  // Interviewers get their own home: their panels, not recruiting metrics.
+  if (staff.role === "interviewer") {
+    return <InterviewerHome me={staff.id} firstName={staff.full_name.split(" ")[0]} data={await getMyInterviews()} />;
+  }
+  const [data, reqs, signoffs] = await Promise.all([
     getDashboard(),
     listRequisitions(),
     myPendingSignoffs(),
@@ -118,7 +124,7 @@ async function Dashboard() {
         ))}
       </dl>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <Card
           title={
             <span className="flex items-center gap-2">
