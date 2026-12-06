@@ -1,6 +1,6 @@
 "use client";
 
-import { BriefcaseBusiness, ClipboardCheck, LayoutDashboard, Settings, Users } from "lucide-react";
+import { BriefcaseBusiness, CalendarClock, ClipboardCheck, LayoutDashboard, Settings, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -11,6 +11,7 @@ export const ATS_NAV = [
   { href: "/ats/requisitions", label: "Requisitions", icon: ClipboardCheck },
   { href: "/ats/jobs", label: "Jobs", icon: BriefcaseBusiness },
   { href: "/ats/candidates", label: "Candidates", icon: Users },
+  { href: "/ats/scheduler", label: "Scheduler", icon: CalendarClock },
   { href: "/ats/settings", label: "Settings", icon: Settings },
 ] as const;
 

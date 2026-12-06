@@ -66,6 +66,10 @@ class ContentBundle(StrictModel):
         forms = {f.slug for f in self.ats.application_forms}
         job_fields = self.ats.fields_for(FieldEntity.JOB)
 
+        for room in self.ats.scheduling.rooms:
+            if room.location not in locations:
+                problems.append(f"room {room.slug!r}: unknown location {room.location!r}")
+
         for t in self.testimonials:
             if t.location and t.location not in locations:
                 problems.append(

@@ -47,6 +47,28 @@ def test_sample_content_is_valid(content: ContentBundle) -> None:
             "only one location can be the headquarters",
         ),
         (lambda r: r["company"].update(colour="red"), "Extra inputs are not permitted"),
+        (
+            lambda r: r["ats"]["scheduling"]["rooms"][0].update(location="mars"),
+            "room 'kodaikanal': unknown location 'mars'",
+        ),
+        (
+            lambda r: r["ats"]["scheduling"]["rooms"].append(
+                dict(r["ats"]["scheduling"]["rooms"][0])
+            ),
+            "duplicate room slugs: kodaikanal",
+        ),
+        (
+            lambda r: r["ats"]["scheduling"].update(day_start="19:00"),
+            "day_end must be after day_start",
+        ),
+        (
+            lambda r: r["ats"]["scheduling"].update(work_days=[1, 8]),
+            "work_days must be ISO weekdays",
+        ),
+        (
+            lambda r: r["ats"]["scheduling"].update(timezone="Mars/Olympus"),
+            "unknown timezone 'Mars/Olympus'",
+        ),
     ],
 )
 def test_cross_reference_errors(

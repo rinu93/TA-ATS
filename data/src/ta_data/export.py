@@ -209,6 +209,38 @@ def rejection_reason_rows(c: ContentBundle) -> list[dict[str, Any]]:
     ]
 
 
+def scheduling_settings_row(c: ContentBundle) -> dict[str, Any]:
+    sc = c.ats.scheduling
+    return {
+        "id": True,
+        "timezone": sc.timezone,
+        "work_days": sc.work_days,
+        "day_start": sc.day_start,
+        "day_end": sc.day_end,
+        "slot_step_minutes": sc.slot_step_minutes,
+        "buffer_minutes": sc.buffer_minutes,
+        "max_per_interviewer_per_day": sc.max_per_interviewer_per_day,
+        "min_notice_hours": sc.min_notice_hours,
+        "self_schedule_hold_hours": sc.self_schedule_hold_hours,
+    }
+
+
+def room_rows(c: ContentBundle) -> list[dict[str, Any]]:
+    return [
+        {
+            "id": stable_id("interview_room", r.slug),
+            "location_id": stable_id("location", r.location),
+            "slug": r.slug,
+            "name": r.name,
+            "floor": r.floor,
+            "seats": r.seats,
+            "has_screen": r.has_screen,
+            "position": _pos(i),
+        }
+        for i, r in enumerate(c.ats.scheduling.rooms)
+    ]
+
+
 def job_rows(c: ContentBundle) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     jobs, links = [], []
     for j in c.jobs:
@@ -375,6 +407,10 @@ def sql_literal(value: Any, column: str = "") -> str:
         return f"'{value}'"
     if isinstance(value, dt.datetime):
         return f"'{_jsonable(value)}'"
+    if isinstance(value, dt.time):
+        return f"'{value.isoformat()}'"
+    if isinstance(value, list) and all(type(v) is int for v in value):
+        return "'{" + ",".join(str(v) for v in value) + "}'"
     if isinstance(value, dt.date):
         return f"'{value.isoformat()}'"
     if isinstance(value, str):
@@ -448,6 +484,8 @@ def build_seed_sql(c: ContentBundle) -> str:
         parts.append(f"delete from public.job_locations where job_id in ({job_ids});\n")
     parts += [
         upsert_sql("job_locations", job_locations, conflict=("job_id", "location_id")),
+        upsert_sql("scheduling_settings", [scheduling_settings_row(c)]),
+        upsert_sql("interview_rooms", room_rows(c)),
         "commit;\n",
     ]
     return "\n".join(parts)

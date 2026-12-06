@@ -5,8 +5,10 @@ as data, not in code."""
 
 from __future__ import annotations
 
+import datetime as dt
 from enum import StrEnum
 from typing import Literal
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import Field, field_validator, model_validator
 
@@ -183,6 +185,47 @@ class RejectionReason(StrictModel):
 
 
 # ---------------------------------------------------------------------------
+# Scheduling: working hours, buffers, limits and interview rooms
+# ---------------------------------------------------------------------------
+class InterviewRoom(StrictModel):
+    slug: Slug
+    name: ShortStr
+    location: Slug
+    floor: str | None = Field(default=None, max_length=40)
+    seats: int = Field(default=4, ge=1, le=100)
+    has_screen: bool = False
+
+
+class SchedulingConfig(StrictModel):
+    timezone: str = "Asia/Kolkata"
+    # ISO weekdays: 1 = Monday ... 7 = Sunday.
+    work_days: list[int] = Field(default_factory=lambda: [1, 2, 3, 4, 5], min_length=1)
+    day_start: dt.time = dt.time(10, 0)
+    day_end: dt.time = dt.time(18, 0)
+    slot_step_minutes: int = Field(default=30, ge=15, le=120)
+    buffer_minutes: int = Field(default=15, ge=0, le=120)
+    max_per_interviewer_per_day: int = Field(default=3, ge=1, le=12)
+    min_notice_hours: int = Field(default=4, ge=0, le=168)
+    self_schedule_hold_hours: int = Field(default=48, ge=1, le=336)
+    rooms: list[InterviewRoom] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _checks(self) -> SchedulingConfig:
+        if any(d not in range(1, 8) for d in self.work_days):
+            raise ValueError("work_days must be ISO weekdays 1 (Monday) to 7 (Sunday)")
+        if len(set(self.work_days)) != len(self.work_days):
+            raise ValueError("work_days must not repeat")
+        if self.day_end <= self.day_start:
+            raise ValueError("day_end must be after day_start")
+        try:
+            ZoneInfo(self.timezone)
+        except (ZoneInfoNotFoundError, ValueError) as exc:
+            raise ValueError(f"unknown timezone {self.timezone!r}") from exc
+        _assert_unique([r.slug for r in self.rooms], "room slugs")
+        return self
+
+
+# ---------------------------------------------------------------------------
 # Whole ATS configuration
 # ---------------------------------------------------------------------------
 def _assert_unique(items: list[str], what: str) -> None:
@@ -201,6 +244,7 @@ class AtsConfig(StrictModel):
     custom_fields: list[CustomFieldDefinition] = Field(default_factory=list)
     application_forms: list[ApplicationForm] = Field(min_length=1)
     rejection_reasons: list[RejectionReason] = Field(default_factory=list)
+    scheduling: SchedulingConfig = Field(default_factory=SchedulingConfig)
 
     @model_validator(mode="after")
     def _cross_checks(self) -> AtsConfig:

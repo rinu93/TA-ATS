@@ -656,3 +656,436 @@ def test_requisition_tables_are_staff_only(conn: psycopg.Connection[Any]) -> Non
             "insert into requisition_kickoffs (job_id) values (%s)",
             (_job("finance-analyst-fpa"),),
         )
+
+
+# ---------------------------------------------------------------------------
+# Scheduler
+# ---------------------------------------------------------------------------
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+
+
+def _profile(conn: psycopg.Connection[Any], role: str, name: str | None = None) -> uuid.UUID:
+    """Create a staff member without switching to them (run as the owner)."""
+    uid = uuid.uuid4()
+    conn.execute("insert into auth.users (id, email) values (%s, %s)", (uid, f"{uid}@x.test"))
+    conn.execute(
+        "insert into public.profiles (id, email, full_name, role) values (%s, %s, %s, %s)",
+        (uid, f"{uid}@x.test", name or f"Test {role}", role),
+    )
+    return uid
+
+
+def _act_as(conn: psycopg.Connection[Any], uid: uuid.UUID | None) -> None:
+    """Switch to a staff member (or back to the owner with None)."""
+    if uid is None:
+        conn.execute("reset role")
+        return
+    conn.execute("set local role authenticated")
+    conn.execute("select set_config('request.jwt.claim.sub', %s, true)", (str(uid),))
+
+
+def _workday(days_ahead: int = 3) -> dt.date:
+    """A Monday-to-Friday date at least `days_ahead` days from today (IST)."""
+    d = dt.datetime.now(IST).date() + dt.timedelta(days=days_ahead)
+    while d.isoweekday() > 5:
+        d += dt.timedelta(days=1)
+    return d
+
+
+def _at(day: dt.date, hour: int, minute: int = 0) -> dt.datetime:
+    return dt.datetime(day.year, day.month, day.day, hour, minute, tzinfo=IST)
+
+
+def _interview_app(conn: psycopg.Connection[Any], email: str = "ada@example.com") -> uuid.UUID:
+    """An application at TA Interview, created as the owner."""
+    app_id = submit(
+        conn,
+        candidate={
+            "first_name": "Ada",
+            "last_name": "Lovelace",
+            "email": email,
+            "location": "Chennai",
+        },
+    )
+    conn.execute(
+        "update public.applications set current_stage_id = %s where id = %s",
+        (_stage("ta-interview"), app_id),
+    )
+    return app_id
+
+
+def _panel(*people: uuid.UUID, optional: tuple[uuid.UUID, ...] = ()) -> Jsonb:
+    return Jsonb(
+        [{"profile_id": str(p), "is_required": True} for p in people]
+        + [{"profile_id": str(p), "is_required": False} for p in optional]
+    )
+
+
+def _book(
+    conn: psycopg.Connection[Any],
+    app_id: uuid.UUID,
+    panel: Jsonb,
+    start: dt.datetime | None,
+    *,
+    mode: str = "f2f",
+    minutes: int = 60,
+    slots: list[dt.datetime] | None = None,
+    room: uuid.UUID | None = None,
+) -> uuid.UUID:
+    row = conn.execute(
+        """select public.schedule_interview(
+             p_application_id => %s, p_mode => %s, p_duration_minutes => %s, p_panel => %s,
+             p_starts_at => %s, p_offered_slots => %s, p_room_id => %s)""",
+        (app_id, mode, minutes, panel, start, slots, room),
+    ).fetchone()
+    assert row is not None
+    return row[0]
+
+
+@pytest.fixture
+def team(conn: psycopg.Connection[Any]) -> dict[str, uuid.UUID]:
+    return {
+        "scheduler": _profile(conn, "scheduler", "Leena Scheduler"),
+        "imran": _profile(conn, "hiring_manager", "Imran Sheikh"),
+        "arjun": _profile(conn, "interviewer", "Arjun Kumar"),
+        "sana": _profile(conn, "interviewer", "Sana Mirza"),
+    }
+
+
+def test_scheduler_books_f2f_interview_in_smallest_free_room(
+    conn: psycopg.Connection[Any], team: dict[str, uuid.UUID]
+) -> None:
+    app_id = _interview_app(conn)
+    day = _workday()
+    _act_as(conn, team["scheduler"])
+    iid = _book(conn, app_id, _panel(team["imran"], team["arjun"]), _at(day, 11))
+    row = conn.execute(
+        """select i.status, r.slug, i.ends_at - i.starts_at, a.interview_mode, l.slug
+             from public.interviews i
+             join public.applications a on a.id = i.application_id
+             left join public.interview_rooms r on r.id = i.room_id
+             left join public.locations l on l.id = i.location_id
+            where i.id = %s""",
+        (iid,),
+    ).fetchone()
+    assert row == ("scheduled", "munnar", dt.timedelta(hours=1), "f2f", "chennai")
+    panel = conn.execute(
+        "select count(*) from public.interview_panelists where interview_id = %s", (iid,)
+    ).fetchone()
+    assert panel == (2,)
+
+
+def test_second_interview_at_same_stage_is_refused(
+    conn: psycopg.Connection[Any], team: dict[str, uuid.UUID]
+) -> None:
+    app_id = _interview_app(conn)
+    day = _workday()
+    _act_as(conn, team["scheduler"])
+    _book(conn, app_id, _panel(team["imran"]), _at(day, 11), mode="virtual")
+    with pytest.raises(psycopg.errors.UniqueViolation, match="Reschedule it instead"):
+        _book(conn, app_id, _panel(team["arjun"]), _at(day, 15), mode="virtual")
+
+
+def test_required_interviewer_must_be_free_with_buffer(
+    conn: psycopg.Connection[Any], team: dict[str, uuid.UUID]
+) -> None:
+    a1 = _interview_app(conn, "one@example.com")
+    a2 = _interview_app(conn, "two@example.com")
+    a3 = _interview_app(conn, "three@example.com")
+    day = _workday()
+    _act_as(conn, team["scheduler"])
+    _book(conn, a1, _panel(team["imran"]), _at(day, 11), mode="virtual")  # 11:00-12:00
+    # Overlap, then inside the 15 minute buffer: refused.
+    for start in (_at(day, 11, 30), _at(day, 12, 10)):
+        with pytest.raises(psycopg.errors.CheckViolation, match="busy"), conn.transaction():
+            _book(conn, a2, _panel(team["imran"]), start, mode="virtual")
+    # An optional interviewer who is busy doesn't block the booking.
+    _book(conn, a2, _panel(team["arjun"], optional=(team["imran"],)), _at(day, 11), mode="virtual")
+    # After the buffer: fine.
+    _book(conn, a3, _panel(team["imran"]), _at(day, 12, 15), mode="virtual")
+
+
+def test_room_cannot_be_double_booked(
+    conn: psycopg.Connection[Any], team: dict[str, uuid.UUID]
+) -> None:
+    a1 = _interview_app(conn, "one@example.com")
+    a2 = _interview_app(conn, "two@example.com")
+    day = _workday()
+    room = stable_id("interview_room", "kodaikanal")
+    _act_as(conn, team["scheduler"])
+    _book(conn, a1, _panel(team["imran"]), _at(day, 14), room=room)
+    with pytest.raises(psycopg.errors.CheckViolation, match="already booked"), conn.transaction():
+        _book(conn, a2, _panel(team["arjun"]), _at(day, 14, 30), room=room)
+    # Without a named room, the next free one is chosen instead.
+    iid = _book(conn, a2, _panel(team["arjun"]), _at(day, 14, 30))
+    picked = conn.execute(
+        "select r.slug from public.interviews i join public.interview_rooms r on r.id = i.room_id"
+        " where i.id = %s",
+        (iid,),
+    ).fetchone()
+    assert picked == ("munnar",)
+
+
+def test_daily_limit_hours_weekends_and_notice(
+    conn: psycopg.Connection[Any], team: dict[str, uuid.UUID]
+) -> None:
+    conn.execute("update public.scheduling_settings set max_per_interviewer_per_day = 1")
+    a1 = _interview_app(conn, "one@example.com")
+    a2 = _interview_app(conn, "two@example.com")
+    day = _workday()
+    saturday = day + dt.timedelta(days=(6 - day.isoweekday()) % 7)
+    _act_as(conn, team["scheduler"])
+    _book(conn, a1, _panel(team["imran"]), _at(day, 10), mode="virtual")
+    with pytest.raises(psycopg.errors.CheckViolation, match="daily limit"), conn.transaction():
+        _book(conn, a2, _panel(team["imran"]), _at(day, 16), mode="virtual")
+    for start in (
+        _at(day, 9),  # before hours
+        _at(day, 17, 30),  # runs past 18:00
+        _at(saturday, 11),  # weekend
+        dt.datetime.now(IST) + dt.timedelta(hours=1),  # too soon
+    ):
+        with (
+            pytest.raises(psycopg.errors.CheckViolation, match="working hours"),
+            conn.transaction(),
+        ):
+            _book(conn, a2, _panel(team["arjun"]), start, mode="virtual")
+
+
+def test_time_away_blocks_booking_and_suggestions(
+    conn: psycopg.Connection[Any], team: dict[str, uuid.UUID]
+) -> None:
+    app_id = _interview_app(conn)
+    day = _workday()
+    _act_as(conn, team["imran"])
+    conn.execute(
+        "insert into public.staff_time_away (starts_at, ends_at, reason) values (%s, %s, 'Leave')",
+        (_at(day, 0), _at(day, 23, 59)),
+    )
+    _act_as(conn, team["scheduler"])
+    with pytest.raises(psycopg.errors.CheckViolation, match="away"), conn.transaction():
+        _book(conn, app_id, _panel(team["imran"]), _at(day, 11), mode="virtual")
+    slots = conn.execute(
+        "select starts_at from public.suggest_interview_slots(%s, 60, p_from => %s, p_days => 1)",
+        ([team["imran"]], day),
+    ).fetchall()
+    assert slots == []
+    slots = conn.execute(
+        "select starts_at from public.suggest_interview_slots(%s, 60, p_from => %s, p_days => 1)",
+        ([team["arjun"]], day),
+    ).fetchall()
+    # 10:00 to 17:00 every 30 minutes.
+    assert [s[0].astimezone(IST).strftime("%H:%M") for s in slots][:3] == [
+        "10:00",
+        "10:30",
+        "11:00",
+    ]
+    assert len(slots) == 15
+
+
+def test_suggestions_skip_busy_people_and_pick_rooms(
+    conn: psycopg.Connection[Any], team: dict[str, uuid.UUID]
+) -> None:
+    a1 = _interview_app(conn, "one@example.com")
+    day = _workday()
+    _act_as(conn, team["scheduler"])
+    _book(conn, a1, _panel(team["imran"]), _at(day, 11), mode="virtual")
+    rows = conn.execute(
+        """select starts_at, room_name, panel_load from public.suggest_interview_slots(
+             %s, 60, p_location_id => %s, p_need_screen => true, p_from => %s, p_days => 1)""",
+        ([team["imran"]], stable_id("location", "chennai"), day),
+    ).fetchall()
+    times = [r[0].astimezone(IST).strftime("%H:%M") for r in rows]
+    # 11:00-12:00 is booked; with the 15 minute buffer 10:00-12:15 is out.
+    assert "10:00" not in times and "11:30" not in times and "12:00" not in times
+    assert times[0] == "12:30"
+    assert {r[1] for r in rows} == {"Nilgiris"}  # smallest room with a screen
+    assert {r[2] for r in rows} == {1}
+
+
+def test_only_schedulers_recruiters_and_admins_schedule(
+    conn: psycopg.Connection[Any], team: dict[str, uuid.UUID]
+) -> None:
+    app_id = _interview_app(conn)
+    _act_as(conn, team["arjun"])
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        _book(conn, app_id, _panel(team["imran"]), _at(_workday(), 11), mode="virtual")
+
+
+def test_applied_stage_cannot_be_scheduled(
+    conn: psycopg.Connection[Any], team: dict[str, uuid.UUID]
+) -> None:
+    app_id = submit(conn)
+    _act_as(conn, team["scheduler"])
+    with pytest.raises(psycopg.errors.InvalidParameterValue, match="screening, interview"):
+        _book(conn, app_id, _panel(team["imran"]), _at(_workday(), 11), mode="virtual")
+
+
+def test_candidate_self_schedules_from_offered_slots(
+    conn: psycopg.Connection[Any], team: dict[str, uuid.UUID]
+) -> None:
+    app_id = _interview_app(conn)
+    day = _workday()
+    offered = [_at(day, 11), _at(day, 15), _at(day + dt.timedelta(days=1), 11)]
+    _act_as(conn, team["scheduler"])
+    iid = _book(conn, app_id, _panel(team["imran"], team["arjun"]), None, slots=offered, minutes=90)
+    queue = conn.execute(
+        "select queue_state from public.scheduling_queue where application_id = %s", (app_id,)
+    ).fetchone()
+    assert queue == ("with_candidate",)
+    token = conn.execute(
+        "select self_schedule_token from public.interviews where id = %s", (iid,)
+    ).fetchone()[0]  # type: ignore[index]
+
+    # Someone else books the panel at 15:00 meanwhile: that slot disappears.
+    _act_as(conn, None)
+    other_app = _interview_app(conn, "other@example.com")
+    _act_as(conn, team["scheduler"])
+    _book(conn, other_app, _panel(team["imran"]), _at(day, 15), mode="virtual")
+
+    as_anon(conn)
+    page = conn.execute("select public.get_self_schedule(%s)", (token,)).fetchone()[0]  # type: ignore[index]
+    assert page["status"] == "awaiting_candidate"
+    assert page["candidate_first_name"] == "Ada"
+    assert page["stage_name"] == "TA Interview"
+    assert page["duration_minutes"] == 90
+    assert [p["name"] for p in page["panel"]] == ["Arjun Kumar", "Imran Sheikh"]
+    assert len(page["slots"]) == 2
+
+    with pytest.raises(psycopg.errors.InvalidParameterValue, match="offered"), conn.transaction():
+        conn.execute("select public.book_self_schedule(%s, %s)", (token, _at(day, 12)))
+    with pytest.raises(psycopg.errors.CheckViolation, match="just taken"), conn.transaction():
+        conn.execute("select public.book_self_schedule(%s, %s)", (token, _at(day, 15)))
+    booked = conn.execute(
+        "select public.book_self_schedule(%s, %s)", (token, _at(day, 11))
+    ).fetchone()[0]  # type: ignore[index]
+    assert booked["status"] == "scheduled"
+    assert booked["room"]["name"] == "Munnar"
+
+    # Anonymous visitors never read the tables themselves.
+    assert conn.execute("select count(*) from public.interviews").fetchone() == (0,)
+    assert conn.execute("select public.get_self_schedule(%s)", (uuid.uuid4(),)).fetchone() == (
+        None,
+    )
+
+    _act_as(conn, team["scheduler"])
+    assert conn.execute(
+        "select count(*) from public.scheduling_queue where application_id = %s", (app_id,)
+    ).fetchone() == (0,)
+
+
+def test_expired_link_and_candidate_asks_for_other_times(
+    conn: psycopg.Connection[Any], team: dict[str, uuid.UUID]
+) -> None:
+    app_id = _interview_app(conn)
+    day = _workday()
+    _act_as(conn, team["scheduler"])
+    iid = _book(conn, app_id, _panel(team["imran"]), None, slots=[_at(day, 11)], mode="virtual")
+    token = conn.execute(
+        "select self_schedule_token from public.interviews where id = %s", (iid,)
+    ).fetchone()[0]  # type: ignore[index]
+
+    as_anon(conn)
+    conn.execute("select public.request_other_times(%s, 'Evenings after 4 work best')", (token,))
+    _act_as(conn, team["scheduler"])
+    state = conn.execute(
+        "select queue_state, candidate_note from public.scheduling_queue where application_id = %s",
+        (app_id,),
+    ).fetchone()
+    assert state == ("candidate_asked", "Evenings after 4 work best")
+
+    _act_as(conn, None)
+    conn.execute(
+        "update public.interviews set self_schedule_expires_at = now() - interval '1 minute',"
+        " candidate_note = null where id = %s",
+        (iid,),
+    )
+    as_anon(conn)
+    with pytest.raises(psycopg.errors.InvalidParameterValue, match="expired"):
+        conn.execute("select public.book_self_schedule(%s, %s)", (token, _at(day, 11)))
+
+
+def test_reschedule_cancel_and_outcomes(
+    conn: psycopg.Connection[Any], team: dict[str, uuid.UUID]
+) -> None:
+    app_id = _interview_app(conn)
+    day = _workday()
+    _act_as(conn, team["scheduler"])
+    iid = _book(conn, app_id, _panel(team["imran"]), _at(day, 11))
+    conn.execute("select public.reschedule_interview(%s, %s)", (iid, _at(day, 16)))
+    assert conn.execute(
+        "select starts_at from public.interviews where id = %s", (iid,)
+    ).fetchone() == (_at(day, 16),)
+    # Not started yet: no outcome.
+    with (
+        pytest.raises(psycopg.errors.InvalidParameterValue, match="not started"),
+        conn.transaction(),
+    ):
+        conn.execute("select public.set_interview_status(%s, 'completed')", (iid,))
+
+    # Pretend it happened yesterday; the panelist marks it done.
+    _act_as(conn, None)
+    conn.execute(
+        "update public.interviews set starts_at = now() - interval '1 day' where id = %s", (iid,)
+    )
+    _act_as(conn, team["arjun"])
+    with pytest.raises(psycopg.errors.InsufficientPrivilege), conn.transaction():
+        conn.execute("select public.set_interview_status(%s, 'completed')", (iid,))
+    _act_as(conn, team["imran"])
+    conn.execute("select public.set_interview_status(%s, 'completed')", (iid,))
+    with pytest.raises(psycopg.errors.InsufficientPrivilege), conn.transaction():
+        conn.execute("select public.set_interview_status(%s, 'no_show')", (iid,))
+
+    _act_as(conn, None)
+    a2 = _interview_app(conn, "two@example.com")
+    _act_as(conn, team["scheduler"])
+    i2 = _book(conn, a2, _panel(team["arjun"]), _at(day, 11), mode="virtual")
+    conn.execute("select public.set_interview_status(%s, 'cancelled', 'Role on hold')", (i2,))
+    assert conn.execute(
+        "select status, cancel_reason from public.interviews where id = %s", (i2,)
+    ).fetchone() == ("cancelled", "Role on hold")
+    # Cancelled frees the stage for a new booking.
+    _book(conn, a2, _panel(team["arjun"]), _at(day, 15), mode="virtual")
+
+
+def test_conflicts_view_lists_each_clash_once(
+    conn: psycopg.Connection[Any], team: dict[str, uuid.UUID]
+) -> None:
+    a1 = _interview_app(conn, "one@example.com")
+    a2 = _interview_app(conn, "two@example.com")
+    day = _workday()
+    _act_as(conn, team["scheduler"])
+    i1 = _book(conn, a1, _panel(team["imran"]), _at(day, 11), mode="virtual")
+    i2 = _book(conn, a2, _panel(team["arjun"]), _at(day, 11), mode="virtual")
+    # Imran is added to the second panel directly (as happens when panels change).
+    _act_as(conn, None)
+    conn.execute(
+        "insert into public.interview_panelists (interview_id, profile_id) values (%s, %s)",
+        (i2, team["imran"]),
+    )
+    conn.execute(
+        "insert into public.staff_time_away (profile_id, starts_at, ends_at, reason)"
+        " values (%s, %s, %s, 'Doctor')",
+        (team["arjun"], _at(day, 10, 30), _at(day, 11, 30)),
+    )
+    _act_as(conn, team["scheduler"])
+    rows = conn.execute(
+        "select kind, interview_id, other_interview_id, profile_id from public.interview_conflicts"
+        " order by kind"
+    ).fetchall()
+    assert rows == [
+        ("panel_clash", min(i1, i2), max(i1, i2), team["imran"]),
+        ("time_away", i2, None, team["arjun"]),
+    ]
+
+
+def test_staff_manage_only_their_own_time_away(
+    conn: psycopg.Connection[Any], team: dict[str, uuid.UUID]
+) -> None:
+    day = _workday()
+    _act_as(conn, team["arjun"])
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        conn.execute(
+            "insert into public.staff_time_away (profile_id, starts_at, ends_at)"
+            " values (%s, %s, %s)",
+            (team["imran"], _at(day, 10), _at(day, 12)),
+        )

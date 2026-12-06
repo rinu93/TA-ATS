@@ -72,4 +72,26 @@ def test_demo_data_is_deterministic_and_removable(conn: psycopg.Connection[Any])
         "select count(*) from application_stage_events where created_at > %s", (now,)
     ).fetchone()
     assert bad == (0,)
+    assert counts["interviews"] == 0  # no staff yet, so no panels
     assert remove_demo_data(conn) == len(first)
+
+
+def test_demo_interviews_follow_the_scheduler_rules(conn: psycopg.Connection[Any]) -> None:
+    for name in ("imran", "arjun", "sana"):
+        _auth_user(conn, f"{name}@example.com")
+        grant_role(conn, f"{name}@example.com", "interviewer")
+    counts = load_demo_data(conn, per_job=9)
+    assert counts["interviews"] > 5
+    statuses = {
+        r[0] for r in conn.execute("select distinct status from public.interviews").fetchall()
+    }
+    assert {"scheduled", "awaiting_candidate"} <= statuses
+    assert conn.execute("select count(*) from public.interview_conflicts").fetchone() == (0,)
+    no_panel = conn.execute(
+        """select count(*) from public.interviews i
+            where not exists (select 1 from public.interview_panelists p
+                              where p.interview_id = i.id)"""
+    ).fetchone()
+    assert no_panel == (0,)
+    remove_demo_data(conn)
+    assert conn.execute("select count(*) from public.interviews").fetchone() == (0,)

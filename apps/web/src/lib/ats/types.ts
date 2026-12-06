@@ -373,3 +373,144 @@ export const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
 export function canEditHiring(role: StaffRole): boolean {
   return role === "admin" || role === "recruiter";
 }
+
+// ---------------------------------------------------------------------------
+// Scheduler
+// ---------------------------------------------------------------------------
+export type InterviewStatus = "awaiting_candidate" | "scheduled" | "completed" | "cancelled" | "no_show";
+
+export const INTERVIEW_STATUS_LABELS: Record<InterviewStatus, string> = {
+  awaiting_candidate: "Waiting for candidate",
+  scheduled: "Scheduled",
+  completed: "Completed",
+  cancelled: "Cancelled",
+  no_show: "No-show",
+};
+
+export type QueueState = "to_schedule" | "with_candidate" | "candidate_asked" | "link_expired";
+
+export const QUEUE_STATE_LABELS: Record<QueueState, string> = {
+  to_schedule: "To schedule",
+  with_candidate: "With candidate",
+  candidate_asked: "Asked for other times",
+  link_expired: "Link expired",
+};
+
+export interface SchedulingSettings {
+  timezone: string;
+  work_days: number[];
+  /** HH:MM */
+  day_start: string;
+  /** HH:MM */
+  day_end: string;
+  slot_step_minutes: number;
+  buffer_minutes: number;
+  max_per_interviewer_per_day: number;
+  min_notice_hours: number;
+  self_schedule_hold_hours: number;
+}
+
+export interface InterviewRoom {
+  id: string;
+  location_id: string;
+  slug: string;
+  name: string;
+  floor: string | null;
+  seats: number;
+  has_screen: boolean;
+  is_active: boolean;
+  position: number;
+}
+
+export interface Office {
+  id: string;
+  name: string;
+  city: string | null;
+  address: string | null;
+  is_headquarters: boolean;
+  rooms: InterviewRoom[];
+}
+
+export interface PanelMember {
+  profile_id: string;
+  name: string;
+  role: StaffRole | null;
+  job_title: string | null;
+  is_required: boolean;
+  focus: string | null;
+}
+
+export interface Interview {
+  id: string;
+  application_id: string;
+  candidate_id: string;
+  candidate_name: string;
+  candidate_email: string | null;
+  job_id: string;
+  job_title: string;
+  requisition_code: string | null;
+  stage_name: string | null;
+  status: InterviewStatus;
+  mode: InterviewMode;
+  duration_minutes: number;
+  starts_at: string | null;
+  ends_at: string | null;
+  location_id: string | null;
+  location_name: string | null;
+  location_address: string | null;
+  room_id: string | null;
+  room_name: string | null;
+  room_floor: string | null;
+  meeting_url: string | null;
+  offered_slots: string[];
+  self_schedule_token: string | null;
+  self_schedule_expires_at: string | null;
+  candidate_note: string | null;
+  booked_by_candidate: boolean;
+  notes: string | null;
+  cancel_reason: string | null;
+  created_at: string;
+  panel: PanelMember[];
+}
+
+export interface QueueRow {
+  application_id: string;
+  candidate_id: string;
+  first_name: string;
+  last_name: string;
+  job_id: string;
+  job_title: string;
+  requisition_code: string | null;
+  stage_name: string;
+  interview_mode: InterviewMode | null;
+  stage_entered_at: string;
+  sla_due_at: string | null;
+  interview_id: string | null;
+  self_schedule_expires_at: string | null;
+  candidate_note: string | null;
+  requested_at: string | null;
+  queue_state: QueueState;
+}
+
+export interface Conflict {
+  kind: "panel_clash" | "time_away";
+  interview_id: string;
+  other_interview_id: string | null;
+  profile_id: string;
+  person: string;
+  starts_at: string;
+  reason: string | null;
+}
+
+export interface TimeAway {
+  id: string;
+  profile_id: string;
+  person: string;
+  starts_at: string;
+  ends_at: string;
+  reason: string | null;
+}
+
+export function canSchedule(role: StaffRole): boolean {
+  return role === "admin" || role === "recruiter" || role === "scheduler";
+}

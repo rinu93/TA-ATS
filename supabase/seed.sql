@@ -353,4 +353,36 @@ values
   ('98e669f4-c117-5542-abf3-c18ee731dabb', '62757879-2bda-5921-95f1-7929069872ee')
 on conflict (job_id, location_id) do nothing;
 
+insert into public.scheduling_settings (id, timezone, work_days, day_start, day_end, slot_step_minutes, buffer_minutes, max_per_interviewer_per_day, min_notice_hours, self_schedule_hold_hours)
+values
+  (true, 'Asia/Kolkata', '{1,2,3,4,5}', '10:00:00', '18:00:00', 30, 15, 3, 4, 48)
+on conflict (id) do update set
+    timezone = excluded.timezone,
+    work_days = excluded.work_days,
+    day_start = excluded.day_start,
+    day_end = excluded.day_end,
+    slot_step_minutes = excluded.slot_step_minutes,
+    buffer_minutes = excluded.buffer_minutes,
+    max_per_interviewer_per_day = excluded.max_per_interviewer_per_day,
+    min_notice_hours = excluded.min_notice_hours,
+    self_schedule_hold_hours = excluded.self_schedule_hold_hours;
+
+insert into public.interview_rooms (id, location_id, slug, name, floor, seats, has_screen, position)
+values
+  ('0295c461-c488-5e99-afdc-0279825f20cd', '2b11bf43-09f7-50a0-86cf-f67da2b07dad', 'kodaikanal', 'Kodaikanal', '4th floor', 8, true, 10),
+  ('26582a76-c291-54ba-8410-4b728cc386cc', '2b11bf43-09f7-50a0-86cf-f67da2b07dad', 'nilgiris', 'Nilgiris', '4th floor', 6, true, 20),
+  ('f334ce52-4750-56ee-85b5-43a1689d8a4c', '2b11bf43-09f7-50a0-86cf-f67da2b07dad', 'munnar', 'Munnar', '3rd floor', 4, false, 30),
+  ('d25231e3-8be6-5a49-912e-a37251191195', '30596c99-ba25-5fb7-b88b-95ebdc320d56', 'coorg', 'Coorg', '2nd floor', 6, true, 40),
+  ('6462d97d-242e-530b-b9ee-fbaa304bcc76', '80c974f6-9a8a-5190-9e02-d397afe84e9f', 'araku', 'Araku', '5th floor', 4, true, 50),
+  ('5ec12ded-b3f5-56de-86ef-0f5b448f5ef6', 'dbf9696e-d59f-5eef-ba8f-a7965bff69b1', 'lonavala', 'Lonavala', '12th floor', 6, true, 60),
+  ('4c42da01-8eb0-570c-ab5c-3f8b7cd1220a', '62757879-2bda-5921-95f1-7929069872ee', 'mahabaleshwar', 'Mahabaleshwar', '3rd floor', 4, true, 70)
+on conflict (id) do update set
+    location_id = excluded.location_id,
+    slug = excluded.slug,
+    name = excluded.name,
+    floor = excluded.floor,
+    seats = excluded.seats,
+    has_screen = excluded.has_screen,
+    position = excluded.position;
+
 commit;
