@@ -98,6 +98,14 @@ Auth: an account without a profile can't see anything, but there's no reason to 
 | Hiring manager, Interviewer, Sourcer | See jobs and candidates; add notes; approve sign-offs they're named on |
 | Scheduler | As above, plus set an interview to face to face or virtual |
 
+## Deployment
+
+| | |
+| --- | --- |
+| Web | Vercel project `tripigo-talent`, root `apps/web`. Branch pushes get preview URLs; `main` is production. |
+| Database | Supabase project `tripigo-talent` (Mumbai, ap-south-1). Apply new files in `supabase/migrations` in order, then `supabase/seed.sql`. |
+| Env vars | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`, `ATS_TIMEZONE=Asia/Kolkata` |
+
 ## Customising the careers site
 
 All company content lives in [`data/content`](data/content). It's set up for
