@@ -158,7 +158,7 @@ async function JobDetail({ params }: Pick<PageProps<"/jobs/[slug]">, "params">) 
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <dl className="space-y-4 rounded-2xl border border-line bg-surface p-6 text-sm">
+          <dl className="space-y-4 glass-card rounded-2xl p-6 text-sm">
             <div>
               <dt className="text-muted">Locations</dt>
               <dd className="mt-1 flex flex-wrap gap-1.5">

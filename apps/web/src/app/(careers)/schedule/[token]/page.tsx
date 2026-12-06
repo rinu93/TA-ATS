@@ -58,7 +58,7 @@ async function Schedule({ params }: Pick<PageProps<"/schedule/[token]">, "params
       )}
 
       {s.status === "awaiting_candidate" && s.expired && (
-        <p className="rounded-2xl border border-line bg-surface p-5 text-sm">
+        <p className="glass-card rounded-2xl p-5 text-sm">
           This link has expired, so the times may have gone to someone else. Reply to the recruiter&apos;s message and
           they&apos;ll send new ones.
         </p>
@@ -98,7 +98,7 @@ async function Schedule({ params }: Pick<PageProps<"/schedule/[token]">, "params
             <p className="text-sm text-muted">Please bring a government photo ID for your visitor pass and arrive 10 minutes early.</p>
           )}
           {s.can_change ? (
-            <details className="rounded-2xl border border-line bg-surface p-5">
+            <details className="glass-card rounded-2xl p-5">
               <summary className="cursor-pointer text-sm font-semibold">Need a different time?</summary>
               <p className="mt-2 mb-4 text-sm text-muted">You can move it up to 24 hours before. Pick one of these:</p>
               <SlotPicker token={token} slots={s.slots} timeZone={tz} firstName={s.candidate_first_name} rescheduling />
@@ -110,12 +110,12 @@ async function Schedule({ params }: Pick<PageProps<"/schedule/[token]">, "params
       )}
 
       {(s.status === "cancelled" || s.status === "no_show") && (
-        <p className="rounded-2xl border border-line bg-surface p-5 text-sm">
+        <p className="glass-card rounded-2xl p-5 text-sm">
           This interview is no longer going ahead. The recruiter will be in touch about next steps.
         </p>
       )}
       {s.status === "completed" && (
-        <p className="rounded-2xl border border-line bg-surface p-5 text-sm">
+        <p className="glass-card rounded-2xl p-5 text-sm">
           Thanks for your time, {s.candidate_first_name}. The team is reviewing and the recruiter will be in touch.
         </p>
       )}
@@ -154,7 +154,7 @@ function Progress({ stages, position }: { stages: string[]; position: number }) 
 function Facts({ s, stage }: { s: SelfSchedule; stage: string }) {
   const tz = s.timezone;
   return (
-    <section className="grid gap-4 rounded-3xl border border-line bg-surface p-5 sm:grid-cols-2">
+    <section className="grid gap-4 glass-card rounded-3xl p-5 sm:grid-cols-2">
       <div>
         <p className="flex items-center gap-1.5 text-xs text-muted">
           <Clock aria-hidden className="size-3.5" /> {s.starts_at && s.status === "scheduled" ? "When" : "How long"}
@@ -202,7 +202,7 @@ function Facts({ s, stage }: { s: SelfSchedule; stage: string }) {
 
 function TravelNote() {
   return (
-    <p className="flex gap-3 rounded-2xl border border-line bg-surface p-4 text-sm">
+    <p className="flex gap-3 glass-card rounded-2xl p-4 text-sm">
       <Plane aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
       <span>
         <span className="font-semibold">Travelling from outside Chennai?</span> Pick a time from late morning so you

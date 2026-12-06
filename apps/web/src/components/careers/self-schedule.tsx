@@ -29,7 +29,7 @@ export function SlotPicker({
 
   if (slots.length === 0) {
     return (
-      <p className="rounded-2xl border border-line bg-surface p-5 text-sm">
+      <p className="glass-card rounded-2xl p-5 text-sm">
         {rescheduling
           ? "There are no other offered times left. Reply to the recruiter's message and they'll find another."
           : "All the times we offered have been taken. Tell us what suits you below and we'll send new ones."}
@@ -103,7 +103,7 @@ export function OtherTimesForm({ token, sent }: { token: string; sent: string | 
   const [open, setOpen] = useState(false);
   if (sent || state?.ok) {
     return (
-      <p role="status" className="rounded-2xl border border-line bg-surface p-4 text-sm">
+      <p role="status" className="glass-card rounded-2xl p-4 text-sm">
         Thanks, we&apos;ve passed this on: “{sent ?? "your message"}”. The recruiter will send you new times.
       </p>
     );
@@ -116,7 +116,7 @@ export function OtherTimesForm({ token, sent }: { token: string; sent: string | 
     );
   }
   return (
-    <form action={action} className="space-y-3 rounded-2xl border border-line bg-surface p-4">
+    <form action={action} className="space-y-3 glass-card rounded-2xl p-4">
       <input type="hidden" name="token" value={token} />
       <label htmlFor="message" className="block text-sm font-semibold">
         Which days and times suit you?

@@ -172,7 +172,7 @@ export function ApplyForm({
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="rounded-2xl border border-brand/30 bg-brand-soft p-8 text-center"
+        className="glass-card rounded-2xl p-8 text-center"
       >
         <CircleCheck aria-hidden className="mx-auto size-10 text-brand" />
         <h2 className="font-heading mt-4 text-2xl font-semibold">Application sent!</h2>
@@ -224,7 +224,7 @@ export function ApplyForm({
     ) : null;
 
   return (
-    <form action={action} noValidate className="space-y-8">
+    <form action={action} noValidate className="glass-card space-y-8 rounded-3xl p-5 sm:p-8">
       {state.status === "error" ? (
         <div
           ref={alertRef}
@@ -250,7 +250,7 @@ export function ApplyForm({
         </label>
       </div>
 
-      <fieldset className="space-y-5">
+      <fieldset className="min-w-0 space-y-5">
         <legend className="font-heading text-xl font-semibold">About you</legend>
         <div className="grid gap-5 sm:grid-cols-2">
           {textField("first_name", "First name", "required", "text", { autoComplete: "given-name" })}
@@ -269,7 +269,7 @@ export function ApplyForm({
       </fieldset>
 
       {shown(modes.resume) || shown(modes.cover_letter) ? (
-        <fieldset className="space-y-5">
+        <fieldset className="min-w-0 space-y-5">
           <legend className="font-heading text-xl font-semibold">Your experience</legend>
           {shown(modes.resume) ? (
             <Field
@@ -321,7 +321,7 @@ export function ApplyForm({
       ) : null}
 
       {job.questions.length ? (
-        <fieldset className="space-y-5">
+        <fieldset className="min-w-0 space-y-5">
           <legend className="font-heading text-xl font-semibold">A few questions</legend>
           {job.questions.map((q) => (
             <Field

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { CultureGrid, JourneyCta, PerksGrid, PhotoMosaic, Testimonials } from "@/components/careers/sections";
+import { CultureGrid, JourneyCta, PerksGrid, PhotoMosaic, Testimonials, TravelModes } from "@/components/careers/sections";
 import { PageHeader } from "@/components/careers/primitives";
 import { getCompany, getCultureValues, getLocations, getPerks, getTestimonials } from "@/lib/careers/data";
 
@@ -40,6 +40,7 @@ export default async function CulturePage() {
           { src: "/photos/flatlay.webp", alt: "Travel journal and compass on a desk", caption: "Learning budgets and staff travel rates to explore more." },
         ]}
       />
+      <TravelModes />
       <Testimonials testimonials={testimonials} locations={locations} />
       <JourneyCta company={company} />
     </>

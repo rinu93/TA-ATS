@@ -40,7 +40,7 @@ export function JobCard({ job }: { job: CareersJob }) {
     <li>
       <Link
         href={`/jobs/${job.slug}`}
-        className="group flex items-center gap-6 rounded-2xl border border-line bg-surface p-6 transition hover:border-brand/40 hover:shadow-md"
+        className="glass-card glass-hover group flex items-center gap-6 rounded-2xl p-6"
       >
         <div className="min-w-0 flex-1">
           {job.department ? (
@@ -64,7 +64,7 @@ export function JobCard({ job }: { job: CareersJob }) {
 
 export function JobList({ jobs }: { jobs: CareersJob[] }) {
   return (
-    <ul className="space-y-3">
+    <ul className="reveal-stagger space-y-3">
       {jobs.map((job) => (
         <JobCard key={job.id} job={job} />
       ))}

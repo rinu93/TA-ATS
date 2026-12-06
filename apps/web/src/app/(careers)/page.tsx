@@ -12,6 +12,7 @@ import {
   ProcessSection,
   StatsBand,
   Testimonials,
+  TravelModes,
 } from "@/components/careers/sections";
 import {
   getCompany,
@@ -55,6 +56,7 @@ export default async function CareersHome() {
       {config.sections.map((key) => (
         <Fragment key={key}>
           {key === "jobs" ? <JourneyCta company={company} /> : null}
+          {key === "process" ? <TravelModes /> : null}
           {sections[key]}
         </Fragment>
       ))}
