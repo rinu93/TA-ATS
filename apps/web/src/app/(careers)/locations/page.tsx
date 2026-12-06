@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { LocationsGrid } from "@/components/careers/sections";
+import { JourneyCta, LocationsGrid } from "@/components/careers/sections";
 import { PageHeader } from "@/components/careers/primitives";
 import { getCompany, getJobs, getLocations } from "@/lib/careers/data";
 
@@ -18,6 +18,7 @@ export default async function LocationsPage() {
       <PageHeader
         eyebrow="Locations"
         title={company.site_config.locations_heading}
+        image="/photos/banner-marina.webp"
         intro={
           hq
             ? `Headquartered in ${hq.name}, with teams across ${locations.filter((l) => !l.is_remote).length} hubs and remote roles in many countries.`
@@ -25,6 +26,7 @@ export default async function LocationsPage() {
         }
       />
       <LocationsGrid locations={locations} jobs={jobs} heading="Our hubs" />
+      <JourneyCta company={company} />
     </>
   );
 }

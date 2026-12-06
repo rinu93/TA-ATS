@@ -6,6 +6,7 @@ import {
   Hero,
   HighlightsSection,
   JobsPreview,
+  JourneyCta,
   LocationsGrid,
   PerksGrid,
   ProcessSection,
@@ -52,7 +53,10 @@ export default async function CareersHome() {
     <>
       <Hero company={company} openRoles={jobs.length} />
       {config.sections.map((key) => (
-        <Fragment key={key}>{sections[key]}</Fragment>
+        <Fragment key={key}>
+          {key === "jobs" ? <JourneyCta company={company} /> : null}
+          {sections[key]}
+        </Fragment>
       ))}
     </>
   );

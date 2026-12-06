@@ -103,13 +103,37 @@ export function PageHeader({
   eyebrow,
   title,
   intro,
+  image,
   children,
 }: {
   eyebrow?: string;
   title: string;
   intro?: ReactNode;
+  /** Wallpaper photo behind the header; text sits on a dark fade on the left. */
+  image?: string | null;
   children?: ReactNode;
 }) {
+  if (image) {
+    return (
+      <div className="relative isolate overflow-hidden border-b border-line bg-[#05070c]">
+        {/* eslint-disable-next-line @next/next/no-img-element -- local wallpaper */}
+        <img src={image} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/60 to-black/10"
+        />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-paper to-transparent" />
+        <Container className="py-20 text-[#f7f1e5] sm:py-28">
+          {eyebrow ? (
+            <p className="text-sm font-semibold tracking-[0.2em] text-[#f2c766] uppercase">{eyebrow}</p>
+          ) : null}
+          <h1 className="font-heading mt-3 max-w-3xl text-4xl font-semibold drop-shadow sm:text-6xl">{title}</h1>
+          {intro ? <div className="mt-5 max-w-2xl text-lg text-[#f7f1e5]/85">{intro}</div> : null}
+          {children}
+        </Container>
+      </div>
+    );
+  }
   return (
     <div className="border-b border-line bg-brand-soft">
       <Container className="py-14 sm:py-20">

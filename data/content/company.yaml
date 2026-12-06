@@ -13,7 +13,7 @@ company:
     flight home.
   website_url: https://example.com
   logo_url: /brand/logo.svg
-  hero_image_url: /photos/hero.webp
+  hero_image_url: /photos/hero-wing.webp
   about_md: |
     Tripigo is the easiest way to plan a trip. Every month our teams design
     thousands of personalised journeys, from beach escapes to Himalayan treks,
@@ -25,14 +25,14 @@ company:
     Bengaluru, Hyderabad, Mumbai and Pune.
   brand:
     mode: dark
-    primary: "#ff8a3d"          # sunset orange
-    primary_foreground: "#1a0d03"
-    accent: "#4fd1c5"           # sea teal
-    background: "#0b1c24"       # night sea
-    surface: "#10262f"
-    text: "#eef6f5"
-    muted: "#a3babd"
-    border: "#23404a"
+    primary: "#e9b54a"          # temple gold
+    primary_foreground: "#1b1306"
+    accent: "#5b9bff"           # sky blue
+    background: "#080b12"       # night black
+    surface: "#111829"          # deep navy
+    text: "#f7f1e5"             # warm ivory
+    muted: "#b8ac93"            # sand
+    border: "#2a3145"
     heading_font: serif
     hero_style: journey
   stats:
@@ -44,7 +44,7 @@ company:
     - { network: linkedin, url: "https://www.linkedin.com/" }
     - { network: instagram, url: "https://www.instagram.com/" }
   site_config:
-    sections: [about, highlights, process, culture, perks, testimonials, locations, jobs]
+    sections: [about, stats, highlights, process, culture, perks, testimonials, locations, jobs]
     hero_cta_label: See open roles
     jobs_heading: Open roles
     culture_heading: How we work

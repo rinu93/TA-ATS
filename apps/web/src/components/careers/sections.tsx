@@ -66,7 +66,10 @@ function HeroDecoration({ style }: { style: "glow" | "journey" }) {
 
 export function Hero({ company, openRoles }: { company: CompanyProfile; openRoles: number }) {
   return (
-    <section className="relative overflow-hidden border-b border-line">
+    <section className="relative isolate overflow-hidden border-b border-line">
+      {/* eslint-disable-next-line @next/next/no-img-element -- local wallpaper */}
+      <img src="/photos/banner-marina.webp" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-35" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-paper via-paper/85 to-paper/30" />
       <HeroDecoration style={company.brand.hero_style} />
       <Container className="relative grid gap-12 py-20 sm:py-28 lg:grid-cols-[1.4fr_1fr] lg:items-center">
         <div>
@@ -101,7 +104,7 @@ export function Hero({ company, openRoles }: { company: CompanyProfile; openRole
           <img
             src={company.hero_image_url}
             alt=""
-            className="aspect-[4/5] w-full rounded-3xl object-cover shadow-xl"
+            className="aspect-[4/5] w-full rounded-3xl object-cover shadow-2xl ring-1 ring-brand/30"
           />
         ) : company.stats.length ? (
           <dl className="grid grid-cols-2 gap-4">
@@ -139,8 +142,21 @@ export function AboutSection({ company, full = false }: { company: CompanyProfil
         )
       }
     >
-      <div className={full ? "grid gap-10 lg:grid-cols-[2fr_1fr]" : "max-w-3xl"}>
+      <div className={full ? "grid gap-10 lg:grid-cols-[2fr_1fr]" : "grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]"}>
         <Markdown className="text-lg">{body}</Markdown>
+        {!full ? (
+          <figure className="relative">
+            {/* eslint-disable-next-line @next/next/no-img-element -- local photo */}
+            <img
+              src="/photos/team-whiteboard.webp"
+              alt="A Tripigo team planning an itinerary together"
+              className="aspect-[3/2] w-full rounded-3xl object-cover shadow-2xl ring-1 ring-line"
+            />
+            <figcaption className="absolute -bottom-5 left-6 rounded-full bg-brand px-4 py-1.5 text-sm font-semibold text-brand-foreground shadow-lg">
+              Planning trips, together
+            </figcaption>
+          </figure>
+        ) : null}
         {full && company.mission ? (
           <aside className="rounded-2xl bg-accent-soft p-8">
             <p className="text-sm font-semibold tracking-wide uppercase">Our mission</p>
@@ -217,7 +233,7 @@ export function PerksGrid({ perks }: { perks: Perk[] }) {
       eyebrow="Benefits"
       title="Looking after you"
       intro="Support for your health, your growth and your life outside work."
-      className="bg-surface/60"
+      className="bg-warm"
     >
       <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {perks.map((p) => (
@@ -326,7 +342,20 @@ export function LocationsGrid({
         {locations.map((loc) => {
           const n = counts.get(loc.id) ?? 0;
           return (
-            <li key={loc.id} className="flex flex-col rounded-2xl border border-line bg-surface p-6">
+            <li key={loc.id} className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
+              {loc.image_url ? (
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- content-managed image */}
+                  <img
+                    src={loc.image_url}
+                    alt={`${loc.city ?? loc.name}`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent" />
+                </div>
+              ) : null}
+              <div className="flex flex-1 flex-col p-6">
               <div className="flex items-center justify-between">
                 <span className="inline-flex size-10 items-center justify-center rounded-xl bg-brand-soft text-brand-strong">
                   {loc.is_remote ? (
@@ -353,6 +382,7 @@ export function LocationsGrid({
                 {n === 0 ? "No open roles right now" : `${n} open ${n === 1 ? "role" : "roles"}`}
                 {n > 0 ? <ArrowRight aria-hidden className="size-4" /> : null}
               </Link>
+              </div>
             </li>
           );
         })}
@@ -433,7 +463,7 @@ export function ProcessSection({ steps, heading }: { steps: HiringStep[]; headin
       eyebrow="How hiring works"
       title={heading}
       intro="No surprises: here's every stop between applying and your first day."
-      className="bg-surface/40"
+      className="bg-warm"
     >
       <ol className="relative grid gap-8 md:grid-cols-[repeat(auto-fit,minmax(0,1fr))] md:gap-6">
         {/* The dotted route connecting the stops (horizontal on desktop, vertical on mobile). */}
@@ -460,5 +490,72 @@ export function ProcessSection({ steps, heading }: { steps: HiringStep[]; headin
         ))}
       </ol>
     </Section>
+  );
+}
+
+/** Three photos in a staggered mosaic, for the About and Culture pages. */
+export function PhotoMosaic({
+  eyebrow,
+  title,
+  photos,
+}: {
+  eyebrow: string;
+  title: string;
+  photos: { src: string; alt: string; caption: string }[];
+}) {
+  return (
+    <Section eyebrow={eyebrow} title={title} className="bg-warm">
+      <ul className="grid gap-5 md:grid-cols-3">
+        {photos.map((p, i) => (
+          <li key={p.src} className={i === 1 ? "md:translate-y-8" : ""}>
+            <figure className="group overflow-hidden rounded-3xl border border-line bg-surface shadow-xl">
+              <div className="aspect-[4/5] overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element -- local photo */}
+                <img
+                  src={p.src}
+                  alt={p.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                />
+              </div>
+              <figcaption className="px-5 py-4 text-sm text-muted">{p.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/** Full-width wallpaper band that sends people to the open roles. */
+export function JourneyCta({
+  company,
+  image = "/photos/banner-desert.webp",
+}: {
+  company: CompanyProfile;
+  image?: string;
+}) {
+  return (
+    <section aria-label="Join us" className="relative isolate overflow-hidden">
+      {/* eslint-disable-next-line @next/next/no-img-element -- local wallpaper */}
+      <img src={image} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/55 to-transparent" />
+      <Container className="py-24 text-[#f7f1e5] sm:py-32">
+        <p className="text-sm font-semibold tracking-[0.2em] text-[#f2c766] uppercase">Your next journey</p>
+        <h2 className="font-heading mt-3 max-w-xl text-4xl font-semibold sm:text-5xl">
+          Help a million travellers find their way.
+        </h2>
+        <p className="mt-4 max-w-lg text-lg text-[#f7f1e5]/85">
+          Product, engineering, catalog, sales, marketing and more. Find the role that fits you at {company.name}.
+        </p>
+        <Link
+          href="/jobs"
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-brand-foreground shadow-lg transition hover:opacity-90"
+        >
+          {company.site_config.hero_cta_label}
+          <ArrowRight aria-hidden className="size-4" />
+        </Link>
+      </Container>
+    </section>
   );
 }

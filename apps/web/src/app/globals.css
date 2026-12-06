@@ -7,9 +7,9 @@
  * The values below are only the fallback (light) palette.
  */
 :root {
-  --brand: #0f766e;
+  --brand: #b8860b;
   --brand-foreground: #ffffff;
-  --accent: #f59e0b;
+  --accent: #1d4ed8;
   --paper: #fbfaf7;
   --surface: #ffffff;
   --ink: #1c1917;
@@ -54,6 +54,12 @@ body {
 /* Brand tints. color-mix keeps them right for any brand colour in either mode. */
 .bg-brand-soft {
   background-color: color-mix(in oklab, var(--brand) 10%, var(--paper));
+}
+/* Warm brown band: the brand gold steeped into the page colour. */
+.bg-warm {
+  background:
+    radial-gradient(80% 60% at 0% 0%, color-mix(in oklab, var(--brand) 14%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in oklab, var(--brand) 10%, var(--paper)), color-mix(in oklab, var(--brand) 4%, var(--paper)));
 }
 .bg-accent-soft {
   background-color: color-mix(in oklab, var(--accent) 16%, var(--paper));
