@@ -1,0 +1,182 @@
+# Careers site content. Edit, then run `uv run ta-data build` (from /data).
+#
+# Tripigo content. Numbers in `stats`, the about text and the testimonials are
+# starting copy: check them against real figures before launch.
+
+company:
+  name: Tripigo
+  legal_name: Tripigo
+  tagline: Make every trip easier to plan, and every traveller feel looked after.
+  mission: >-
+    Every traveller is different, so every trip should be too. We plan
+    personalised holidays that feel made-to-measure, from the first idea to the
+    flight home.
+  website_url: https://example.com
+  logo_url: /brand/logo.svg
+  hero_image_url: /photos/hero.webp
+  about_md: |
+    Tripigo is the easiest way to plan a trip. Every month our teams design
+    thousands of personalised journeys, from beach escapes to Himalayan treks,
+    with flights, stays, transfers and activities handled in one place.
+
+    Product managers, engineers, developers, catalog specialists, sales,
+    marketing, finance and the founder's office all work on one thing: making
+    trips easier to plan. Our corporate office is in Chennai, with teams in
+    Bengaluru, Hyderabad, Mumbai and Pune.
+  brand:
+    mode: dark
+    primary: "#ff8a3d"          # sunset orange
+    primary_foreground: "#1a0d03"
+    accent: "#4fd1c5"           # sea teal
+    background: "#0b1c24"       # night sea
+    surface: "#10262f"
+    text: "#eef6f5"
+    muted: "#a3babd"
+    border: "#23404a"
+    heading_font: serif
+    hero_style: journey
+  stats:
+    - { label: Trips planned, value: "1.2M+" }
+    - { label: Traveller rating, value: "4.8★" }
+    - { label: Teams hiring, value: "10" }
+    - { label: Hubs in India, value: "5" }
+  social_links:
+    - { network: linkedin, url: "https://www.linkedin.com/" }
+    - { network: instagram, url: "https://www.instagram.com/" }
+  site_config:
+    sections: [about, highlights, process, culture, perks, testimonials, locations, jobs]
+    hero_cta_label: See open roles
+    jobs_heading: Open roles
+    culture_heading: How we work
+    locations_heading: Where we work
+    process_heading: Six stops to your first day
+    privacy_notice_url: /privacy
+    seo_description: >-
+      Join Tripigo and help travellers plan personalised trips. Open roles in
+      product, engineering, catalog, sales, marketing, finance and the founder's
+      office, across Chennai, Bengaluru, Hyderabad, Mumbai and Pune.
+    equal_opportunity_statement: >-
+      Tripigo is an equal opportunity employer. We welcome people of every
+      background, identity and ability, and we do not discriminate on the basis
+      of race, religion, caste, gender, sexual orientation, age, disability or
+      any other protected characteristic. Need an adjustment during the process?
+      Just ask.
+
+  highlights:
+    eyebrow: Where our work takes you
+    heading: Trips our teams plan every day
+    intro: >-
+      From weekend getaways to once-in-a-lifetime honeymoons, our people know
+      these trips inside out.
+    items:
+      - { title: Beach escapes, subtitle: "Maldives, Bali and the Andamans", tag: "Most booked", image_url: /photos/beach.webp }
+      - { title: Mountain trails, subtitle: "Himachal, Ladakh and the Swiss Alps", tag: "Treks", image_url: /photos/mountains.webp }
+      - { title: Hotels and stays, subtitle: "40,000 properties, done right", tag: "Catalog", image_url: /photos/stays.webp }
+      - { title: City breaks, subtitle: "Dubai, Singapore and Tokyo", tag: "Short trips", image_url: /photos/city.webp }
+      - { title: Slow travel, subtitle: "Kerala backwaters and houseboats", tag: "India", image_url: /photos/backwaters.webp }
+      - { title: Bucket-list moments, subtitle: "Balloons over Cappadocia", tag: "Experiences", image_url: /photos/balloons.webp }
+
+  hiring_process:
+    - title: Applied
+      duration: 5 min
+      description: >-
+        Share your CV and a few answers. We acknowledge every application.
+    - title: TA Screening
+      duration: 30 min · virtual
+      description: >-
+        A relaxed call with our talent team about you, the role and what you
+        want next.
+    - title: HM Screening
+      duration: 45 min · virtual
+      description: >-
+        Your hiring manager reviews your profile and says hello.
+    - title: TA Interview
+      duration: 60 min · face to face or virtual
+      description: >-
+        A real exercise with the team, like a trip plan, case study or code.
+    - title: HM Interview
+      duration: 90 min · face to face or virtual
+      description: >-
+        A deeper conversation with your future manager and a teammate.
+    - title: Offer
+      duration: 3–5 days
+      description: >-
+        Offer discussion, the details, approvals, then your offer letter.
+
+culture_values:
+  - title: Traveller first
+    icon: heart
+    description: >-
+      Every decision starts with the person on the trip. If it makes their
+      holiday better, it's worth doing, even when it's hard.
+  - title: Every trip is personal
+    icon: compass
+    description: >-
+      No two travellers are alike. We listen closely, sweat the details and
+      never settle for one-size-fits-all.
+  - title: Move fast, stay kind
+    icon: bolt
+    description: >-
+      Travel doesn't wait, so neither do we. We ship quickly and solve problems
+      in real time, without losing our warmth.
+  - title: Own the journey
+    icon: route
+    description: >-
+      From the first enquiry to the flight home, we take responsibility for the
+      whole experience, not just our part of it.
+  - title: Curious about the world
+    icon: globe
+    description: >-
+      We explore new places, new ideas and new ways of working, and we share
+      what we learn.
+  - title: One crew
+    icon: users
+    description: >-
+      Product, engineering, catalog, sales, marketing and finance work as one
+      team. Credit is shared, and so are the late-night rescues.
+
+perks:
+  - title: Annual travel allowance
+    category: Travel
+    icon: plane
+    description: A yearly allowance towards a trip of your choice, planned by your colleagues.
+  - title: Staff travel rates
+    category: Travel
+    icon: luggage
+    description: Discounted holidays for you and your family across every destination we sell.
+  - title: Health insurance
+    category: Health
+    icon: shield
+    description: Medical cover for you, your partner, children and parents.
+  - title: Learning budget
+    category: Growth
+    icon: book
+    description: Courses, certifications and destination training.
+  - title: Work from anywhere weeks
+    category: Time off
+    icon: sun
+    description: Hybrid working for most roles, plus generous leave and a birthday day off.
+  - title: ESOPs
+    category: Money
+    icon: chart
+    description: Stock options for long-term team members, so everyone shares in the journey.
+
+testimonials:
+  - person_name: Meera
+    person_role: Travel Consultant
+    location: chennai
+    quote: >-
+      I planned my first Ladakh itinerary in week two. Six months later I was
+      riding it with the team.
+  - person_name: Arjun
+    person_role: Backend Engineer
+    location: bengaluru
+    quote: >-
+      Engineering here means shipping something a traveller uses tomorrow
+      morning in Bali.
+  - person_name: Zara
+    person_role: On-Trip Support
+    location: chennai
+    quote: >-
+      At 3 a.m. a family's flight was cancelled. By 4 a.m. they were in a
+      beachfront room. That's the job.

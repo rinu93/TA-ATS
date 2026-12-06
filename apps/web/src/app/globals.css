@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+/*
+ * Theme. Every colour comes from company_profile.brand (light or dark mode plus
+ * overrides) and is injected as CSS variables on <html> by the root layout, so
+ * re-theming the careers site is a content change, never a code change.
+ * The values below are only the fallback (light) palette.
+ */
+:root {
+  --brand: #0f766e;
+  --brand-foreground: #ffffff;
+  --accent: #f59e0b;
+  --paper: #fbfaf7;
+  --surface: #ffffff;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #e7e5e4;
+  --danger: #b91c1c;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --danger: #fca5a5;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-accent: var(--accent);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.font-heading {
+  /* --heading-font is set per brand on <html>, so resolve it here, not in :root. */
+  font-family: var(--heading-font, var(--font-geist-sans)), ui-serif, Georgia, serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+/* Brand tints. color-mix keeps them right for any brand colour in either mode. */
+.bg-brand-soft {
+  background-color: color-mix(in oklab, var(--brand) 10%, var(--paper));
+}
+.bg-accent-soft {
+  background-color: color-mix(in oklab, var(--accent) 16%, var(--paper));
+}
+.bg-danger-soft {
+  background-color: color-mix(in oklab, var(--danger) 12%, var(--paper));
+}
+/* Brand-coloured text that stays readable: pulled toward the text colour. */
+.text-brand-strong {
+  color: color-mix(in oklab, var(--brand) 80%, var(--ink));
+}
+.ring-brand-soft {
+  --tw-ring-color: color-mix(in oklab, var(--brand) 30%, transparent);
+}
+
+/* "Journey" hero: a dotted route that draws itself once. */
+.journey-route {
+  stroke-dasharray: 2 10;
+  animation: journey-dash 30s linear infinite;
+}
+@keyframes journey-dash {
+  to {
+    stroke-dashoffset: -480;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-plane {
+    display: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/*
+ * ATS themes. The ATS ignores the careers brand. Each person picks a travel
+ * photo theme (profiles.theme): night themes are dark glass over a night photo,
+ * light themes are frosted white glass over a daylight photo. The wallpaper
+ * element streams in with the signed-in user; `:has()` switches the tokens.
+ */
+.ats {
+  --brand: #ff8a3d;
+  --brand-foreground: #1a0d03;
+  --accent: #4fd1c5;
+  --paper: rgb(6 18 25 / 0.5);
+  --surface: rgb(12 32 42 / 0.52);
+  --ink: #eef6f5;
+  --muted: #b2c6c8;
+  --line: rgb(255 255 255 / 0.15);
+  --danger: #ff8a8a;
+  --success: #5ee0a0;
+  --warning: #ffc35c;
+  --solid: #0b1c24;
+  --veil: linear-gradient(180deg, rgb(6 18 25 / 0.25), rgb(6 18 25 / 0.6));
+  --wallpaper: url("/photos/t-campfire.webp");
+  --heading-font: var(--font-geist-sans);
+  --glass-shadow: 0 10px 40px rgb(0 0 0 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  color-scheme: dark;
+  position: relative;
+  isolation: isolate;
+  background: #061219;
+  color: var(--ink);
+}
+.ats:has(.ats-wallpaper[data-theme^="light-"]) {
+  --brand: #d9600f;
+  --brand-foreground: #ffffff;
+  --accent: #0f7f75;
+  --paper: rgb(255 255 255 / 0.55);
+  --surface: rgb(255 255 255 / 0.66);
+  --ink: #10262c;
+  --muted: #3f5960;
+  --line: rgb(16 38 44 / 0.14);
+  --danger: #c0392b;
+  --success: #12804e;
+  --warning: #935f00;
+  --solid: #ffffff;
+  --veil: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.4));
+  --glass-shadow: 0 10px 36px rgb(16 38 44 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  color-scheme: light;
+  background: #dfeef0;
+}
+.ats:has(.ats-wallpaper[data-theme="night-forest"]) { --wallpaper: url("/photos/t-forest.webp"); }
+.ats:has(.ats-wallpaper[data-theme="night-ride"]) { --wallpaper: url("/photos/t-ride.webp"); }
+.ats:has(.ats-wallpaper[data-theme="night-flight"]) { --wallpaper: url("/photos/t-flight.webp"); }
+.ats:has(.ats-wallpaper[data-theme="night-island"]) { --wallpaper: url("/photos/ats-bg.webp"); }
+.ats:has(.ats-wallpaper[data-theme="light-mountains"]) { --wallpaper: url("/photos/t-mountains.webp"); }
+.ats:has(.ats-wallpaper[data-theme="light-ocean"]) { --wallpaper: url("/photos/t-ocean.webp"); }
+
+.ats::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--veil), var(--wallpaper) center / cover no-repeat;
+}
+
+/* Glass: every surface blurs the photo behind it. */
+.ats .bg-surface,
+.ats .glass {
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+.ats .glass {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--glass-shadow);
+}
+.ats .bg-raised {
+  background-color: color-mix(in oklab, var(--ink) 9%, transparent);
+}
+.ats .text-success {
+  color: var(--success);
+}
+.ats .text-warning {
+  color: var(--warning);
+}
+.ats .bg-success-soft {
+  background-color: color-mix(in oklab, var(--success) 18%, transparent);
+}
+.ats .bg-warning-soft {
+  background-color: color-mix(in oklab, var(--warning) 18%, transparent);
+}
+.ats .bg-brand-soft {
+  background-color: color-mix(in oklab, var(--brand) 20%, transparent);
+}
+.ats .bg-accent-soft {
+  background-color: color-mix(in oklab, var(--accent) 18%, transparent);
+}
+.ats .bg-danger-soft {
+  background-color: color-mix(in oklab, var(--danger) 16%, transparent);
+}
+.ats .text-accent {
+  color: var(--accent);
+}
+.ats select option {
+  background: var(--solid);
+  color: var(--ink);
+}
+
+/* Travel widgets: the TAT flight track. */
+.tat-track {
+  position: relative;
+  height: 28px;
+}
+.tat-track .rail {
+  position: absolute;
+  inset: 13px 0 auto;
+  border-top: 2px dashed var(--line);
+}
+.tat-track .done {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--brand));
+}
+.tat-track .done.late {
+  background: linear-gradient(90deg, var(--warning), var(--danger));
+}
+.tat-track .pin {
+  position: absolute;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  border: 2px solid var(--muted);
+  background: var(--solid);
+}
+.tat-track .pin.target {
+  border-color: var(--ink);
+}
+.tat-track .jet {
+  position: absolute;
+  top: 3px;
+  transform: translateX(-50%) rotate(45deg);
+  color: var(--brand);
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--brand) 70%, transparent));
+}

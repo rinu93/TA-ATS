@@ -1,0 +1,189 @@
+# ATS configuration. Everything company-specific about the hiring process is
+# data, defined here: pipelines and their stages, custom fields, application
+# forms and rejection reasons. Admins will also be able to edit these in the
+# ATS settings UI; this file seeds the initial setup.
+
+ats:
+  pipelines:
+    - slug: standard
+      name: Standard
+      description: Applied, TA and HM screening, TA and HM interviews, then offer.
+      is_default: true
+      stages:
+        - { slug: applied,      name: Applied,      category: applied,   color: "#64748b", sla_days: 3 }
+        - { slug: ta-screening, name: TA Screening, category: screening, color: "#0ea5e9", sla_days: 5,  interview_mode: virtual }
+        - { slug: hm-screening, name: HM Screening, category: screening, color: "#38bdf8", sla_days: 7,  interview_mode: virtual }
+        - { slug: ta-interview, name: TA Interview, category: interview, color: "#f59e0b", sla_days: 8,  interview_mode: either }
+        - { slug: hm-interview, name: HM Interview, category: interview, color: "#f97316", sla_days: 10, interview_mode: either }
+        - { slug: offer,        name: Offer,        category: offer,     color: "#22c55e", sla_days: 7 }
+        - { slug: joined,       name: Joined,       category: hired,     color: "#16a34a" }
+
+    - slug: leadership
+      name: Leadership
+      description: Standard stages plus a founder interview, for senior and founder's office roles.
+      stages:
+        - { slug: applied,           name: Applied,           category: applied,   color: "#64748b", sla_days: 3 }
+        - { slug: ta-screening,      name: TA Screening,      category: screening, color: "#0ea5e9", sla_days: 5,  interview_mode: virtual }
+        - { slug: hm-screening,      name: HM Screening,      category: screening, color: "#38bdf8", sla_days: 7,  interview_mode: virtual }
+        - { slug: ta-interview,      name: TA Interview,      category: interview, color: "#f59e0b", sla_days: 8,  interview_mode: either }
+        - { slug: hm-interview,      name: HM Interview,      category: interview, color: "#f97316", sla_days: 10, interview_mode: either }
+        - { slug: founder-interview, name: Founder Interview, category: interview, color: "#a855f7", sla_days: 7,  interview_mode: f2f }
+        - { slug: offer,             name: Offer,             category: offer,     color: "#22c55e", sla_days: 7 }
+        - { slug: joined,            name: Joined,            category: hired,     color: "#16a34a" }
+
+  custom_fields:
+    # Candidate profile
+    - entity: candidate
+      key: work_authorization
+      label: Work authorization
+      field_type: single_select
+      options:
+        - { value: authorized, label: "Authorised to work in India" }
+        - { value: needs_sponsorship, label: Will need a work visa }
+        - { value: unsure, label: Not sure }
+    - entity: candidate
+      key: notice_period_days
+      label: Notice period (days)
+      field_type: number
+    - entity: candidate
+      key: current_company
+      label: Current company
+      field_type: text
+    - entity: candidate
+      key: github_url
+      label: GitHub profile
+      field_type: url
+
+    # Per application
+    - entity: application
+      key: expected_salary
+      label: Expected salary
+      field_type: number
+      help_text: Annual CTC, in the job's currency.
+    - entity: application
+      key: heard_about_us
+      label: Source (self-reported)
+      field_type: single_select
+      options:
+        - { value: linkedin, label: LinkedIn }
+        - { value: referral, label: Referral from a Tripigo employee }
+        - { value: job_board, label: Job board }
+        - { value: naukri, label: Naukri }
+        - { value: event, label: Event or meetup }
+        - { value: other, label: Other }
+    - entity: application
+      key: referrer_name
+      label: Referred by
+      field_type: text
+
+    # Job requisition fields (internal only)
+    - entity: job
+      key: cost_center
+      label: Cost center
+      field_type: text
+      is_required: true
+    - entity: job
+      key: hiring_priority
+      label: Hiring priority
+      field_type: single_select
+      options:
+        - { value: p1, label: P1 - critical }
+        - { value: p2, label: P2 - important }
+        - { value: p3, label: P3 - opportunistic }
+    - entity: job
+      key: backfill
+      label: Backfill
+      field_type: boolean
+
+  application_forms:
+    - slug: standard
+      name: Standard application
+      is_default: true
+      standard_fields:
+        phone: optional
+        location: required
+        linkedin_url: optional
+        portfolio_url: hidden
+        resume: required
+        cover_letter: optional
+      questions:
+        - key: work_authorization
+          label: Are you authorised to work in India?
+          field_type: single_select
+          is_required: true
+          maps_to: candidate.work_authorization
+          options:
+            - { value: authorized, label: "Yes" }
+            - { value: needs_sponsorship, label: I will need a work visa }
+            - { value: unsure, label: Not sure }
+        - key: notice_period_days
+          label: What is your notice period, in days?
+          field_type: number
+          maps_to: candidate.notice_period_days
+        - key: heard_about_us
+          label: How did you hear about us?
+          field_type: single_select
+          maps_to: application.heard_about_us
+          options:
+            - { value: linkedin, label: LinkedIn }
+            - { value: referral, label: Referral from a Tripigo employee }
+            - { value: job_board, label: Job board }
+            - { value: naukri, label: Naukri }
+            - { value: event, label: Event or meetup }
+            - { value: other, label: Other }
+        - key: referrer_name
+          label: If you were referred, who referred you?
+          field_type: text
+          maps_to: application.referrer_name
+
+    - slug: engineering
+      name: Engineering application
+      standard_fields:
+        location: required
+        portfolio_url: optional
+        cover_letter: hidden
+      questions:
+        - key: work_authorization
+          label: Are you authorised to work in India?
+          field_type: single_select
+          is_required: true
+          maps_to: candidate.work_authorization
+          options:
+            - { value: authorized, label: "Yes" }
+            - { value: needs_sponsorship, label: I will need a work visa }
+            - { value: unsure, label: Not sure }
+        - key: github_url
+          label: GitHub or code sample link
+          field_type: url
+          maps_to: candidate.github_url
+          help_text: Optional, but helpful. Public repos or a gist are both fine.
+        - key: languages
+          label: Which languages have you used in production?
+          field_type: multi_select
+          options:
+            - { value: typescript, label: TypeScript }
+            - { value: python, label: Python }
+            - { value: go, label: Go }
+            - { value: kotlin, label: Kotlin / Java }
+            - { value: sql, label: SQL }
+            - { value: other, label: Other }
+        - key: expected_salary
+          label: What is your expected annual CTC (INR)?
+          field_type: number
+          maps_to: application.expected_salary
+        - key: proudest_work
+          label: Tell us about a piece of work you are proud of.
+          field_type: long_text
+          is_required: true
+          help_text: A few paragraphs is perfect. Links welcome.
+
+  rejection_reasons:
+    - { slug: skills-mismatch,         label: Skills or experience mismatch,      rejected_by: company }
+    - { slug: stronger-candidate,      label: Moved forward with another candidate, rejected_by: company }
+    - { slug: assessment-not-passed,   label: Assessment not passed,               rejected_by: company }
+    - { slug: compensation-mismatch,   label: Compensation expectations mismatch,  rejected_by: company }
+    - { slug: position-closed,         label: Position closed or filled,           rejected_by: company }
+    - { slug: location-authorization,  label: Location or work authorization,      rejected_by: company }
+    - { slug: accepted-other-offer,    label: Accepted another offer,              rejected_by: candidate }
+    - { slug: not-interested,          label: No longer interested,                rejected_by: candidate }
+    - { slug: unresponsive,            label: Stopped responding,                  rejected_by: candidate }
