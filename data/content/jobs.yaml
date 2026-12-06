@@ -2,257 +2,285 @@
 # These exist so the careers site has realistic data from day one.
 
 jobs:
-  - slug: senior-backend-engineer-platform
-    requisition_code: ENG-1042
-    title: Senior Backend Engineer, Platform
+  - slug: senior-travel-consultant-europe
+    requisition_code: TD-0142
+    title: Senior Travel Consultant, Europe
+    department: trip-design
+    locations: [bengaluru]
+    employment_type: full_time
+    workplace_type: onsite
+    experience_level: senior
+    status: open
+    published_at: 2026-11-28T04:30:00Z
+    custom_fields: { cost_center: CC-TD-EU, hiring_priority: p1, backfill: false }
+    salary: { min: 600000, max: 900000, currency: INR, period: year, show: true }
+    summary: >-
+      Turn travellers' Europe daydreams into personalised, day-by-day itineraries,
+      and guide them from first call to booking.
+    description_md: |
+      ## About the role
+      You will own the conversation with travellers planning trips to Europe:
+      understanding what they want, designing an itinerary that fits, and
+      guiding them confidently to booking. You will be the expert they trust.
+
+      ## What you'll do
+      - Consult with travellers by phone, chat and video to understand their trip
+      - Design and refine personalised itineraries on our trip-builder platform
+      - Advise on routes, stays, experiences, visas and budgets
+      - Convert enquiries into bookings and hit monthly targets
+      - Share destination knowledge with the wider trip design team
+
+      ## What we're looking for
+      - 3+ years in international leisure travel sales or consulting
+      - Deep knowledge of at least three European countries
+      - Excellent spoken and written English; another language is a plus
+      - A genuine love of travel and of helping people
+
+  - slug: destination-specialist-southeast-asia
+    requisition_code: TD-0151
+    title: Destination Specialist, Southeast Asia
+    department: trip-design
+    locations: [singapore]
+    employment_type: full_time
+    workplace_type: hybrid
+    experience_level: mid
+    status: open
+    published_at: 2026-12-02T03:00:00Z
+    custom_fields: { cost_center: CC-TD-SEA, hiring_priority: p2 }
+    summary: >-
+      Be our go-to expert for Bali, Thailand, Vietnam and beyond, shaping the
+      experiences we offer and the itineraries we design.
+    description_md: |
+      ## About the role
+      You will curate the best of Southeast Asia for our travellers: discovering
+      stays and experiences, keeping our destination content sharp, and helping
+      trip designers build itineraries that feel truly local.
+
+      ## What you'll do
+      - Research and recommend hotels, experiences and routes across the region
+      - Work with local partners on quality and pricing
+      - Train trip designers and review complex itineraries
+      - Visit destinations to keep our knowledge first-hand
+
+      ## What we're looking for
+      - 2+ years in travel product, destination management or tour operations
+      - Lived or travelled extensively in Southeast Asia
+      - Strong relationship-building and negotiation skills
+
+  - slug: backend-engineer-itinerary-platform
+    requisition_code: ENG-0311
+    title: Backend Engineer, Itinerary Platform
     department: engineering
-    locations: [bengaluru, london]
+    locations: [bengaluru, remote]
     employment_type: full_time
     workplace_type: hybrid
     experience_level: senior
     status: open
-    published_at: 2026-11-18T09:00:00Z
+    published_at: 2026-11-20T04:30:00Z
     pipeline: engineering
     application_form: engineering
     custom_fields: { cost_center: CC-ENG-PLAT, hiring_priority: p1, backfill: false }
-    salary: { min: 95000, max: 125000, currency: GBP, period: year, show: true }
+    salary: { min: 2800000, max: 4200000, currency: INR, period: year, show: true }
     summary: >-
-      Design and run the event-driven core that powers scheduling for 600+
-      hospitals, at a scale where every millisecond and every edge case matters.
+      Build the engine that assembles flights, stays, transfers and activities
+      into millions of personalised itineraries, in real time.
     description_md: |
       ## About the role
-      The Platform team owns the services every Lumora product is built on:
-      identity, scheduling primitives, our event bus and the public API. You will
-      design new capabilities, make the existing ones faster and more reliable,
-      and help other teams build on top of them with confidence.
+      The Itinerary Platform team owns the services that search, price and
+      assemble trips: supplier integrations, our pricing engine and the APIs
+      behind the trip builder. You will design new capabilities and make the
+      existing ones faster and more reliable.
 
       ## What you'll do
-      - Design and build backend services in TypeScript and Go on Postgres and Kafka
-      - Own reliability for critical paths, including on-call (one week in six)
-      - Lead technical design reviews and write clear, decision-ready docs
-      - Mentor engineers across the platform and product teams
+      - Build backend services in TypeScript and Python on Postgres and Kafka
+      - Integrate flight, hotel and activity suppliers at scale
+      - Improve search and pricing latency on critical traveller journeys
+      - Own reliability for what you ship, including on-call
 
       ## What we're looking for
-      - 6+ years building production backend systems
-      - Deep experience with relational databases and data modelling
-      - A track record of improving reliability in systems people depend on
-      - Clear written communication
+      - 4+ years building production backend systems
+      - Strong data modelling and SQL skills
+      - Experience with third-party integrations and caching
+      - Travel-tech experience is a bonus, not a requirement
 
-      ## Nice to have
-      - Experience in healthcare, scheduling or other regulated domains
-      - Familiarity with event sourcing or CQRS
-
-  - slug: product-designer-clinical-workflows
-    requisition_code: DES-0311
-    title: Product Designer, Clinical Workflows
+  - slug: product-designer-trip-builder
+    requisition_code: DES-0042
+    title: Product Designer, Trip Builder
     department: product-design
-    locations: [london, remote]
+    locations: [bengaluru, remote]
     employment_type: full_time
     workplace_type: remote
     experience_level: mid
     status: open
-    published_at: 2026-11-25T09:00:00Z
+    published_at: 2026-11-25T04:30:00Z
     custom_fields: { cost_center: CC-PD, hiring_priority: p2 }
-    salary: { min: 65000, max: 82000, currency: GBP, period: year, show: true }
+    salary: { min: 1800000, max: 2600000, currency: INR, period: year, show: true }
     summary: >-
-      Shape the tools nurses and coordinators use every shift, from discovery on
-      the ward to polished, accessible interfaces.
+      Design the experience travellers use to build and customise their dream
+      trip, on web and mobile.
     description_md: |
       ## About the role
-      You will join a cross-functional squad focused on how clinical teams plan
-      and hand over shifts. Expect to spend real time with users in hospitals,
-      and to turn messy, high-stakes workflows into calm and clear software.
+      Our trip builder is where a vague idea becomes a real holiday. You will
+      own its experience end to end, from research with travellers to polished,
+      accessible interfaces used by millions.
 
       ## What you'll do
-      - Run discovery with clinicians, coordinators and operations leads
-      - Prototype quickly, test with real users, and iterate
-      - Deliver high-quality, accessible UI in our design system
+      - Run research with travellers and trip designers
+      - Prototype, test and iterate quickly
+      - Deliver high-quality UI in our design system
       - Partner closely with engineers through build and launch
 
       ## What we're looking for
-      - 3+ years of product design experience in complex B2B or SaaS products
-      - A portfolio showing end-to-end work, from research to shipped product
-      - Strong interaction design and systems thinking
+      - 3+ years of product design in consumer or marketplace products
+      - A portfolio showing end-to-end work
+      - Strong interaction design and visual craft
 
-  - slug: data-engineer
-    requisition_code: DAT-0207
-    title: Data Engineer
-    department: data
-    locations: [bengaluru]
-    employment_type: full_time
-    workplace_type: hybrid
-    experience_level: mid
-    status: open
-    published_at: 2026-11-20T09:00:00Z
-    pipeline: engineering
-    application_form: engineering
-    custom_fields: { cost_center: CC-DATA, hiring_priority: p2 }
-    summary: >-
-      Build the pipelines and models behind our analytics and forecasting products,
-      in Python, dbt and Postgres.
-    description_md: |
-      ## About the role
-      Our Data & AI team turns operational data from hundreds of hospitals into
-      staffing forecasts and insights. You will own pipelines end to end, from
-      ingestion to well-modelled, well-tested datasets.
-
-      ## What you'll do
-      - Build and maintain batch and streaming pipelines in Python
-      - Model data in dbt with strong testing and documentation
-      - Work with analysts and ML engineers to ship data products
-      - Improve data quality monitoring and lineage
-
-      ## What we're looking for
-      - 3+ years in data engineering
-      - Strong Python and SQL
-      - Experience with orchestration (Airflow, Dagster or similar)
-
-  - slug: enterprise-account-executive
-    requisition_code: SAL-0118
-    title: Enterprise Account Executive
-    department: sales
-    locations: [austin, remote]
+  - slug: performance-marketing-manager
+    requisition_code: MKT-0077
+    title: Performance Marketing Manager
+    department: marketing
+    locations: [bengaluru, dubai]
     employment_type: full_time
     workplace_type: hybrid
     experience_level: senior
     status: open
-    published_at: 2026-11-10T09:00:00Z
-    custom_fields: { cost_center: CC-SALES-NA, hiring_priority: p1, backfill: true }
-    salary: { min: 140000, max: 170000, currency: USD, period: year, show: true }
+    published_at: 2026-12-01T04:30:00Z
+    custom_fields: { cost_center: CC-MKT, hiring_priority: p1 }
+    salary: { min: 2000000, max: 3000000, currency: INR, period: year, show: false }
     summary: >-
-      Lead complex sales cycles with large health systems across North America.
+      Own paid acquisition across search, social and meta-search, and find the
+      travellers who'll love what we do.
     description_md: |
       ## About the role
-      You will own the full sales cycle with large health systems, from first
-      conversation through to signature, working with solutions engineering,
-      security and leadership to land multi-year partnerships.
+      You will lead our paid acquisition channels across India and the GCC,
+      owning budgets, experiments and growth targets.
 
       ## What you'll do
-      - Build and manage a pipeline of enterprise healthcare opportunities
-      - Run multi-stakeholder sales cycles with clinical and executive buyers
-      - Forecast accurately and keep CRM data clean
-      - Feed customer insight back to product
+      - Plan and run campaigns across Google, Meta and travel meta-search
+      - Own CAC, ROAS and funnel conversion for your channels
+      - Run disciplined experiments on creative, audiences and landing pages
+      - Partner with analytics on attribution and forecasting
 
       ## What we're looking for
-      - 5+ years of closing enterprise SaaS deals, ideally in healthcare
-      - Experience with deal sizes above $250k ARR
-      - Comfortable with travel (around 30%)
+      - 5+ years in performance marketing, ideally in travel or e-commerce
+      - Hands-on with ad platforms and analytics tools
+      - Strong commercial judgement and comfort with numbers
 
-  - slug: customer-success-manager
-    requisition_code: CS-0092
-    title: Customer Success Manager
-    department: customer-success
-    locations: [austin]
+  - slug: on-trip-support-associate
+    requisition_code: CX-0210
+    title: On-Trip Support Associate (24x7)
+    department: customer-experience
+    locations: [bengaluru]
+    employment_type: full_time
+    workplace_type: onsite
+    experience_level: entry
+    status: open
+    headcount: 8
+    published_at: 2026-11-30T04:30:00Z
+    custom_fields: { cost_center: CC-CX, hiring_priority: p2 }
+    summary: >-
+      Be the calm voice travellers reach when plans change mid-trip, and solve it
+      before it spoils their holiday.
+    description_md: |
+      ## About the role
+      Our on-trip support desk looks after travellers while they're away:
+      rebooking missed transfers, finding a new hotel at midnight, or simply
+      answering "what time is my pickup?". Rotational shifts, including nights.
+
+      ## What you'll do
+      - Resolve traveller issues by phone, chat and WhatsApp
+      - Coordinate with hotels, transfer partners and airlines in real time
+      - Escalate and follow through until every issue is closed
+      - Keep travellers informed and reassured
+
+      ## What we're looking for
+      - Excellent communication in English; Hindi or a regional language is a plus
+      - Calm under pressure, with strong problem-solving instincts
+      - Comfortable with rotational shifts
+      - Freshers welcome
+
+  - slug: visa-operations-executive
+    requisition_code: OPS-0058
+    title: Visa Operations Executive
+    department: operations
+    locations: [bengaluru]
     employment_type: full_time
     workplace_type: onsite
     experience_level: mid
     status: open
-    published_at: 2026-11-28T09:00:00Z
-    custom_fields: { cost_center: CC-CS, hiring_priority: p2 }
+    published_at: 2026-11-18T04:30:00Z
+    custom_fields: { cost_center: CC-OPS, hiring_priority: p3 }
     summary: >-
-      Be a trusted partner to a portfolio of hospital customers, from onboarding
-      through renewal and growth.
+      Guide travellers through visa applications for 40+ countries, accurately
+      and on time.
     description_md: |
       ## About the role
-      You will be the main point of contact for a portfolio of hospitals and
-      clinic groups, making sure they get real, measurable value from Lumora.
+      You will help travellers get the right visa, the first time: checking
+      documents, preparing applications and tracking them through to approval.
 
       ## What you'll do
-      - Lead onboarding and adoption plans for new customers
-      - Run regular business reviews with operational and clinical leaders
-      - Spot risks early and turn them around
-      - Partner with sales on renewals and expansion
+      - Advise travellers on visa requirements and timelines
+      - Review documents and prepare applications for Schengen, UK, US and more
+      - Coordinate with embassies, VFS and partner agents
+      - Keep our visa knowledge base current
 
       ## What we're looking for
-      - 2+ years in customer success or account management for B2B software
-      - Excellent communication with both clinical and technical audiences
+      - 2+ years of visa processing experience
+      - Strong attention to detail and organisation
+      - Clear, reassuring communication
 
-  - slug: talent-acquisition-partner
-    requisition_code: PPL-0040
-    title: Talent Acquisition Partner
-    department: people
-    locations: [london, remote]
-    employment_type: full_time
-    workplace_type: remote
-    experience_level: mid
-    status: open
-    published_at: 2026-12-01T09:00:00Z
-    custom_fields: { cost_center: CC-PEOPLE, hiring_priority: p2 }
-    salary: { min: 52000, max: 64000, currency: GBP, period: year, show: false }
-    summary: >-
-      Partner with engineering and product leaders to hire the people who will
-      define Lumora's next chapter.
-    description_md: |
-      ## About the role
-      You will run full-cycle hiring for engineering and product roles across
-      EMEA, acting as a trusted advisor to hiring managers and an outstanding
-      guide for every candidate.
-
-      ## What you'll do
-      - Own full-cycle recruiting for 8 to 12 open roles at a time
-      - Source proactively and build long-term talent pipelines
-      - Coach hiring managers on structured, fair interviewing
-      - Use data to improve our process and candidate experience
-
-      ## What we're looking for
-      - 3+ years in-house or agency tech recruiting
-      - A track record of hiring senior engineers or designers
-      - Good with numbers and comfortable with an ATS
-
-  - slug: software-engineering-intern-2027
-    requisition_code: ENG-INT-27
-    title: Software Engineering Intern (Summer 2027)
-    department: engineering
-    locations: [bengaluru, london]
+  - slug: travel-design-intern-2027
+    requisition_code: TD-INT-27
+    title: Travel Design Intern (Summer 2027)
+    department: trip-design
+    locations: [bengaluru]
     employment_type: internship
-    workplace_type: hybrid
+    workplace_type: onsite
     experience_level: entry
     status: open
-    headcount: 6
-    published_at: 2026-11-01T09:00:00Z
-    closes_at: 2027-02-28T23:59:00Z
+    headcount: 10
+    published_at: 2026-11-01T04:30:00Z
+    closes_at: 2027-02-28T18:29:00Z
     pipeline: early-careers
-    custom_fields: { cost_center: CC-ENG-EC, hiring_priority: p3 }
+    custom_fields: { cost_center: CC-TD-EC, hiring_priority: p3 }
     summary: >-
-      A 12-week paid internship on a real product team, with a mentor, a real
-      project and a real shot at a graduate offer.
+      A paid, 10-week internship learning to design real trips for real
+      travellers, with a mentor and a shot at a full-time offer.
     description_md: |
       ## About the programme
-      Interns join a product or platform team for 12 weeks, ship real features
-      to production, and present their work to the whole company at the end of
-      the summer.
+      Interns join the trip design team for 10 weeks, learn our destinations and
+      tools, and design itineraries for real travellers with a mentor's support.
 
       ## What we're looking for
-      - Currently studying computer science or a related subject, graduating in 2028
-      - Some experience building software, through coursework, projects or open source
-      - Curiosity, and a willingness to ask lots of questions
+      - Graduating in 2027 or 2028, any discipline
+      - Curious about the world and great with people
+      - Clear communication and a love of planning
 
   # Not shown on the careers site: still being approved.
-  - slug: head-of-security
-    requisition_code: ENG-1050
-    title: Head of Security
-    department: engineering
-    locations: [london]
+  - slug: head-of-supply-partnerships
+    requisition_code: OPS-0060
+    title: Head of Supply Partnerships
+    department: operations
+    locations: [dubai]
     employment_type: full_time
     workplace_type: hybrid
     experience_level: executive
     status: draft
-    custom_fields: { cost_center: CC-SEC, hiring_priority: p1 }
+    custom_fields: { cost_center: CC-OPS-SUP, hiring_priority: p1 }
     description_md: Draft - pending headcount approval.
 
   # Not shown on the careers site: filled.
-  - slug: frontend-engineer-design-systems
-    requisition_code: ENG-0998
-    title: Frontend Engineer, Design Systems
-    department: engineering
-    locations: [london]
-    employment_type: full_time
-    workplace_type: hybrid
+  - slug: content-writer-destinations
+    requisition_code: MKT-0061
+    title: Content Writer, Destinations
+    department: marketing
+    locations: [remote]
+    employment_type: contract
+    workplace_type: remote
     experience_level: mid
     status: closed
-    published_at: 2026-09-01T09:00:00Z
-    pipeline: engineering
-    custom_fields: { cost_center: CC-ENG-DS, hiring_priority: p2 }
+    published_at: 2026-09-01T04:30:00Z
+    custom_fields: { cost_center: CC-MKT-CNT, hiring_priority: p2 }
     description_md: |
-      Build and maintain our React design system used across every Lumora product.
+      Write destination guides and itinerary inspiration for our website and app.
       This role has been filled.

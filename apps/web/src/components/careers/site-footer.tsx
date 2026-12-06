@@ -17,7 +17,7 @@ const NETWORK_LABELS: Record<string, string> = {
 export function SiteFooter({ company }: { company: CompanyProfile }) {
   const { site_config: config } = company;
   return (
-    <footer className="mt-24 border-t border-line bg-white/60">
+    <footer className="mt-24 border-t border-line bg-surface/60">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[2fr_1fr_1fr]">
         <div className="max-w-md">
           <p className="font-heading text-lg font-semibold">{company.name}</p>

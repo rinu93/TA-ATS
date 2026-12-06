@@ -74,7 +74,7 @@ ats:
       field_type: single_select
       options:
         - { value: linkedin, label: LinkedIn }
-        - { value: referral, label: Referral from a Lumora employee }
+        - { value: referral, label: Referral from a Voyara employee }
         - { value: job_board, label: Job board }
         - { value: event, label: Event or meetup }
         - { value: other, label: Other }
@@ -133,7 +133,7 @@ ats:
           maps_to: application.heard_about_us
           options:
             - { value: linkedin, label: LinkedIn }
-            - { value: referral, label: Referral from a Lumora employee }
+            - { value: referral, label: Referral from a Voyara employee }
             - { value: job_board, label: Job board }
             - { value: event, label: Event or meetup }
             - { value: other, label: Other }

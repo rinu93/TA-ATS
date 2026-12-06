@@ -1,19 +1,22 @@
 departments:
+  - slug: trip-design
+    name: Trip Design & Sales
+    description: Travel consultants and destination experts who craft every itinerary.
+  - slug: customer-experience
+    name: Customer Experience
+    description: On-trip support, around the clock and around the world.
+  - slug: operations
+    name: Travel Operations
+    description: Bookings, visas, suppliers and everything that makes a trip run on time.
   - slug: engineering
     name: Engineering
-    description: Platform, product engineering, infrastructure and security.
+    description: The itinerary platform, pricing engine and traveller apps.
   - slug: product-design
     name: Product & Design
-    description: Product management, product design and user research.
-  - slug: data
-    name: Data & AI
-    description: Analytics, data engineering and applied machine learning.
-  - slug: sales
-    name: Sales
-    description: New business across health systems and clinic groups.
-  - slug: customer-success
-    name: Customer Success
-    description: Onboarding, support and long-term partnerships with our customers.
+    description: Product management, design and research.
+  - slug: marketing
+    name: Marketing
+    description: Brand, content, performance and partnerships.
   - slug: people
     name: People
-    description: Talent acquisition, people operations and workplace.
+    description: Talent acquisition, people operations and culture.

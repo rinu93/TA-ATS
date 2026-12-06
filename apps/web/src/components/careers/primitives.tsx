@@ -1,4 +1,9 @@
 import {
+  Compass,
+  Globe,
+  Luggage,
+  Plane,
+  Route,
   Baby,
   BookOpen,
   Heart,
@@ -37,6 +42,11 @@ const ICONS: Record<string, LucideIcon> = {
   users: Users,
   wallet: Wallet,
   laptop: Laptop,
+  compass: Compass,
+  globe: Globe,
+  luggage: Luggage,
+  plane: Plane,
+  route: Route,
 };
 
 export function ContentIcon({ name, className }: { name: string | null; className?: string }) {
@@ -137,7 +147,7 @@ export function Markdown({ children, className = "" }: { children: string; class
 
 export function Pill({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-line bg-white px-2.5 py-0.5 text-xs font-medium text-muted">
+    <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-medium text-muted">
       {children}
     </span>
   );

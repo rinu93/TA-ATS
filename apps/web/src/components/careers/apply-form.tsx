@@ -14,9 +14,9 @@ import {
 } from "@/lib/careers/types";
 
 const inputClass =
-  "w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-base shadow-xs transition " +
+  "w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-base shadow-xs transition " +
   "placeholder:text-muted/60 focus:border-brand focus:outline-none focus:ring-4 ring-brand-soft " +
-  "aria-[invalid=true]:border-red-500 sm:text-sm";
+  "aria-[invalid=true]:border-danger sm:text-sm";
 
 function Field({
   id,
@@ -38,7 +38,7 @@ function Field({
       <label htmlFor={id} className="text-sm font-medium">
         {label}
         {required ? (
-          <span className="text-red-600" aria-hidden>
+          <span className="text-danger" aria-hidden>
             {" "}
             *
           </span>
@@ -53,7 +53,7 @@ function Field({
       ) : null}
       {children}
       {error ? (
-        <p id={`${id}-error`} className="text-sm text-red-700">
+        <p id={`${id}-error`} className="text-sm text-danger">
           {error}
         </p>
       ) : null}
@@ -230,7 +230,7 @@ export function ApplyForm({
           ref={alertRef}
           tabIndex={-1}
           role="alert"
-          className="flex gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+          className="flex gap-3 rounded-xl border border-danger/40 bg-danger-soft p-4 text-sm text-danger"
         >
           <CircleAlert aria-hidden className="size-5 shrink-0" />
           <div>
@@ -281,7 +281,7 @@ export function ApplyForm({
             >
               <label
                 htmlFor="resume"
-                className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-line bg-white px-4 py-4 text-sm text-muted hover:border-brand/50"
+                className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-line bg-surface px-4 py-4 text-sm text-muted hover:border-brand/50"
               >
                 <FileText aria-hidden className="size-5 text-brand" />
                 <input
@@ -363,7 +363,7 @@ export function ApplyForm({
           </span>
         </label>
         {err.consent ? (
-          <p id="consent-error" className="text-sm text-red-700">
+          <p id="consent-error" className="text-sm text-danger">
             {err.consent}
           </p>
         ) : null}

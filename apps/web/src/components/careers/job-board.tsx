@@ -47,7 +47,7 @@ function Select({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-11 rounded-xl border border-line bg-white px-3 text-base font-normal sm:text-sm"
+        className="h-11 rounded-xl border border-line bg-surface px-3 text-base font-normal sm:text-sm"
       >
         <option value="">All</option>
         {options.map((o) => (
@@ -112,7 +112,7 @@ export function JobBoard({
   return (
     <div className="grid gap-10 lg:grid-cols-[17rem_1fr]">
       <aside aria-label="Filter jobs" className="lg:sticky lg:top-24 lg:self-start">
-        <div className="space-y-4 rounded-2xl border border-line bg-white p-4 sm:p-5">
+        <div className="space-y-4 rounded-2xl border border-line bg-surface p-4 sm:p-5">
           <label className="flex flex-col gap-1.5 text-sm font-medium">
             Search
             <span className="relative">
@@ -122,7 +122,7 @@ export function JobBoard({
                 value={filters.q}
                 onChange={(e) => setFilter("q", e.target.value)}
                 placeholder="Title or keyword"
-                className="h-11 w-full rounded-xl border border-line bg-white pr-3 pl-9 text-base font-normal sm:text-sm"
+                className="h-11 w-full rounded-xl border border-line bg-surface pr-3 pl-9 text-base font-normal sm:text-sm"
               />
             </span>
           </label>

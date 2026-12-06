@@ -1,10 +1,12 @@
-import { ArrowRight, Building2, Globe, MapPin, Quote } from "lucide-react";
+import { ArrowRight, Building2, Clock, Globe, MapPin, Quote } from "lucide-react";
 import Link from "next/link";
 
 import type {
   CareersJob,
   CompanyProfile,
   CultureValue,
+  HiringStep,
+  Highlights,
   Location,
   Perk,
   Testimonial,
@@ -13,17 +15,62 @@ import type {
 import { JobList } from "./jobs";
 import { Container, ContentIcon, Markdown, Section } from "./primitives";
 
+const ROUTE = "M40 380 C 220 120, 430 430, 640 210 S 930 70, 1060 150";
+const STOPS = [
+  [40, 380],
+  [365, 300],
+  [640, 210],
+  [1060, 150],
+] as const;
+
+/** Background art behind the hero, chosen by brand.hero_style. Purely decorative. */
+function HeroDecoration({ style }: { style: "glow" | "journey" }) {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      <div className="absolute -top-32 -right-24 size-[28rem] rounded-full bg-accent opacity-15 blur-3xl" />
+      <div className="absolute -bottom-40 left-1/3 size-[32rem] rounded-full bg-brand opacity-15 blur-3xl" />
+      {style === "journey" ? (
+        <svg
+          viewBox="0 0 1100 480"
+          preserveAspectRatio="xMidYMid slice"
+          className="absolute inset-0 h-full w-full opacity-60"
+          // Fade the route out behind the headline so it never competes with text.
+          style={{
+            maskImage: "linear-gradient(to right, transparent 0%, transparent 38%, black 62%)",
+            WebkitMaskImage: "linear-gradient(to right, transparent 0%, transparent 38%, black 62%)",
+          }}
+        >
+          <path
+            d={ROUTE}
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            className="journey-route"
+          />
+          {STOPS.map(([x, y]) => (
+            <g key={`${x}-${y}`}>
+              <circle cx={x} cy={y} r="9" fill="var(--accent)" opacity="0.25" />
+              <circle cx={x} cy={y} r="4" fill="var(--accent)" />
+            </g>
+          ))}
+          <g className="journey-plane" fill="var(--brand)">
+            <path d="M-12 0 L-4 -3 L2 -12 L6 -12 L3 -3 L12 -2 L14 0 L12 2 L3 3 L6 12 L2 12 L-4 3 Z" />
+            <animateMotion dur="16s" repeatCount="indefinite" rotate="auto" path={ROUTE} />
+          </g>
+        </svg>
+      ) : null}
+    </div>
+  );
+}
+
 export function Hero({ company, openRoles }: { company: CompanyProfile; openRoles: number }) {
   return (
     <section className="relative overflow-hidden border-b border-line">
-      {/* Decorative brand shapes */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-32 -right-24 size-[28rem] rounded-full bg-accent opacity-20 blur-3xl" />
-        <div className="absolute -bottom-40 left-1/3 size-[32rem] rounded-full bg-brand opacity-15 blur-3xl" />
-      </div>
+      <HeroDecoration style={company.brand.hero_style} />
       <Container className="relative grid gap-12 py-20 sm:py-28 lg:grid-cols-[1.4fr_1fr] lg:items-center">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3 py-1 text-sm font-medium text-muted">
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 text-sm font-medium text-muted">
             <span className="size-2 rounded-full bg-brand" />
             {openRoles} open {openRoles === 1 ? "role" : "roles"} at {company.name}
           </p>
@@ -43,7 +90,7 @@ export function Hero({ company, openRoles }: { company: CompanyProfile; openRole
             </Link>
             <Link
               href="/culture"
-              className="inline-flex items-center rounded-full border border-line bg-white px-6 py-3 font-semibold transition hover:border-ink/30"
+              className="inline-flex items-center rounded-full border border-line bg-surface px-6 py-3 font-semibold transition hover:border-ink/30"
             >
               Life at {company.name}
             </Link>
@@ -62,7 +109,7 @@ export function Hero({ company, openRoles }: { company: CompanyProfile; openRole
               <div
                 key={s.label}
                 className={`rounded-2xl p-6 shadow-sm ${
-                  i % 3 === 0 ? "bg-brand text-brand-foreground" : "border border-line bg-white"
+                  i % 3 === 0 ? "bg-brand text-brand-foreground" : "border border-line bg-surface"
                 }`}
               >
                 <dt className={`text-sm ${i % 3 === 0 ? "opacity-80" : "text-muted"}`}>{s.label}</dt>
@@ -149,7 +196,7 @@ export function CultureGrid({
     >
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {values.map((v) => (
-          <li key={v.id} className="rounded-2xl border border-line bg-white p-7 shadow-xs">
+          <li key={v.id} className="rounded-2xl border border-line bg-surface p-7 shadow-xs">
             <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-soft text-brand-strong">
               <ContentIcon name={v.icon} className="size-5" />
             </span>
@@ -170,7 +217,7 @@ export function PerksGrid({ perks }: { perks: Perk[] }) {
       eyebrow="Benefits"
       title="Looking after you"
       intro="Support for your health, your growth and your life outside work."
-      className="bg-white/60"
+      className="bg-surface/60"
     >
       <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {perks.map((p) => (
@@ -279,7 +326,7 @@ export function LocationsGrid({
         {locations.map((loc) => {
           const n = counts.get(loc.id) ?? 0;
           return (
-            <li key={loc.id} className="flex flex-col rounded-2xl border border-line bg-white p-6">
+            <li key={loc.id} className="flex flex-col rounded-2xl border border-line bg-surface p-6">
               <div className="flex items-center justify-between">
                 <span className="inline-flex size-10 items-center justify-center rounded-xl bg-brand-soft text-brand-strong">
                   {loc.is_remote ? (
@@ -327,6 +374,91 @@ export function JobsPreview({ jobs, heading }: { jobs: CareersJob[]; heading: st
       }
     >
       <JobList jobs={jobs.slice(0, 5)} />
+    </Section>
+  );
+}
+
+/** Generic showcase (destinations, products, programmes). Image optional. */
+export function HighlightsSection({ highlights }: { highlights: CompanyProfile["highlights"] }) {
+  if (!("items" in highlights) || !highlights.items.length) return null;
+  const h = highlights as Highlights;
+  return (
+    <Section id="highlights" eyebrow={h.eyebrow ?? undefined} title={h.heading} intro={h.intro}>
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {h.items.map((item, i) => (
+          <li
+            key={item.title}
+            className="group relative isolate flex min-h-52 flex-col justify-end overflow-hidden rounded-2xl border border-line p-6"
+          >
+            {item.image_url ? (
+              // eslint-disable-next-line @next/next/no-img-element -- content-managed image
+              <img
+                src={item.image_url}
+                alt=""
+                className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            ) : (
+              <div
+                aria-hidden
+                className="absolute inset-0 -z-20 transition duration-500 group-hover:scale-105"
+                style={{
+                  // Varied brand/accent gradients when no photo is provided.
+                  background: `radial-gradient(120% 90% at ${i % 2 ? "0% 0%" : "100% 0%"}, color-mix(in oklab, var(${
+                    i % 3 === 1 ? "--accent" : "--brand"
+                  }) 55%, transparent), transparent 70%), var(--surface)`,
+                }}
+              />
+            )}
+            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-paper/95 via-paper/40 to-transparent" />
+            {item.tag ? (
+              <span className="absolute top-5 left-5 rounded-full border border-line bg-paper/70 px-2.5 py-0.5 text-xs font-medium backdrop-blur">
+                {item.tag}
+              </span>
+            ) : null}
+            <h3 className="font-heading text-2xl font-semibold">{item.title}</h3>
+            {item.subtitle ? <p className="mt-1 text-sm text-muted">{item.subtitle}</p> : null}
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/** The candidate journey, shown as a route with stops. */
+export function ProcessSection({ steps, heading }: { steps: HiringStep[]; heading: string }) {
+  if (!steps.length) return null;
+  return (
+    <Section
+      id="process"
+      eyebrow="How hiring works"
+      title={heading}
+      intro="No surprises: here's every stop between applying and your first day."
+      className="bg-surface/40"
+    >
+      <ol className="relative grid gap-8 md:grid-cols-[repeat(auto-fit,minmax(0,1fr))] md:gap-6">
+        {/* The dotted route connecting the stops (horizontal on desktop, vertical on mobile). */}
+        <div
+          aria-hidden
+          className="absolute top-5 bottom-5 left-5 border-l-2 border-dashed border-accent/50 md:top-5 md:right-[10%] md:bottom-auto md:left-[10%] md:border-t-2 md:border-l-0"
+        />
+        {steps.map((step, i) => (
+          <li key={step.title} className="relative flex gap-4 md:flex-col md:items-center md:text-center">
+            <span className="relative z-10 inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-brand font-semibold text-brand-foreground ring-8 ring-paper">
+              {i + 1}
+            </span>
+            <div>
+              <h3 className="font-semibold">{step.title}</h3>
+              {step.duration ? (
+                <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-brand-strong">
+                  <Clock aria-hidden className="size-3.5" />
+                  {step.duration}
+                </p>
+              ) : null}
+              <p className="mt-2 text-sm text-muted">{step.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }

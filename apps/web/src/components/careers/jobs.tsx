@@ -40,7 +40,7 @@ export function JobCard({ job }: { job: CareersJob }) {
     <li>
       <Link
         href={`/jobs/${job.slug}`}
-        className="group flex items-center gap-6 rounded-2xl border border-line bg-white p-6 transition hover:border-brand/40 hover:shadow-md"
+        className="group flex items-center gap-6 rounded-2xl border border-line bg-surface p-6 transition hover:border-brand/40 hover:shadow-md"
       >
         <div className="min-w-0 flex-1">
           {job.department ? (

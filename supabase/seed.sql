@@ -5,17 +5,21 @@
 
 begin;
 
-insert into public.company_profile (id, name, legal_name, tagline, about_md, mission, website_url, logo_url, hero_image_url, brand, stats, social_links, site_config)
+insert into public.company_profile (id, name, legal_name, tagline, about_md, mission, website_url, logo_url, hero_image_url, brand, stats, social_links, site_config, hiring_process, highlights)
 values
-  (true, 'Lumora', 'Lumora Technologies Ltd.', 'Build the tools that help clinicians spend more time with patients.', 'Lumora builds scheduling, staffing and patient-flow software used by more
-than 600 hospitals and clinics. Our products quietly remove hours of
-admin work from every shift, so nurses and doctors can spend that time with
-patients instead.
+  (true, 'Voyara', 'Voyara Journeys Pvt. Ltd.', 'Help millions of travellers take the trip they''ve always dreamed of.', 'Voyara designs personalised international holidays for travellers who want
+more than a packaged tour. Our trip designers, destination experts and
+engineers work together to turn "we''d love to see Iceland someday" into a
+day-by-day itinerary, with flights, stays, transfers, activities and visas
+handled in one place.
 
-We are a team of engineers, designers, clinicians and operators spread
-across three hubs and a dozen time zones. We care about craft, we write
-things down, and we measure ourselves by the outcomes of the people who
-rely on our software.', 'We make healthcare operations calm, fast and humane, so care teams can focus on care.', 'https://example.com', '/brand/logo.svg', null, '{"primary": "#0f5f5c", "primary_foreground": "#ffffff", "accent": "#f2a541", "heading_font": "serif"}'::jsonb, '[{"label": "People", "value": "420+"}, {"label": "Countries", "value": "14"}, {"label": "Hospitals served", "value": "600+"}, {"label": "Glassdoor rating", "value": "4.7"}]'::jsonb, '[{"network": "linkedin", "url": "https://www.linkedin.com/"}, {"network": "github", "url": "https://github.com/"}]'::jsonb, '{"sections": ["about", "stats", "culture", "perks", "testimonials", "locations", "jobs"], "hero_cta_label": "See open roles", "jobs_heading": "Open roles", "culture_heading": "How we work", "locations_heading": "Where we work", "privacy_notice_url": "/privacy", "seo_description": "Join Lumora and build calm, fast software for healthcare teams. Explore open roles across engineering, product, data, sales and more.", "equal_opportunity_statement": "Lumora is an equal opportunity employer. We welcome applicants of every background and do not discriminate on the basis of race, religion, colour, national origin, gender, sexual orientation, age, marital status, veteran status or disability status. Need an adjustment during the process? Tell us, and we will make it happen."}'::jsonb)
+Since our first trip in 2016 we have planned more than 250,000 holidays to
+90+ countries. Our in-house platform lets travellers build and tweak an
+itinerary in minutes, and our people make sure every trip feels personal,
+from the first chat to a 2 a.m. call when a ferry gets cancelled.
+
+We are a young, fast-moving team across India, the Middle East and Southeast
+Asia, and we are hiring people who love travel as much as we do.', 'Every traveller is different, so every trip should be too. We design personalised holidays that feel made-to-measure, from the first idea to the flight home.', 'https://example.com', '/brand/logo.svg', null, '{"mode": "dark", "primary": "#ff8a3d", "primary_foreground": "#1a0d03", "accent": "#38bdf8", "background": "#0a1020", "surface": "#121b2f", "text": "#eef2f8", "muted": "#a6b2c6", "border": "#243150", "heading_font": "serif", "hero_style": "journey"}'::jsonb, '[{"label": "Trips designed", "value": "250K+"}, {"label": "Countries covered", "value": "90+"}, {"label": "Travel experts", "value": "600+"}, {"label": "Traveller rating", "value": "4.8★"}]'::jsonb, '[{"network": "linkedin", "url": "https://www.linkedin.com/"}, {"network": "instagram", "url": "https://www.instagram.com/"}, {"network": "youtube", "url": "https://www.youtube.com/"}]'::jsonb, '{"sections": ["about", "highlights", "culture", "process", "perks", "testimonials", "locations", "jobs"], "hero_cta_label": "Find your role", "jobs_heading": "Open roles", "culture_heading": "How we travel together", "process_heading": "Your journey to Voyara", "locations_heading": "Our basecamps", "privacy_notice_url": "/privacy", "seo_description": "Join Voyara and help travellers take personalised trips around the world. Explore open roles in trip design, engineering, product, marketing and customer experience.", "equal_opportunity_statement": "Voyara is an equal opportunity employer. We welcome people of every background, identity and ability, and we do not discriminate on the basis of race, religion, gender, sexual orientation, age, disability or any other protected characteristic. Need an adjustment during the process? Just ask."}'::jsonb, '[{"title": "Apply", "description": "Send us your resume and answer a few short questions. No cover letter needed unless you want to write one.", "duration": "5 min"}, {"title": "Intro call", "description": "A friendly chat with our talent team about you, the role and what you are looking for next.", "duration": "30 min"}, {"title": "Skills conversation", "description": "Meet your future manager. For trip design roles this includes a short itinerary exercise; for tech roles, a practical problem.", "duration": "45–60 min"}, {"title": "Team round", "description": "Meet the people you would work with every day, and ask them anything.", "duration": "1–2 hrs"}, {"title": "Offer", "description": "We move fast. Expect a decision soon after your final round, and a welcome trip plan for your first week.", "duration": "within 48 hrs"}]'::jsonb, '{"eyebrow": "Where we send travellers", "heading": "Trips our teams design every day", "intro": "From first-time Europe itineraries to once-in-a-lifetime honeymoons, our people know these places inside out.", "items": [{"title": "Switzerland", "subtitle": "Scenic trains, alpine villages and glacier lakes", "tag": "Europe", "image_url": null}, {"title": "Bali", "subtitle": "Rice terraces, temples and slow beach days", "tag": "Southeast Asia", "image_url": null}, {"title": "Iceland", "subtitle": "Northern lights, waterfalls and road trips", "tag": "Nordics", "image_url": null}, {"title": "Japan", "subtitle": "Neon cities, onsens and cherry blossoms", "tag": "East Asia", "image_url": null}, {"title": "Maldives", "subtitle": "Overwater villas built for honeymoons", "tag": "Indian Ocean", "image_url": null}, {"title": "Turkey", "subtitle": "Bazaars, balloons over Cappadocia and coastlines", "tag": "Europe & Asia", "image_url": null}]}'::jsonb)
 on conflict (id) do update set
     name = excluded.name,
     legal_name = excluded.legal_name,
@@ -28,16 +32,18 @@ on conflict (id) do update set
     brand = excluded.brand,
     stats = excluded.stats,
     social_links = excluded.social_links,
-    site_config = excluded.site_config;
+    site_config = excluded.site_config,
+    hiring_process = excluded.hiring_process,
+    highlights = excluded.highlights;
 
 insert into public.culture_values (id, title, description, icon, position)
 values
-  ('97a91488-1d1d-5e49-9478-fc3a68559c0b', 'Patients first, always', 'Every decision starts with the person in the hospital bed. When trade-offs get hard, we ask what is best for patient care, and go from there.', 'heart', 10),
-  ('2be0432c-6b21-5dce-99de-0d5f73bd9740', 'Write it down', 'We are remote-friendly by design. Decisions, plans and context live in writing, so anyone can catch up, contribute and disagree, in any time zone.', 'pen', 20),
-  ('100286d9-1ee3-5dba-8f93-4baf3c3a7012', 'Calm urgency', 'We move quickly on what matters and refuse to manufacture panic. Sustainable pace beats heroics, every time.', 'bolt', 30),
-  ('40035a1e-3320-5e17-b779-1843cf33af3d', 'Own the outcome', 'Shipping is the start, not the finish. We follow our work into the world and stay with it until it actually helps.', 'target', 40),
-  ('77e7a8ef-67a9-5261-a2a9-df4233a3bb2a', 'Grow each other', 'Mentorship is part of everyone''s job. We share what we know, give direct and kind feedback, and celebrate each other''s progress.', 'sprout', 50),
-  ('2bad5361-4e8e-5c22-b1be-c7c91fcd1780', 'Leave it better', 'Code, processes, teams: we leave everything a little better than we found it.', 'leaf', 60)
+  ('e3f9b1af-a7a0-5a5c-ab38-e5f4837503fd', 'Traveller first', 'Every decision starts with the person on the trip. If it makes their holiday better, it''s worth doing, even when it''s hard.', 'heart', 10),
+  ('23b594f1-e75d-5473-8de3-724c0f0892cb', 'Every trip is personal', 'No two travellers are alike. We listen closely, sweat the details and never settle for one-size-fits-all.', 'compass', 20),
+  ('efb5a6b7-16f1-5f1c-ac90-07bb628d8ca2', 'Move fast, stay kind', 'Travel doesn''t wait, so neither do we. We ship quickly and solve problems in real time, without losing our warmth.', 'bolt', 30),
+  ('7289984b-74ca-590a-a285-23d54b81fb4e', 'Own the journey', 'From the first enquiry to the flight home, we take responsibility for the whole experience, not just our part of it.', 'route', 40),
+  ('8c3a2769-3e60-5ee5-9f2b-b72fdaff5731', 'Curious about the world', 'We explore new places, new ideas and new ways of working, and we share what we learn.', 'globe', 50),
+  ('e55a431e-d7a6-5e8f-90ca-33c0e092b43a', 'Win as a crew', 'Trip designers, engineers, marketers and ops work as one crew. Credit is shared, and so are the 2 a.m. rescues.', 'users', 60)
 on conflict (id) do update set
     title = excluded.title,
     description = excluded.description,
@@ -46,12 +52,12 @@ on conflict (id) do update set
 
 insert into public.perks (id, title, description, category, icon, position)
 values
-  ('95ba6d04-2c5d-5ccb-af7b-0171e8f27915', 'Comprehensive health cover', 'Medical, dental and vision for you and your dependants, 100% employer-paid.', 'Health', 'shield', 10),
-  ('8af86c05-9b6b-59fa-b9e6-f4a0bccb90b4', 'Flexible hours, real time off', '28 days of paid leave plus local holidays, and a company-wide winter shutdown.', 'Time off', 'sun', 20),
-  ('643c946f-b512-58a7-86e3-e4d0a72d5a31', 'Learning budget', 'An annual budget for courses, books and conferences, plus dedicated learning days.', 'Growth', 'book', 30),
-  ('8d7b0fde-07c1-5dc5-8334-bab10956ec7c', 'Equity for everyone', 'Every permanent employee receives stock options, because we all build the company.', 'Money', 'chart', 40),
-  ('005559b4-15fd-5549-9624-09d8f3e7d76d', 'Parental leave', '26 weeks fully paid for every parent, however your family grows.', 'Family', 'baby', 50),
-  ('0c138b86-70a9-51a3-9faa-71f5924efdec', 'Home office setup', 'A one-off setup budget and a monthly stipend for internet and co-working.', 'Remote', 'home', 60)
+  ('8ee3a2db-6993-50bb-bac4-6e1c10b26aff', 'Annual travel allowance', 'A yearly allowance towards a trip of your choice, planned by your colleagues.', 'Travel', 'plane', 10),
+  ('39b8c739-1e8b-5b1e-9622-988ba32214f3', 'Staff travel rates', 'Discounted holidays for you and your family across every destination we sell.', 'Travel', 'luggage', 20),
+  ('beac9222-852d-509a-91c1-fb3abd683136', 'Health insurance', 'Comprehensive medical cover for you, your partner, children and parents.', 'Health', 'shield', 30),
+  ('643c946f-b512-58a7-86e3-e4d0a72d5a31', 'Learning budget', 'Courses, certifications and destination training, plus familiarisation trips for travel teams.', 'Growth', 'book', 40),
+  ('97ec9384-1b4f-51b0-806a-179ca4bf1806', 'Flexible work', 'Hybrid working for most roles, plus generous leave and a birthday day off.', 'Time off', 'sun', 50),
+  ('3e4cb356-5d2f-5b2e-9cfe-b70149872ac1', 'ESOPs', 'Stock options for long-term team members, so everyone shares in our journey.', 'Money', 'chart', 60)
 on conflict (id) do update set
     title = excluded.title,
     description = excluded.description,
@@ -61,12 +67,13 @@ on conflict (id) do update set
 
 insert into public.departments (id, slug, name, description, position)
 values
-  ('ddb01e1a-25ae-5890-a65e-db7615d021dc', 'engineering', 'Engineering', 'Platform, product engineering, infrastructure and security.', 10),
-  ('55b94759-71c3-5545-a80c-190d717ee4a0', 'product-design', 'Product & Design', 'Product management, product design and user research.', 20),
-  ('1f07629b-0076-59c1-8ac4-e3cff4733a75', 'data', 'Data & AI', 'Analytics, data engineering and applied machine learning.', 30),
-  ('1a025d68-e4db-5879-b883-a235c31f3b79', 'sales', 'Sales', 'New business across health systems and clinic groups.', 40),
-  ('394695f4-5f46-562e-9081-97385f9556d1', 'customer-success', 'Customer Success', 'Onboarding, support and long-term partnerships with our customers.', 50),
-  ('b1dd4164-6e5f-5c23-b22b-aa22b7507289', 'people', 'People', 'Talent acquisition, people operations and workplace.', 60)
+  ('42163f6c-a62f-5be9-87bc-1322ab4609dc', 'trip-design', 'Trip Design & Sales', 'Travel consultants and destination experts who craft every itinerary.', 10),
+  ('b8864297-80ec-5d9c-8d24-f8ffe1e0e0d0', 'customer-experience', 'Customer Experience', 'On-trip support, around the clock and around the world.', 20),
+  ('90d73453-ffe9-559e-8c08-98d3224ca1e2', 'operations', 'Travel Operations', 'Bookings, visas, suppliers and everything that makes a trip run on time.', 30),
+  ('ddb01e1a-25ae-5890-a65e-db7615d021dc', 'engineering', 'Engineering', 'The itinerary platform, pricing engine and traveller apps.', 40),
+  ('55b94759-71c3-5545-a80c-190d717ee4a0', 'product-design', 'Product & Design', 'Product management, design and research.', 50),
+  ('a107bf80-23cc-5a6d-9996-62cad03f513e', 'marketing', 'Marketing', 'Brand, content, performance and partnerships.', 60),
+  ('b1dd4164-6e5f-5c23-b22b-aa22b7507289', 'people', 'People', 'Talent acquisition, people operations and culture.', 70)
 on conflict (id) do update set
     slug = excluded.slug,
     name = excluded.name,
@@ -75,10 +82,10 @@ on conflict (id) do update set
 
 insert into public.locations (id, slug, name, city, region, country, country_code, address, timezone, is_remote, is_headquarters, description, image_url, latitude, longitude, position)
 values
-  ('4d107e77-26aa-566e-a3b8-6fd308bd1239', 'london', 'London', 'London', null, 'United Kingdom', 'GB', '12 Clerkenwell Green, London EC1R 0DP', 'Europe/London', false, true, 'Our headquarters and home to product, design and most of our leadership team. Light-filled studio, three minutes from Farringdon station.', null, 51.5235, -0.1055, 10),
-  ('30596c99-ba25-5fb7-b88b-95ebdc320d56', 'bengaluru', 'Bengaluru', 'Bengaluru', 'Karnataka', 'India', 'IN', 'Indiranagar, Bengaluru 560038', 'Asia/Kolkata', false, false, 'Our largest engineering hub, covering platform, data and our integrations team. Hybrid, with team days twice a week.', null, 12.9719, 77.6412, 20),
-  ('04386359-d60f-5a09-a391-3728afee84e8', 'austin', 'Austin', 'Austin', 'Texas', 'United States', 'US', 'East 6th Street, Austin, TX 78702', 'America/Chicago', false, false, 'Home of our North American go-to-market and customer teams, close to many of the health systems we serve.', null, 30.2638, -97.7264, 30),
-  ('7ef5d7a8-278e-595a-a649-b0f635ea4c43', 'remote', 'Remote', null, null, 'Worldwide', null, null, null, true, false, 'Many roles are fully remote within the listed regions. Remote teammates meet in person at least twice a year.', null, null, null, 40)
+  ('30596c99-ba25-5fb7-b88b-95ebdc320d56', 'bengaluru', 'Bengaluru', 'Bengaluru', 'Karnataka', 'India', 'IN', 'Koramangala, Bengaluru 560034', 'Asia/Kolkata', false, true, 'Our headquarters and biggest basecamp: trip design, engineering, product, marketing and our 24x7 on-trip support desk.', null, 12.9352, 77.6245, 10),
+  ('8f8f4132-2fc9-5133-a2a0-4a61a17b2d5d', 'dubai', 'Dubai', 'Dubai', null, 'United Arab Emirates', 'AE', 'Business Bay, Dubai', 'Asia/Dubai', false, false, 'Home to our Middle East travel experts and supplier partnerships team, serving travellers across the GCC.', null, 25.1857, 55.2727, 20),
+  ('81889f63-890c-5fcf-848c-72c7c63e08fa', 'singapore', 'Singapore', 'Singapore', null, 'Singapore', 'SG', 'Tanjong Pagar, Singapore', 'Asia/Singapore', false, false, 'Our Southeast Asia hub, close to the destinations and partners our travellers love most.', null, 1.2764, 103.8458, 30),
+  ('7ef5d7a8-278e-595a-a649-b0f635ea4c43', 'remote', 'Remote (India)', null, null, 'India', null, null, null, true, false, 'Selected roles are fully remote within India, with team meet-ups (and the occasional offsite somewhere beautiful) every quarter.', null, null, null, 40)
 on conflict (id) do update set
     slug = excluded.slug,
     name = excluded.name,
@@ -98,9 +105,9 @@ on conflict (id) do update set
 
 insert into public.testimonials (id, person_name, person_role, quote, photo_url, location_id, position)
 values
-  ('1f9282fc-a2c4-5d56-b8f7-0a5c964240fe', 'Priya Raman', 'Staff Engineer, Platform', 'I have never worked somewhere that writes things down this well. I joined from another time zone and was shipping in my second week.', null, '30596c99-ba25-5fb7-b88b-95ebdc320d56', 10),
-  ('0163b681-6c62-5e33-a7be-72f0759e3aba', 'Tom Okafor', 'Product Designer', 'We sit in on real hospital shifts. Watching a charge nurse use something I designed is the best feedback loop I have ever had.', null, '4d107e77-26aa-566e-a3b8-6fd308bd1239', 20),
-  ('4cb6a314-f4cd-5981-9c92-04c90d5d7eb2', 'Maria Gonzalez', 'Customer Success Lead', 'People here are genuinely kind and genuinely ambitious. Turns out you don''t have to pick one.', null, '04386359-d60f-5a09-a391-3728afee84e8', 30)
+  ('6b1db999-0df2-571a-b4b5-1fb7ebc3ac12', 'Ananya Iyer', 'Senior Trip Designer, Europe', 'Last month a couple messaged me from a Swiss train to say it was the best day of their lives. That never gets old.', null, '30596c99-ba25-5fb7-b88b-95ebdc320d56', 10),
+  ('c2855a89-a2d2-5c6e-bdd6-4efb94b56cac', 'Rahul Menon', 'Engineering Lead, Itinerary Platform', 'Our code decides what millions of holidays look like. The problems are hard, the feedback is instant, and the team is brilliant.', null, '30596c99-ba25-5fb7-b88b-95ebdc320d56', 20),
+  ('77eff02b-76de-5962-9b58-bb65e59b9f1f', 'Sara Al Mansoori', 'Destination Specialist, Middle East', 'I joined for the travel perks and stayed for the people. Everyone here genuinely wants each trip to be special.', null, '8f8f4132-2fc9-5133-a2a0-4a61a17b2d5d', 30)
 on conflict (id) do update set
     person_name = excluded.person_name,
     person_role = excluded.person_role,
@@ -156,7 +163,7 @@ values
   ('d169f90c-0637-5e40-b03b-b31612983d11', 'candidate', 'current_company', 'Current company', 'text', '[]'::jsonb, false, null, 30),
   ('f81c0d44-adc6-5a19-bb63-7e8d97032334', 'candidate', 'github_url', 'GitHub profile', 'url', '[]'::jsonb, false, null, 40),
   ('aec42bee-7ca5-5433-bee8-07e4ae02e626', 'application', 'expected_salary', 'Expected salary', 'number', '[]'::jsonb, false, 'Annual, in the job''s currency.', 50),
-  ('02ffce27-eb48-501a-8175-e558280fb676', 'application', 'heard_about_us', 'Source (self-reported)', 'single_select', '[{"value": "linkedin", "label": "LinkedIn"}, {"value": "referral", "label": "Referral from a Lumora employee"}, {"value": "job_board", "label": "Job board"}, {"value": "event", "label": "Event or meetup"}, {"value": "other", "label": "Other"}]'::jsonb, false, null, 60),
+  ('02ffce27-eb48-501a-8175-e558280fb676', 'application', 'heard_about_us', 'Source (self-reported)', 'single_select', '[{"value": "linkedin", "label": "LinkedIn"}, {"value": "referral", "label": "Referral from a Voyara employee"}, {"value": "job_board", "label": "Job board"}, {"value": "event", "label": "Event or meetup"}, {"value": "other", "label": "Other"}]'::jsonb, false, null, 60),
   ('37cde774-c4ce-5503-97c0-dd6c13b1bd11', 'application', 'referrer_name', 'Referred by', 'text', '[]'::jsonb, false, null, 70),
   ('97eec7de-7aab-5ccf-974b-037cd78f5958', 'job', 'cost_center', 'Cost center', 'text', '[]'::jsonb, true, null, 80),
   ('e71a9f5d-c28a-5b5a-866b-a0163b97e850', 'job', 'hiring_priority', 'Hiring priority', 'single_select', '[{"value": "p1", "label": "P1 - critical"}, {"value": "p2", "label": "P2 - important"}, {"value": "p3", "label": "P3 - opportunistic"}]'::jsonb, false, null, 90),
@@ -190,7 +197,7 @@ insert into public.application_form_questions (id, form_id, key, label, field_ty
 values
   ('692a5dbb-cf6d-5383-8dcc-6657b16fb524', '5190da29-9761-5b7b-889b-7cefbc01bea7', 'work_authorization', 'Are you authorized to work in the country of this role?', 'single_select', '[{"value": "authorized", "label": "Yes, no sponsorship needed"}, {"value": "needs_sponsorship", "label": "I will need visa sponsorship"}, {"value": "unsure", "label": "Not sure"}]'::jsonb, true, null, 10, '3018d35c-a184-533b-863d-c527f2303cf4'),
   ('316b2e1a-3684-5605-b768-dab8232bcdaf', '5190da29-9761-5b7b-889b-7cefbc01bea7', 'notice_period_days', 'What is your notice period, in days?', 'number', '[]'::jsonb, false, null, 20, '3660a7dd-b4fb-5b58-9072-1d5c04527fac'),
-  ('4d498848-05d8-51ee-b714-d7ba6561e9e1', '5190da29-9761-5b7b-889b-7cefbc01bea7', 'heard_about_us', 'How did you hear about us?', 'single_select', '[{"value": "linkedin", "label": "LinkedIn"}, {"value": "referral", "label": "Referral from a Lumora employee"}, {"value": "job_board", "label": "Job board"}, {"value": "event", "label": "Event or meetup"}, {"value": "other", "label": "Other"}]'::jsonb, false, null, 30, '02ffce27-eb48-501a-8175-e558280fb676'),
+  ('4d498848-05d8-51ee-b714-d7ba6561e9e1', '5190da29-9761-5b7b-889b-7cefbc01bea7', 'heard_about_us', 'How did you hear about us?', 'single_select', '[{"value": "linkedin", "label": "LinkedIn"}, {"value": "referral", "label": "Referral from a Voyara employee"}, {"value": "job_board", "label": "Job board"}, {"value": "event", "label": "Event or meetup"}, {"value": "other", "label": "Other"}]'::jsonb, false, null, 30, '02ffce27-eb48-501a-8175-e558280fb676'),
   ('aff8d779-8ed0-5b02-82dc-59cb1965d703', '5190da29-9761-5b7b-889b-7cefbc01bea7', 'referrer_name', 'If you were referred, who referred you?', 'text', '[]'::jsonb, false, null, 40, '37cde774-c4ce-5503-97c0-dd6c13b1bd11'),
   ('d87efb7b-35a4-51b5-b37d-ecd450ffd633', '275b8600-82e8-571f-839e-198425c1501d', 'work_authorization', 'Are you authorized to work in the country of this role?', 'single_select', '[{"value": "authorized", "label": "Yes, no sponsorship needed"}, {"value": "needs_sponsorship", "label": "I will need visa sponsorship"}, {"value": "unsure", "label": "Not sure"}]'::jsonb, true, null, 10, '3018d35c-a184-533b-863d-c527f2303cf4'),
   ('f10811dc-3f61-57b5-a683-d9ff845b80cd', '275b8600-82e8-571f-839e-198425c1501d', 'github_url', 'GitHub or code sample link', 'url', '[]'::jsonb, false, 'Optional, but helpful. Public repos or a gist are both fine.', 20, 'f81c0d44-adc6-5a19-bb63-7e8d97032334'),
@@ -227,112 +234,125 @@ on conflict (id) do update set
 
 insert into public.jobs (id, slug, requisition_code, title, department_id, employment_type, workplace_type, experience_level, summary, description_md, salary_min, salary_max, salary_currency, salary_period, show_salary, status, headcount, published_at, closes_at, pipeline_id, application_form_id, custom_fields)
 values
-  ('3dc19ee6-cc93-5e97-b517-277583bdd59e', 'senior-backend-engineer-platform', 'ENG-1042', 'Senior Backend Engineer, Platform', 'ddb01e1a-25ae-5890-a65e-db7615d021dc', 'full_time', 'hybrid', 'senior', 'Design and run the event-driven core that powers scheduling for 600+ hospitals, at a scale where every millisecond and every edge case matters.', '## About the role
-The Platform team owns the services every Lumora product is built on:
-identity, scheduling primitives, our event bus and the public API. You will
-design new capabilities, make the existing ones faster and more reliable,
-and help other teams build on top of them with confidence.
+  ('3f70acab-5ea4-502b-b952-483623e2449a', 'senior-travel-consultant-europe', 'TD-0142', 'Senior Travel Consultant, Europe', '42163f6c-a62f-5be9-87bc-1322ab4609dc', 'full_time', 'onsite', 'senior', 'Turn travellers'' Europe daydreams into personalised, day-by-day itineraries, and guide them from first call to booking.', '## About the role
+You will own the conversation with travellers planning trips to Europe:
+understanding what they want, designing an itinerary that fits, and
+guiding them confidently to booking. You will be the expert they trust.
 
 ## What you''ll do
-- Design and build backend services in TypeScript and Go on Postgres and Kafka
-- Own reliability for critical paths, including on-call (one week in six)
-- Lead technical design reviews and write clear, decision-ready docs
-- Mentor engineers across the platform and product teams
+- Consult with travellers by phone, chat and video to understand their trip
+- Design and refine personalised itineraries on our trip-builder platform
+- Advise on routes, stays, experiences, visas and budgets
+- Convert enquiries into bookings and hit monthly targets
+- Share destination knowledge with the wider trip design team
 
 ## What we''re looking for
-- 6+ years building production backend systems
-- Deep experience with relational databases and data modelling
-- A track record of improving reliability in systems people depend on
-- Clear written communication
-
-## Nice to have
-- Experience in healthcare, scheduling or other regulated domains
-- Familiarity with event sourcing or CQRS', 95000.0, 125000.0, 'GBP', 'year', true, 'open', 1, '2026-11-18T09:00:00Z', null, '54c652d1-48cc-5171-8ec2-4c61251522dd', '275b8600-82e8-571f-839e-198425c1501d', '{"cost_center": "CC-ENG-PLAT", "hiring_priority": "p1", "backfill": false}'::jsonb),
-  ('92c2c795-9506-56d8-92b3-1b63129fa2eb', 'product-designer-clinical-workflows', 'DES-0311', 'Product Designer, Clinical Workflows', '55b94759-71c3-5545-a80c-190d717ee4a0', 'full_time', 'remote', 'mid', 'Shape the tools nurses and coordinators use every shift, from discovery on the ward to polished, accessible interfaces.', '## About the role
-You will join a cross-functional squad focused on how clinical teams plan
-and hand over shifts. Expect to spend real time with users in hospitals,
-and to turn messy, high-stakes workflows into calm and clear software.
+- 3+ years in international leisure travel sales or consulting
+- Deep knowledge of at least three European countries
+- Excellent spoken and written English; another language is a plus
+- A genuine love of travel and of helping people', 600000.0, 900000.0, 'INR', 'year', true, 'open', 1, '2026-11-28T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-TD-EU", "hiring_priority": "p1", "backfill": false}'::jsonb),
+  ('08507028-b0ac-5011-9976-e99f3e515131', 'destination-specialist-southeast-asia', 'TD-0151', 'Destination Specialist, Southeast Asia', '42163f6c-a62f-5be9-87bc-1322ab4609dc', 'full_time', 'hybrid', 'mid', 'Be our go-to expert for Bali, Thailand, Vietnam and beyond, shaping the experiences we offer and the itineraries we design.', '## About the role
+You will curate the best of Southeast Asia for our travellers: discovering
+stays and experiences, keeping our destination content sharp, and helping
+trip designers build itineraries that feel truly local.
 
 ## What you''ll do
-- Run discovery with clinicians, coordinators and operations leads
-- Prototype quickly, test with real users, and iterate
-- Deliver high-quality, accessible UI in our design system
+- Research and recommend hotels, experiences and routes across the region
+- Work with local partners on quality and pricing
+- Train trip designers and review complex itineraries
+- Visit destinations to keep our knowledge first-hand
+
+## What we''re looking for
+- 2+ years in travel product, destination management or tour operations
+- Lived or travelled extensively in Southeast Asia
+- Strong relationship-building and negotiation skills', null, null, null, null, false, 'open', 1, '2026-12-02T03:00:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-TD-SEA", "hiring_priority": "p2"}'::jsonb),
+  ('32d68ec0-8123-5437-b8df-fa5dd4ed4465', 'backend-engineer-itinerary-platform', 'ENG-0311', 'Backend Engineer, Itinerary Platform', 'ddb01e1a-25ae-5890-a65e-db7615d021dc', 'full_time', 'hybrid', 'senior', 'Build the engine that assembles flights, stays, transfers and activities into millions of personalised itineraries, in real time.', '## About the role
+The Itinerary Platform team owns the services that search, price and
+assemble trips: supplier integrations, our pricing engine and the APIs
+behind the trip builder. You will design new capabilities and make the
+existing ones faster and more reliable.
+
+## What you''ll do
+- Build backend services in TypeScript and Python on Postgres and Kafka
+- Integrate flight, hotel and activity suppliers at scale
+- Improve search and pricing latency on critical traveller journeys
+- Own reliability for what you ship, including on-call
+
+## What we''re looking for
+- 4+ years building production backend systems
+- Strong data modelling and SQL skills
+- Experience with third-party integrations and caching
+- Travel-tech experience is a bonus, not a requirement', 2800000.0, 4200000.0, 'INR', 'year', true, 'open', 1, '2026-11-20T04:30:00Z', null, '54c652d1-48cc-5171-8ec2-4c61251522dd', '275b8600-82e8-571f-839e-198425c1501d', '{"cost_center": "CC-ENG-PLAT", "hiring_priority": "p1", "backfill": false}'::jsonb),
+  ('4b8cf03d-65cd-5074-93ea-b5a3352ce5f0', 'product-designer-trip-builder', 'DES-0042', 'Product Designer, Trip Builder', '55b94759-71c3-5545-a80c-190d717ee4a0', 'full_time', 'remote', 'mid', 'Design the experience travellers use to build and customise their dream trip, on web and mobile.', '## About the role
+Our trip builder is where a vague idea becomes a real holiday. You will
+own its experience end to end, from research with travellers to polished,
+accessible interfaces used by millions.
+
+## What you''ll do
+- Run research with travellers and trip designers
+- Prototype, test and iterate quickly
+- Deliver high-quality UI in our design system
 - Partner closely with engineers through build and launch
 
 ## What we''re looking for
-- 3+ years of product design experience in complex B2B or SaaS products
-- A portfolio showing end-to-end work, from research to shipped product
-- Strong interaction design and systems thinking', 65000.0, 82000.0, 'GBP', 'year', true, 'open', 1, '2026-11-25T09:00:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-PD", "hiring_priority": "p2"}'::jsonb),
-  ('f495490c-c903-5eb3-8a48-d31f8099496a', 'data-engineer', 'DAT-0207', 'Data Engineer', '1f07629b-0076-59c1-8ac4-e3cff4733a75', 'full_time', 'hybrid', 'mid', 'Build the pipelines and models behind our analytics and forecasting products, in Python, dbt and Postgres.', '## About the role
-Our Data & AI team turns operational data from hundreds of hospitals into
-staffing forecasts and insights. You will own pipelines end to end, from
-ingestion to well-modelled, well-tested datasets.
+- 3+ years of product design in consumer or marketplace products
+- A portfolio showing end-to-end work
+- Strong interaction design and visual craft', 1800000.0, 2600000.0, 'INR', 'year', true, 'open', 1, '2026-11-25T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-PD", "hiring_priority": "p2"}'::jsonb),
+  ('a59e6a1e-eb31-5b4c-892a-926207744042', 'performance-marketing-manager', 'MKT-0077', 'Performance Marketing Manager', 'a107bf80-23cc-5a6d-9996-62cad03f513e', 'full_time', 'hybrid', 'senior', 'Own paid acquisition across search, social and meta-search, and find the travellers who''ll love what we do.', '## About the role
+You will lead our paid acquisition channels across India and the GCC,
+owning budgets, experiments and growth targets.
 
 ## What you''ll do
-- Build and maintain batch and streaming pipelines in Python
-- Model data in dbt with strong testing and documentation
-- Work with analysts and ML engineers to ship data products
-- Improve data quality monitoring and lineage
+- Plan and run campaigns across Google, Meta and travel meta-search
+- Own CAC, ROAS and funnel conversion for your channels
+- Run disciplined experiments on creative, audiences and landing pages
+- Partner with analytics on attribution and forecasting
 
 ## What we''re looking for
-- 3+ years in data engineering
-- Strong Python and SQL
-- Experience with orchestration (Airflow, Dagster or similar)', null, null, null, null, false, 'open', 1, '2026-11-20T09:00:00Z', null, '54c652d1-48cc-5171-8ec2-4c61251522dd', '275b8600-82e8-571f-839e-198425c1501d', '{"cost_center": "CC-DATA", "hiring_priority": "p2"}'::jsonb),
-  ('b84a17fa-dfc7-551b-b242-2c745a8370cb', 'enterprise-account-executive', 'SAL-0118', 'Enterprise Account Executive', '1a025d68-e4db-5879-b883-a235c31f3b79', 'full_time', 'hybrid', 'senior', 'Lead complex sales cycles with large health systems across North America.', '## About the role
-You will own the full sales cycle with large health systems, from first
-conversation through to signature, working with solutions engineering,
-security and leadership to land multi-year partnerships.
+- 5+ years in performance marketing, ideally in travel or e-commerce
+- Hands-on with ad platforms and analytics tools
+- Strong commercial judgement and comfort with numbers', 2000000.0, 3000000.0, 'INR', 'year', false, 'open', 1, '2026-12-01T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-MKT", "hiring_priority": "p1"}'::jsonb),
+  ('cd95f8eb-1cfb-5954-bbfc-859cbb337c31', 'on-trip-support-associate', 'CX-0210', 'On-Trip Support Associate (24x7)', 'b8864297-80ec-5d9c-8d24-f8ffe1e0e0d0', 'full_time', 'onsite', 'entry', 'Be the calm voice travellers reach when plans change mid-trip, and solve it before it spoils their holiday.', '## About the role
+Our on-trip support desk looks after travellers while they''re away:
+rebooking missed transfers, finding a new hotel at midnight, or simply
+answering "what time is my pickup?". Rotational shifts, including nights.
 
 ## What you''ll do
-- Build and manage a pipeline of enterprise healthcare opportunities
-- Run multi-stakeholder sales cycles with clinical and executive buyers
-- Forecast accurately and keep CRM data clean
-- Feed customer insight back to product
+- Resolve traveller issues by phone, chat and WhatsApp
+- Coordinate with hotels, transfer partners and airlines in real time
+- Escalate and follow through until every issue is closed
+- Keep travellers informed and reassured
 
 ## What we''re looking for
-- 5+ years of closing enterprise SaaS deals, ideally in healthcare
-- Experience with deal sizes above $250k ARR
-- Comfortable with travel (around 30%)', 140000.0, 170000.0, 'USD', 'year', true, 'open', 1, '2026-11-10T09:00:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-SALES-NA", "hiring_priority": "p1", "backfill": true}'::jsonb),
-  ('24c71483-ff08-5bcc-aac0-86a661807506', 'customer-success-manager', 'CS-0092', 'Customer Success Manager', '394695f4-5f46-562e-9081-97385f9556d1', 'full_time', 'onsite', 'mid', 'Be a trusted partner to a portfolio of hospital customers, from onboarding through renewal and growth.', '## About the role
-You will be the main point of contact for a portfolio of hospitals and
-clinic groups, making sure they get real, measurable value from Lumora.
+- Excellent communication in English; Hindi or a regional language is a plus
+- Calm under pressure, with strong problem-solving instincts
+- Comfortable with rotational shifts
+- Freshers welcome', null, null, null, null, false, 'open', 8, '2026-11-30T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-CX", "hiring_priority": "p2"}'::jsonb),
+  ('861887d6-d891-553c-9d25-2d265121a554', 'visa-operations-executive', 'OPS-0058', 'Visa Operations Executive', '90d73453-ffe9-559e-8c08-98d3224ca1e2', 'full_time', 'onsite', 'mid', 'Guide travellers through visa applications for 40+ countries, accurately and on time.', '## About the role
+You will help travellers get the right visa, the first time: checking
+documents, preparing applications and tracking them through to approval.
 
 ## What you''ll do
-- Lead onboarding and adoption plans for new customers
-- Run regular business reviews with operational and clinical leaders
-- Spot risks early and turn them around
-- Partner with sales on renewals and expansion
+- Advise travellers on visa requirements and timelines
+- Review documents and prepare applications for Schengen, UK, US and more
+- Coordinate with embassies, VFS and partner agents
+- Keep our visa knowledge base current
 
 ## What we''re looking for
-- 2+ years in customer success or account management for B2B software
-- Excellent communication with both clinical and technical audiences', null, null, null, null, false, 'open', 1, '2026-11-28T09:00:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-CS", "hiring_priority": "p2"}'::jsonb),
-  ('27cd67dc-7aa0-52dc-8cc0-7999d2471b8f', 'talent-acquisition-partner', 'PPL-0040', 'Talent Acquisition Partner', 'b1dd4164-6e5f-5c23-b22b-aa22b7507289', 'full_time', 'remote', 'mid', 'Partner with engineering and product leaders to hire the people who will define Lumora''s next chapter.', '## About the role
-You will run full-cycle hiring for engineering and product roles across
-EMEA, acting as a trusted advisor to hiring managers and an outstanding
-guide for every candidate.
-
-## What you''ll do
-- Own full-cycle recruiting for 8 to 12 open roles at a time
-- Source proactively and build long-term talent pipelines
-- Coach hiring managers on structured, fair interviewing
-- Use data to improve our process and candidate experience
+- 2+ years of visa processing experience
+- Strong attention to detail and organisation
+- Clear, reassuring communication', null, null, null, null, false, 'open', 1, '2026-11-18T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-OPS", "hiring_priority": "p3"}'::jsonb),
+  ('39aabc76-583c-51cd-ae2c-eb57220b0b1c', 'travel-design-intern-2027', 'TD-INT-27', 'Travel Design Intern (Summer 2027)', '42163f6c-a62f-5be9-87bc-1322ab4609dc', 'internship', 'onsite', 'entry', 'A paid, 10-week internship learning to design real trips for real travellers, with a mentor and a shot at a full-time offer.', '## About the programme
+Interns join the trip design team for 10 weeks, learn our destinations and
+tools, and design itineraries for real travellers with a mentor''s support.
 
 ## What we''re looking for
-- 3+ years in-house or agency tech recruiting
-- A track record of hiring senior engineers or designers
-- Good with numbers and comfortable with an ATS', 52000.0, 64000.0, 'GBP', 'year', false, 'open', 1, '2026-12-01T09:00:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-PEOPLE", "hiring_priority": "p2"}'::jsonb),
-  ('ac25e9d4-9743-51b1-b2d9-7b71e72abf50', 'software-engineering-intern-2027', 'ENG-INT-27', 'Software Engineering Intern (Summer 2027)', 'ddb01e1a-25ae-5890-a65e-db7615d021dc', 'internship', 'hybrid', 'entry', 'A 12-week paid internship on a real product team, with a mentor, a real project and a real shot at a graduate offer.', '## About the programme
-Interns join a product or platform team for 12 weeks, ship real features
-to production, and present their work to the whole company at the end of
-the summer.
-
-## What we''re looking for
-- Currently studying computer science or a related subject, graduating in 2028
-- Some experience building software, through coursework, projects or open source
-- Curiosity, and a willingness to ask lots of questions', null, null, null, null, false, 'open', 6, '2026-11-01T09:00:00Z', '2027-02-28T23:59:00Z', 'fc8c9659-bfd1-5640-8e9a-4072f1b58009', null, '{"cost_center": "CC-ENG-EC", "hiring_priority": "p3"}'::jsonb),
-  ('aab3c350-2cea-51a3-961e-8d85e3725db7', 'head-of-security', 'ENG-1050', 'Head of Security', 'ddb01e1a-25ae-5890-a65e-db7615d021dc', 'full_time', 'hybrid', 'executive', null, 'Draft - pending headcount approval.', null, null, null, null, false, 'draft', 1, null, null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-SEC", "hiring_priority": "p1"}'::jsonb),
-  ('064bceec-900c-5597-99d1-7c3e0fca9c4e', 'frontend-engineer-design-systems', 'ENG-0998', 'Frontend Engineer, Design Systems', 'ddb01e1a-25ae-5890-a65e-db7615d021dc', 'full_time', 'hybrid', 'mid', null, 'Build and maintain our React design system used across every Lumora product.
-This role has been filled.', null, null, null, null, false, 'closed', 1, '2026-09-01T09:00:00Z', null, '54c652d1-48cc-5171-8ec2-4c61251522dd', null, '{"cost_center": "CC-ENG-DS", "hiring_priority": "p2"}'::jsonb)
+- Graduating in 2027 or 2028, any discipline
+- Curious about the world and great with people
+- Clear communication and a love of planning', null, null, null, null, false, 'open', 10, '2026-11-01T04:30:00Z', '2027-02-28T18:29:00Z', 'fc8c9659-bfd1-5640-8e9a-4072f1b58009', null, '{"cost_center": "CC-TD-EC", "hiring_priority": "p3"}'::jsonb),
+  ('d41be540-9fa3-52cc-a8a3-e5d5ab47f687', 'head-of-supply-partnerships', 'OPS-0060', 'Head of Supply Partnerships', '90d73453-ffe9-559e-8c08-98d3224ca1e2', 'full_time', 'hybrid', 'executive', null, 'Draft - pending headcount approval.', null, null, null, null, false, 'draft', 1, null, null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-OPS-SUP", "hiring_priority": "p1"}'::jsonb),
+  ('98e669f4-c117-5542-abf3-c18ee731dabb', 'content-writer-destinations', 'MKT-0061', 'Content Writer, Destinations', 'a107bf80-23cc-5a6d-9996-62cad03f513e', 'contract', 'remote', 'mid', null, 'Write destination guides and itinerary inspiration for our website and app.
+This role has been filled.', null, null, null, null, false, 'closed', 1, '2026-09-01T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-MKT-CNT", "hiring_priority": "p2"}'::jsonb)
 on conflict (id) do update set
     slug = excluded.slug,
     requisition_code = excluded.requisition_code,
@@ -356,24 +376,23 @@ on conflict (id) do update set
     application_form_id = excluded.application_form_id,
     custom_fields = excluded.custom_fields;
 
-delete from public.job_locations where job_id in ('3dc19ee6-cc93-5e97-b517-277583bdd59e', '92c2c795-9506-56d8-92b3-1b63129fa2eb', 'f495490c-c903-5eb3-8a48-d31f8099496a', 'b84a17fa-dfc7-551b-b242-2c745a8370cb', '24c71483-ff08-5bcc-aac0-86a661807506', '27cd67dc-7aa0-52dc-8cc0-7999d2471b8f', 'ac25e9d4-9743-51b1-b2d9-7b71e72abf50', 'aab3c350-2cea-51a3-961e-8d85e3725db7', '064bceec-900c-5597-99d1-7c3e0fca9c4e');
+delete from public.job_locations where job_id in ('3f70acab-5ea4-502b-b952-483623e2449a', '08507028-b0ac-5011-9976-e99f3e515131', '32d68ec0-8123-5437-b8df-fa5dd4ed4465', '4b8cf03d-65cd-5074-93ea-b5a3352ce5f0', 'a59e6a1e-eb31-5b4c-892a-926207744042', 'cd95f8eb-1cfb-5954-bbfc-859cbb337c31', '861887d6-d891-553c-9d25-2d265121a554', '39aabc76-583c-51cd-ae2c-eb57220b0b1c', 'd41be540-9fa3-52cc-a8a3-e5d5ab47f687', '98e669f4-c117-5542-abf3-c18ee731dabb');
 
 insert into public.job_locations (job_id, location_id)
 values
-  ('3dc19ee6-cc93-5e97-b517-277583bdd59e', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
-  ('3dc19ee6-cc93-5e97-b517-277583bdd59e', '4d107e77-26aa-566e-a3b8-6fd308bd1239'),
-  ('92c2c795-9506-56d8-92b3-1b63129fa2eb', '4d107e77-26aa-566e-a3b8-6fd308bd1239'),
-  ('92c2c795-9506-56d8-92b3-1b63129fa2eb', '7ef5d7a8-278e-595a-a649-b0f635ea4c43'),
-  ('f495490c-c903-5eb3-8a48-d31f8099496a', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
-  ('b84a17fa-dfc7-551b-b242-2c745a8370cb', '04386359-d60f-5a09-a391-3728afee84e8'),
-  ('b84a17fa-dfc7-551b-b242-2c745a8370cb', '7ef5d7a8-278e-595a-a649-b0f635ea4c43'),
-  ('24c71483-ff08-5bcc-aac0-86a661807506', '04386359-d60f-5a09-a391-3728afee84e8'),
-  ('27cd67dc-7aa0-52dc-8cc0-7999d2471b8f', '4d107e77-26aa-566e-a3b8-6fd308bd1239'),
-  ('27cd67dc-7aa0-52dc-8cc0-7999d2471b8f', '7ef5d7a8-278e-595a-a649-b0f635ea4c43'),
-  ('ac25e9d4-9743-51b1-b2d9-7b71e72abf50', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
-  ('ac25e9d4-9743-51b1-b2d9-7b71e72abf50', '4d107e77-26aa-566e-a3b8-6fd308bd1239'),
-  ('aab3c350-2cea-51a3-961e-8d85e3725db7', '4d107e77-26aa-566e-a3b8-6fd308bd1239'),
-  ('064bceec-900c-5597-99d1-7c3e0fca9c4e', '4d107e77-26aa-566e-a3b8-6fd308bd1239')
+  ('3f70acab-5ea4-502b-b952-483623e2449a', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
+  ('08507028-b0ac-5011-9976-e99f3e515131', '81889f63-890c-5fcf-848c-72c7c63e08fa'),
+  ('32d68ec0-8123-5437-b8df-fa5dd4ed4465', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
+  ('32d68ec0-8123-5437-b8df-fa5dd4ed4465', '7ef5d7a8-278e-595a-a649-b0f635ea4c43'),
+  ('4b8cf03d-65cd-5074-93ea-b5a3352ce5f0', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
+  ('4b8cf03d-65cd-5074-93ea-b5a3352ce5f0', '7ef5d7a8-278e-595a-a649-b0f635ea4c43'),
+  ('a59e6a1e-eb31-5b4c-892a-926207744042', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
+  ('a59e6a1e-eb31-5b4c-892a-926207744042', '8f8f4132-2fc9-5133-a2a0-4a61a17b2d5d'),
+  ('cd95f8eb-1cfb-5954-bbfc-859cbb337c31', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
+  ('861887d6-d891-553c-9d25-2d265121a554', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
+  ('39aabc76-583c-51cd-ae2c-eb57220b0b1c', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
+  ('d41be540-9fa3-52cc-a8a3-e5d5ab47f687', '8f8f4132-2fc9-5133-a2a0-4a61a17b2d5d'),
+  ('98e669f4-c117-5542-abf3-c18ee731dabb', '7ef5d7a8-278e-595a-a649-b0f635ea4c43')
 on conflict (job_id, location_id) do nothing;
 
 commit;

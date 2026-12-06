@@ -4,9 +4,11 @@ import {
   AboutSection,
   CultureGrid,
   Hero,
+  HighlightsSection,
   JobsPreview,
   LocationsGrid,
   PerksGrid,
+  ProcessSection,
   StatsBand,
   Testimonials,
 } from "@/components/careers/sections";
@@ -42,6 +44,8 @@ export default async function CareersHome() {
       <LocationsGrid locations={locations} jobs={jobs} heading={config.locations_heading} linkToPage />
     ),
     jobs: <JobsPreview jobs={jobs} heading={config.jobs_heading} />,
+    highlights: <HighlightsSection highlights={company.highlights} />,
+    process: <ProcessSection steps={company.hiring_process} heading={config.process_heading} />,
   };
 
   return (

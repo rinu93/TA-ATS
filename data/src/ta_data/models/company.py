@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import Field, field_validator, model_validator
 
+from ..validation.contrast import contrast_ratio
 from .common import AssetUrl, HexColor, HttpUrl, NonEmptyStr, ShortStr, Slug, StrictModel
 
 
@@ -20,14 +21,78 @@ class SiteSection(StrEnum):
     TESTIMONIALS = "testimonials"
     LOCATIONS = "locations"
     JOBS = "jobs"
+    HIGHLIGHTS = "highlights"
+    PROCESS = "process"
+
+
+class ThemeMode(StrEnum):
+    LIGHT = "light"
+    DARK = "dark"
+
+
+# Neutral palettes per mode. Any of them can be overridden in content.
+THEME_DEFAULTS: dict[ThemeMode, dict[str, str]] = {
+    ThemeMode.LIGHT: {
+        "background": "#fbfaf7",
+        "surface": "#ffffff",
+        "text": "#1c1917",
+        "muted": "#57534e",
+        "border": "#e7e5e4",
+    },
+    ThemeMode.DARK: {
+        "background": "#0b1220",
+        "surface": "#131c2e",
+        "text": "#eef2f8",
+        "muted": "#a3b0c4",
+        "border": "#26324a",
+    },
+}
+
+# WCAG 2.1 AA: 4.5:1 for body text, 3:1 for large text and UI components.
+TEXT_CONTRAST = 4.5
+UI_CONTRAST = 3.0
 
 
 class Brand(StrictModel):
+    """Everything visual about the careers site. Re-theming is a content change."""
+
+    mode: ThemeMode = ThemeMode.LIGHT
     primary: HexColor = "#0f766e"
     primary_foreground: HexColor = "#ffffff"
     accent: HexColor = "#f59e0b"
-    # "sans" | "serif" heading style for the template.
+    # Neutrals: left empty, they come from THEME_DEFAULTS[mode].
+    background: HexColor | None = None
+    surface: HexColor | None = None
+    text: HexColor | None = None
+    muted: HexColor | None = None
+    border: HexColor | None = None
     heading_font: str = Field(default="sans", pattern=r"^(sans|serif)$")
+    # Hero decoration: soft brand glow, or a dotted "journey" route.
+    hero_style: str = Field(default="glow", pattern=r"^(glow|journey)$")
+
+    @model_validator(mode="after")
+    def _theme(self) -> Brand:
+        for key, value in THEME_DEFAULTS[self.mode].items():
+            if getattr(self, key) is None:
+                setattr(self, key, value)
+        assert self.background and self.surface and self.text and self.muted
+
+        checks = [
+            ("text", self.text, "background", self.background, TEXT_CONTRAST),
+            ("text", self.text, "surface", self.surface, TEXT_CONTRAST),
+            ("muted", self.muted, "background", self.background, TEXT_CONTRAST),
+            ("muted", self.muted, "surface", self.surface, TEXT_CONTRAST),
+            ("primary_foreground", self.primary_foreground, "primary", self.primary, TEXT_CONTRAST),
+            ("primary", self.primary, "background", self.background, UI_CONTRAST),
+        ]
+        problems = [
+            f"{a} {ca} on {b} {cb} has contrast {r:.2f}:1, needs {need}:1"
+            for a, ca, b, cb, need in checks
+            if (r := contrast_ratio(ca, cb)) < need
+        ]
+        if problems:
+            raise ValueError("brand colours are not accessible: " + "; ".join(problems))
+        return self
 
 
 class Stat(StrictModel):
@@ -57,6 +122,7 @@ class SiteConfig(StrictModel):
     hero_cta_label: ShortStr = "View open roles"
     jobs_heading: ShortStr = "Open roles"
     culture_heading: ShortStr = "How we work"
+    process_heading: ShortStr = "Your hiring journey"
     locations_heading: ShortStr = "Where we work"
     privacy_notice_url: AssetUrl | None = None
     seo_description: str | None = Field(default=None, max_length=300)
@@ -69,6 +135,29 @@ class SiteConfig(StrictModel):
         if len(set(v)) != len(v):
             raise ValueError("sections must not repeat")
         return v
+
+
+class HiringStep(StrictModel):
+    title: ShortStr
+    description: NonEmptyStr
+    # Free text, e.g. "30 min" or "1 week".
+    duration: str | None = Field(default=None, max_length=40)
+
+
+class HighlightItem(StrictModel):
+    title: ShortStr
+    subtitle: str | None = Field(default=None, max_length=200)
+    tag: str | None = Field(default=None, max_length=40)
+    image_url: AssetUrl | None = None
+
+
+class Highlights(StrictModel):
+    """Generic showcase: destinations, products, programmes, offices..."""
+
+    eyebrow: str | None = Field(default=None, max_length=60)
+    heading: ShortStr
+    intro: str | None = None
+    items: list[HighlightItem] = Field(min_length=1, max_length=12)
 
 
 class CompanyProfile(StrictModel):
@@ -84,6 +173,17 @@ class CompanyProfile(StrictModel):
     stats: list[Stat] = Field(default_factory=list, max_length=6)
     social_links: list[SocialLink] = Field(default_factory=list)
     site_config: SiteConfig = Field(default_factory=SiteConfig)
+    hiring_process: list[HiringStep] = Field(default_factory=list, max_length=8)
+    highlights: Highlights | None = None
+
+    @model_validator(mode="after")
+    def _sections_have_content(self) -> CompanyProfile:
+        sections = self.site_config.sections
+        if SiteSection.PROCESS in sections and not self.hiring_process:
+            raise ValueError("site_config.sections includes 'process' but hiring_process is empty")
+        if SiteSection.HIGHLIGHTS in sections and self.highlights is None:
+            raise ValueError("site_config.sections includes 'highlights' but highlights is not set")
+        return self
 
 
 class CultureValue(StrictModel):

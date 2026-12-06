@@ -50,7 +50,7 @@ def as_staff(conn: psycopg.Connection[Any], role: str) -> uuid.UUID:
 
 def submit(conn: psycopg.Connection[Any], **overrides: Any) -> uuid.UUID:
     args: dict[str, Any] = {
-        "job": "customer-success-manager",
+        "job": "senior-travel-consultant-europe",
         "candidate": {
             "first_name": "Ada",
             "last_name": "Lovelace",
@@ -169,8 +169,8 @@ def test_anon_cannot_insert_candidates_directly(conn: psycopg.Connection[Any]) -
 def test_draft_and_closed_jobs_are_hidden(conn: psycopg.Connection[Any]) -> None:
     as_anon(conn)
     slugs = {r[0] for r in conn.execute("select slug from public.careers_jobs").fetchall()}
-    assert "head-of-security" not in slugs
-    assert "frontend-engineer-design-systems" not in slugs
+    assert "head-of-supply-partnerships" not in slugs
+    assert "content-writer-destinations" not in slugs
 
 
 # ---------------------------------------------------------------------------
@@ -206,7 +206,7 @@ def test_submit_uses_job_pipeline(conn: psycopg.Connection[Any]) -> None:
     as_anon(conn)
     app_id = submit(
         conn,
-        job="data-engineer",
+        job="backend-engineer-itinerary-platform",
         answers={"work_authorization": "authorized", "proudest_work": "Built a pipeline."},
     )
     conn.execute("reset role")
@@ -247,7 +247,7 @@ def test_existing_candidate_data_is_not_overwritten(conn: psycopg.Connection[Any
     )
     submit(
         conn,
-        job="talent-acquisition-partner",
+        job="performance-marketing-manager",
         candidate={
             "first_name": "Mallory",
             "last_name": "Evil",
@@ -314,7 +314,7 @@ def test_bad_resume_path_rejected(conn: psycopg.Connection[Any]) -> None:
 def test_closed_job_rejected(conn: psycopg.Connection[Any]) -> None:
     as_anon(conn)
     with pytest.raises(psycopg.errors.NoDataFound, match="not open"):
-        submit(conn, job="frontend-engineer-design-systems")
+        submit(conn, job="content-writer-destinations")
 
 
 # ---------------------------------------------------------------------------

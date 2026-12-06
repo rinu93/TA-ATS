@@ -74,12 +74,21 @@ cp apps/web/.env.example apps/web/.env.local   # fill in URL + publishable/anon 
 
 ## Customising the careers site
 
-All company content lives in [`data/content`](data/content). Lumora is a placeholder
-company, so replace it with yours:
+All company content lives in [`data/content`](data/content). The sample content is
+**Voyara**, a fictional travel company that designs personalised trips, shown in a dark
+theme. It's a demo for travel-industry customers; replace it with the real customer's
+content. The careers template is themeable per customer, while the ATS and other modules
+stay generic.
+
+**Theming (`company.brand`):** `mode: light | dark` picks a neutral palette, and
+`primary`, `accent`, `background`, `surface`, `text`, `muted` and `border` override it.
+`heading_font` is `sans` or `serif`, and `hero_style` is `glow` or `journey` (a dotted
+travel route). `ta-data validate` **rejects colour combinations that fail WCAG AA
+contrast**, so a customer theme can't make the site unreadable.
 
 | File | Controls |
 | --- | --- |
-| `company.yaml` | Name, tagline, about text, mission, **brand colours and heading font**, stats, social links, **section order and visibility**, headings, privacy URL, EEO statement, culture values, benefits, testimonials |
+| `company.yaml` | Name, tagline, about text, mission, **theme (light/dark, colours, fonts, hero style)**, stats, social links, **section order and visibility**, headings, privacy URL, EEO statement, highlights showcase (e.g. destinations), hiring-journey steps, culture values, benefits, testimonials |
 | `locations.yaml` | Offices / remote, HQ, timezone, coordinates |
 | `departments.yaml` | Teams used to group and filter jobs |
 | `jobs.yaml` | Seed jobs (later managed in the ATS) |

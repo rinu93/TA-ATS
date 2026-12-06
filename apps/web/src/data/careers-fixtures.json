@@ -1,36 +1,43 @@
 {
   "company": {
     "id": true,
-    "name": "Lumora",
-    "legal_name": "Lumora Technologies Ltd.",
-    "tagline": "Build the tools that help clinicians spend more time with patients.",
-    "about_md": "Lumora builds scheduling, staffing and patient-flow software used by more\nthan 600 hospitals and clinics. Our products quietly remove hours of\nadmin work from every shift, so nurses and doctors can spend that time with\npatients instead.\n\nWe are a team of engineers, designers, clinicians and operators spread\nacross three hubs and a dozen time zones. We care about craft, we write\nthings down, and we measure ourselves by the outcomes of the people who\nrely on our software.",
-    "mission": "We make healthcare operations calm, fast and humane, so care teams can focus on care.",
+    "name": "Voyara",
+    "legal_name": "Voyara Journeys Pvt. Ltd.",
+    "tagline": "Help millions of travellers take the trip they've always dreamed of.",
+    "about_md": "Voyara designs personalised international holidays for travellers who want\nmore than a packaged tour. Our trip designers, destination experts and\nengineers work together to turn \"we'd love to see Iceland someday\" into a\nday-by-day itinerary, with flights, stays, transfers, activities and visas\nhandled in one place.\n\nSince our first trip in 2016 we have planned more than 250,000 holidays to\n90+ countries. Our in-house platform lets travellers build and tweak an\nitinerary in minutes, and our people make sure every trip feels personal,\nfrom the first chat to a 2 a.m. call when a ferry gets cancelled.\n\nWe are a young, fast-moving team across India, the Middle East and Southeast\nAsia, and we are hiring people who love travel as much as we do.",
+    "mission": "Every traveller is different, so every trip should be too. We design personalised holidays that feel made-to-measure, from the first idea to the flight home.",
     "website_url": "https://example.com",
     "logo_url": "/brand/logo.svg",
     "hero_image_url": null,
     "brand": {
-      "primary": "#0f5f5c",
-      "primary_foreground": "#ffffff",
-      "accent": "#f2a541",
-      "heading_font": "serif"
+      "mode": "dark",
+      "primary": "#ff8a3d",
+      "primary_foreground": "#1a0d03",
+      "accent": "#38bdf8",
+      "background": "#0a1020",
+      "surface": "#121b2f",
+      "text": "#eef2f8",
+      "muted": "#a6b2c6",
+      "border": "#243150",
+      "heading_font": "serif",
+      "hero_style": "journey"
     },
     "stats": [
       {
-        "label": "People",
-        "value": "420+"
+        "label": "Trips designed",
+        "value": "250K+"
       },
       {
-        "label": "Countries",
-        "value": "14"
+        "label": "Countries covered",
+        "value": "90+"
       },
       {
-        "label": "Hospitals served",
+        "label": "Travel experts",
         "value": "600+"
       },
       {
-        "label": "Glassdoor rating",
-        "value": "4.7"
+        "label": "Traveller rating",
+        "value": "4.8★"
       }
     ],
     "social_links": [
@@ -39,215 +46,280 @@
         "url": "https://www.linkedin.com/"
       },
       {
-        "network": "github",
-        "url": "https://github.com/"
+        "network": "instagram",
+        "url": "https://www.instagram.com/"
+      },
+      {
+        "network": "youtube",
+        "url": "https://www.youtube.com/"
       }
     ],
     "site_config": {
       "sections": [
         "about",
-        "stats",
+        "highlights",
         "culture",
+        "process",
         "perks",
         "testimonials",
         "locations",
         "jobs"
       ],
-      "hero_cta_label": "See open roles",
+      "hero_cta_label": "Find your role",
       "jobs_heading": "Open roles",
-      "culture_heading": "How we work",
-      "locations_heading": "Where we work",
+      "culture_heading": "How we travel together",
+      "process_heading": "Your journey to Voyara",
+      "locations_heading": "Our basecamps",
       "privacy_notice_url": "/privacy",
-      "seo_description": "Join Lumora and build calm, fast software for healthcare teams. Explore open roles across engineering, product, data, sales and more.",
-      "equal_opportunity_statement": "Lumora is an equal opportunity employer. We welcome applicants of every background and do not discriminate on the basis of race, religion, colour, national origin, gender, sexual orientation, age, marital status, veteran status or disability status. Need an adjustment during the process? Tell us, and we will make it happen."
+      "seo_description": "Join Voyara and help travellers take personalised trips around the world. Explore open roles in trip design, engineering, product, marketing and customer experience.",
+      "equal_opportunity_statement": "Voyara is an equal opportunity employer. We welcome people of every background, identity and ability, and we do not discriminate on the basis of race, religion, gender, sexual orientation, age, disability or any other protected characteristic. Need an adjustment during the process? Just ask."
+    },
+    "hiring_process": [
+      {
+        "title": "Apply",
+        "description": "Send us your resume and answer a few short questions. No cover letter needed unless you want to write one.",
+        "duration": "5 min"
+      },
+      {
+        "title": "Intro call",
+        "description": "A friendly chat with our talent team about you, the role and what you are looking for next.",
+        "duration": "30 min"
+      },
+      {
+        "title": "Skills conversation",
+        "description": "Meet your future manager. For trip design roles this includes a short itinerary exercise; for tech roles, a practical problem.",
+        "duration": "45–60 min"
+      },
+      {
+        "title": "Team round",
+        "description": "Meet the people you would work with every day, and ask them anything.",
+        "duration": "1–2 hrs"
+      },
+      {
+        "title": "Offer",
+        "description": "We move fast. Expect a decision soon after your final round, and a welcome trip plan for your first week.",
+        "duration": "within 48 hrs"
+      }
+    ],
+    "highlights": {
+      "eyebrow": "Where we send travellers",
+      "heading": "Trips our teams design every day",
+      "intro": "From first-time Europe itineraries to once-in-a-lifetime honeymoons, our people know these places inside out.",
+      "items": [
+        {
+          "title": "Switzerland",
+          "subtitle": "Scenic trains, alpine villages and glacier lakes",
+          "tag": "Europe",
+          "image_url": null
+        },
+        {
+          "title": "Bali",
+          "subtitle": "Rice terraces, temples and slow beach days",
+          "tag": "Southeast Asia",
+          "image_url": null
+        },
+        {
+          "title": "Iceland",
+          "subtitle": "Northern lights, waterfalls and road trips",
+          "tag": "Nordics",
+          "image_url": null
+        },
+        {
+          "title": "Japan",
+          "subtitle": "Neon cities, onsens and cherry blossoms",
+          "tag": "East Asia",
+          "image_url": null
+        },
+        {
+          "title": "Maldives",
+          "subtitle": "Overwater villas built for honeymoons",
+          "tag": "Indian Ocean",
+          "image_url": null
+        },
+        {
+          "title": "Turkey",
+          "subtitle": "Bazaars, balloons over Cappadocia and coastlines",
+          "tag": "Europe & Asia",
+          "image_url": null
+        }
+      ]
     }
   },
   "culture_values": [
     {
-      "id": "97a91488-1d1d-5e49-9478-fc3a68559c0b",
-      "title": "Patients first, always",
-      "description": "Every decision starts with the person in the hospital bed. When trade-offs get hard, we ask what is best for patient care, and go from there.",
+      "id": "e3f9b1af-a7a0-5a5c-ab38-e5f4837503fd",
+      "title": "Traveller first",
+      "description": "Every decision starts with the person on the trip. If it makes their holiday better, it's worth doing, even when it's hard.",
       "icon": "heart",
       "position": 10
     },
     {
-      "id": "2be0432c-6b21-5dce-99de-0d5f73bd9740",
-      "title": "Write it down",
-      "description": "We are remote-friendly by design. Decisions, plans and context live in writing, so anyone can catch up, contribute and disagree, in any time zone.",
-      "icon": "pen",
+      "id": "23b594f1-e75d-5473-8de3-724c0f0892cb",
+      "title": "Every trip is personal",
+      "description": "No two travellers are alike. We listen closely, sweat the details and never settle for one-size-fits-all.",
+      "icon": "compass",
       "position": 20
     },
     {
-      "id": "100286d9-1ee3-5dba-8f93-4baf3c3a7012",
-      "title": "Calm urgency",
-      "description": "We move quickly on what matters and refuse to manufacture panic. Sustainable pace beats heroics, every time.",
+      "id": "efb5a6b7-16f1-5f1c-ac90-07bb628d8ca2",
+      "title": "Move fast, stay kind",
+      "description": "Travel doesn't wait, so neither do we. We ship quickly and solve problems in real time, without losing our warmth.",
       "icon": "bolt",
       "position": 30
     },
     {
-      "id": "40035a1e-3320-5e17-b779-1843cf33af3d",
-      "title": "Own the outcome",
-      "description": "Shipping is the start, not the finish. We follow our work into the world and stay with it until it actually helps.",
-      "icon": "target",
+      "id": "7289984b-74ca-590a-a285-23d54b81fb4e",
+      "title": "Own the journey",
+      "description": "From the first enquiry to the flight home, we take responsibility for the whole experience, not just our part of it.",
+      "icon": "route",
       "position": 40
     },
     {
-      "id": "77e7a8ef-67a9-5261-a2a9-df4233a3bb2a",
-      "title": "Grow each other",
-      "description": "Mentorship is part of everyone's job. We share what we know, give direct and kind feedback, and celebrate each other's progress.",
-      "icon": "sprout",
+      "id": "8c3a2769-3e60-5ee5-9f2b-b72fdaff5731",
+      "title": "Curious about the world",
+      "description": "We explore new places, new ideas and new ways of working, and we share what we learn.",
+      "icon": "globe",
       "position": 50
     },
     {
-      "id": "2bad5361-4e8e-5c22-b1be-c7c91fcd1780",
-      "title": "Leave it better",
-      "description": "Code, processes, teams: we leave everything a little better than we found it.",
-      "icon": "leaf",
+      "id": "e55a431e-d7a6-5e8f-90ca-33c0e092b43a",
+      "title": "Win as a crew",
+      "description": "Trip designers, engineers, marketers and ops work as one crew. Credit is shared, and so are the 2 a.m. rescues.",
+      "icon": "users",
       "position": 60
     }
   ],
   "perks": [
     {
-      "id": "95ba6d04-2c5d-5ccb-af7b-0171e8f27915",
-      "title": "Comprehensive health cover",
-      "description": "Medical, dental and vision for you and your dependants, 100% employer-paid.",
-      "category": "Health",
-      "icon": "shield",
+      "id": "8ee3a2db-6993-50bb-bac4-6e1c10b26aff",
+      "title": "Annual travel allowance",
+      "description": "A yearly allowance towards a trip of your choice, planned by your colleagues.",
+      "category": "Travel",
+      "icon": "plane",
       "position": 10
     },
     {
-      "id": "8af86c05-9b6b-59fa-b9e6-f4a0bccb90b4",
-      "title": "Flexible hours, real time off",
-      "description": "28 days of paid leave plus local holidays, and a company-wide winter shutdown.",
-      "category": "Time off",
-      "icon": "sun",
+      "id": "39b8c739-1e8b-5b1e-9622-988ba32214f3",
+      "title": "Staff travel rates",
+      "description": "Discounted holidays for you and your family across every destination we sell.",
+      "category": "Travel",
+      "icon": "luggage",
       "position": 20
+    },
+    {
+      "id": "beac9222-852d-509a-91c1-fb3abd683136",
+      "title": "Health insurance",
+      "description": "Comprehensive medical cover for you, your partner, children and parents.",
+      "category": "Health",
+      "icon": "shield",
+      "position": 30
     },
     {
       "id": "643c946f-b512-58a7-86e3-e4d0a72d5a31",
       "title": "Learning budget",
-      "description": "An annual budget for courses, books and conferences, plus dedicated learning days.",
+      "description": "Courses, certifications and destination training, plus familiarisation trips for travel teams.",
       "category": "Growth",
       "icon": "book",
-      "position": 30
-    },
-    {
-      "id": "8d7b0fde-07c1-5dc5-8334-bab10956ec7c",
-      "title": "Equity for everyone",
-      "description": "Every permanent employee receives stock options, because we all build the company.",
-      "category": "Money",
-      "icon": "chart",
       "position": 40
     },
     {
-      "id": "005559b4-15fd-5549-9624-09d8f3e7d76d",
-      "title": "Parental leave",
-      "description": "26 weeks fully paid for every parent, however your family grows.",
-      "category": "Family",
-      "icon": "baby",
+      "id": "97ec9384-1b4f-51b0-806a-179ca4bf1806",
+      "title": "Flexible work",
+      "description": "Hybrid working for most roles, plus generous leave and a birthday day off.",
+      "category": "Time off",
+      "icon": "sun",
       "position": 50
     },
     {
-      "id": "0c138b86-70a9-51a3-9faa-71f5924efdec",
-      "title": "Home office setup",
-      "description": "A one-off setup budget and a monthly stipend for internet and co-working.",
-      "category": "Remote",
-      "icon": "home",
+      "id": "3e4cb356-5d2f-5b2e-9cfe-b70149872ac1",
+      "title": "ESOPs",
+      "description": "Stock options for long-term team members, so everyone shares in our journey.",
+      "category": "Money",
+      "icon": "chart",
       "position": 60
     }
   ],
   "testimonials": [
     {
-      "id": "1f9282fc-a2c4-5d56-b8f7-0a5c964240fe",
-      "person_name": "Priya Raman",
-      "person_role": "Staff Engineer, Platform",
-      "quote": "I have never worked somewhere that writes things down this well. I joined from another time zone and was shipping in my second week.",
+      "id": "6b1db999-0df2-571a-b4b5-1fb7ebc3ac12",
+      "person_name": "Ananya Iyer",
+      "person_role": "Senior Trip Designer, Europe",
+      "quote": "Last month a couple messaged me from a Swiss train to say it was the best day of their lives. That never gets old.",
       "photo_url": null,
       "location_id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
       "position": 10
     },
     {
-      "id": "0163b681-6c62-5e33-a7be-72f0759e3aba",
-      "person_name": "Tom Okafor",
-      "person_role": "Product Designer",
-      "quote": "We sit in on real hospital shifts. Watching a charge nurse use something I designed is the best feedback loop I have ever had.",
+      "id": "c2855a89-a2d2-5c6e-bdd6-4efb94b56cac",
+      "person_name": "Rahul Menon",
+      "person_role": "Engineering Lead, Itinerary Platform",
+      "quote": "Our code decides what millions of holidays look like. The problems are hard, the feedback is instant, and the team is brilliant.",
       "photo_url": null,
-      "location_id": "4d107e77-26aa-566e-a3b8-6fd308bd1239",
+      "location_id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
       "position": 20
     },
     {
-      "id": "4cb6a314-f4cd-5981-9c92-04c90d5d7eb2",
-      "person_name": "Maria Gonzalez",
-      "person_role": "Customer Success Lead",
-      "quote": "People here are genuinely kind and genuinely ambitious. Turns out you don't have to pick one.",
+      "id": "77eff02b-76de-5962-9b58-bb65e59b9f1f",
+      "person_name": "Sara Al Mansoori",
+      "person_role": "Destination Specialist, Middle East",
+      "quote": "I joined for the travel perks and stayed for the people. Everyone here genuinely wants each trip to be special.",
       "photo_url": null,
-      "location_id": "04386359-d60f-5a09-a391-3728afee84e8",
+      "location_id": "8f8f4132-2fc9-5133-a2a0-4a61a17b2d5d",
       "position": 30
     }
   ],
   "departments": [
     {
+      "id": "42163f6c-a62f-5be9-87bc-1322ab4609dc",
+      "slug": "trip-design",
+      "name": "Trip Design & Sales",
+      "description": "Travel consultants and destination experts who craft every itinerary.",
+      "position": 10
+    },
+    {
+      "id": "b8864297-80ec-5d9c-8d24-f8ffe1e0e0d0",
+      "slug": "customer-experience",
+      "name": "Customer Experience",
+      "description": "On-trip support, around the clock and around the world.",
+      "position": 20
+    },
+    {
+      "id": "90d73453-ffe9-559e-8c08-98d3224ca1e2",
+      "slug": "operations",
+      "name": "Travel Operations",
+      "description": "Bookings, visas, suppliers and everything that makes a trip run on time.",
+      "position": 30
+    },
+    {
       "id": "ddb01e1a-25ae-5890-a65e-db7615d021dc",
       "slug": "engineering",
       "name": "Engineering",
-      "description": "Platform, product engineering, infrastructure and security.",
-      "position": 10
+      "description": "The itinerary platform, pricing engine and traveller apps.",
+      "position": 40
     },
     {
       "id": "55b94759-71c3-5545-a80c-190d717ee4a0",
       "slug": "product-design",
       "name": "Product & Design",
-      "description": "Product management, product design and user research.",
-      "position": 20
-    },
-    {
-      "id": "1f07629b-0076-59c1-8ac4-e3cff4733a75",
-      "slug": "data",
-      "name": "Data & AI",
-      "description": "Analytics, data engineering and applied machine learning.",
-      "position": 30
-    },
-    {
-      "id": "1a025d68-e4db-5879-b883-a235c31f3b79",
-      "slug": "sales",
-      "name": "Sales",
-      "description": "New business across health systems and clinic groups.",
-      "position": 40
-    },
-    {
-      "id": "394695f4-5f46-562e-9081-97385f9556d1",
-      "slug": "customer-success",
-      "name": "Customer Success",
-      "description": "Onboarding, support and long-term partnerships with our customers.",
+      "description": "Product management, design and research.",
       "position": 50
+    },
+    {
+      "id": "a107bf80-23cc-5a6d-9996-62cad03f513e",
+      "slug": "marketing",
+      "name": "Marketing",
+      "description": "Brand, content, performance and partnerships.",
+      "position": 60
     },
     {
       "id": "b1dd4164-6e5f-5c23-b22b-aa22b7507289",
       "slug": "people",
       "name": "People",
-      "description": "Talent acquisition, people operations and workplace.",
-      "position": 60
+      "description": "Talent acquisition, people operations and culture.",
+      "position": 70
     }
   ],
   "locations": [
-    {
-      "id": "4d107e77-26aa-566e-a3b8-6fd308bd1239",
-      "slug": "london",
-      "name": "London",
-      "city": "London",
-      "region": null,
-      "country": "United Kingdom",
-      "country_code": "GB",
-      "address": "12 Clerkenwell Green, London EC1R 0DP",
-      "timezone": "Europe/London",
-      "is_remote": false,
-      "is_headquarters": true,
-      "description": "Our headquarters and home to product, design and most of our leadership team. Light-filled studio, three minutes from Farringdon station.",
-      "image_url": null,
-      "latitude": 51.5235,
-      "longitude": -0.1055,
-      "position": 10
-    },
     {
       "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
       "slug": "bengaluru",
@@ -256,47 +328,65 @@
       "region": "Karnataka",
       "country": "India",
       "country_code": "IN",
-      "address": "Indiranagar, Bengaluru 560038",
+      "address": "Koramangala, Bengaluru 560034",
       "timezone": "Asia/Kolkata",
       "is_remote": false,
-      "is_headquarters": false,
-      "description": "Our largest engineering hub, covering platform, data and our integrations team. Hybrid, with team days twice a week.",
+      "is_headquarters": true,
+      "description": "Our headquarters and biggest basecamp: trip design, engineering, product, marketing and our 24x7 on-trip support desk.",
       "image_url": null,
-      "latitude": 12.9719,
-      "longitude": 77.6412,
+      "latitude": 12.9352,
+      "longitude": 77.6245,
+      "position": 10
+    },
+    {
+      "id": "8f8f4132-2fc9-5133-a2a0-4a61a17b2d5d",
+      "slug": "dubai",
+      "name": "Dubai",
+      "city": "Dubai",
+      "region": null,
+      "country": "United Arab Emirates",
+      "country_code": "AE",
+      "address": "Business Bay, Dubai",
+      "timezone": "Asia/Dubai",
+      "is_remote": false,
+      "is_headquarters": false,
+      "description": "Home to our Middle East travel experts and supplier partnerships team, serving travellers across the GCC.",
+      "image_url": null,
+      "latitude": 25.1857,
+      "longitude": 55.2727,
       "position": 20
     },
     {
-      "id": "04386359-d60f-5a09-a391-3728afee84e8",
-      "slug": "austin",
-      "name": "Austin",
-      "city": "Austin",
-      "region": "Texas",
-      "country": "United States",
-      "country_code": "US",
-      "address": "East 6th Street, Austin, TX 78702",
-      "timezone": "America/Chicago",
+      "id": "81889f63-890c-5fcf-848c-72c7c63e08fa",
+      "slug": "singapore",
+      "name": "Singapore",
+      "city": "Singapore",
+      "region": null,
+      "country": "Singapore",
+      "country_code": "SG",
+      "address": "Tanjong Pagar, Singapore",
+      "timezone": "Asia/Singapore",
       "is_remote": false,
       "is_headquarters": false,
-      "description": "Home of our North American go-to-market and customer teams, close to many of the health systems we serve.",
+      "description": "Our Southeast Asia hub, close to the destinations and partners our travellers love most.",
       "image_url": null,
-      "latitude": 30.2638,
-      "longitude": -97.7264,
+      "latitude": 1.2764,
+      "longitude": 103.8458,
       "position": 30
     },
     {
       "id": "7ef5d7a8-278e-595a-a649-b0f635ea4c43",
       "slug": "remote",
-      "name": "Remote",
+      "name": "Remote (India)",
       "city": null,
       "region": null,
-      "country": "Worldwide",
+      "country": "India",
       "country_code": null,
       "address": null,
       "timezone": null,
       "is_remote": true,
       "is_headquarters": false,
-      "description": "Many roles are fully remote within the listed regions. Remote teammates meet in person at least twice a year.",
+      "description": "Selected roles are fully remote within India, with team meet-ups (and the occasional offsite somewhere beautiful) every quarter.",
       "image_url": null,
       "latitude": null,
       "longitude": null,
@@ -305,43 +395,34 @@
   ],
   "jobs": [
     {
-      "id": "27cd67dc-7aa0-52dc-8cc0-7999d2471b8f",
-      "slug": "talent-acquisition-partner",
-      "title": "Talent Acquisition Partner",
-      "summary": "Partner with engineering and product leaders to hire the people who will define Lumora's next chapter.",
-      "description_md": "## About the role\nYou will run full-cycle hiring for engineering and product roles across\nEMEA, acting as a trusted advisor to hiring managers and an outstanding\nguide for every candidate.\n\n## What you'll do\n- Own full-cycle recruiting for 8 to 12 open roles at a time\n- Source proactively and build long-term talent pipelines\n- Coach hiring managers on structured, fair interviewing\n- Use data to improve our process and candidate experience\n\n## What we're looking for\n- 3+ years in-house or agency tech recruiting\n- A track record of hiring senior engineers or designers\n- Good with numbers and comfortable with an ATS",
+      "id": "08507028-b0ac-5011-9976-e99f3e515131",
+      "slug": "destination-specialist-southeast-asia",
+      "title": "Destination Specialist, Southeast Asia",
+      "summary": "Be our go-to expert for Bali, Thailand, Vietnam and beyond, shaping the experiences we offer and the itineraries we design.",
+      "description_md": "## About the role\nYou will curate the best of Southeast Asia for our travellers: discovering\nstays and experiences, keeping our destination content sharp, and helping\ntrip designers build itineraries that feel truly local.\n\n## What you'll do\n- Research and recommend hotels, experiences and routes across the region\n- Work with local partners on quality and pricing\n- Train trip designers and review complex itineraries\n- Visit destinations to keep our knowledge first-hand\n\n## What we're looking for\n- 2+ years in travel product, destination management or tour operations\n- Lived or travelled extensively in Southeast Asia\n- Strong relationship-building and negotiation skills",
       "employment_type": "full_time",
-      "workplace_type": "remote",
+      "workplace_type": "hybrid",
       "experience_level": "mid",
-      "published_at": "2026-12-01T09:00:00Z",
+      "published_at": "2026-12-02T03:00:00Z",
       "closes_at": null,
       "salary_min": null,
       "salary_max": null,
       "salary_currency": null,
       "salary_period": null,
       "department": {
-        "id": "b1dd4164-6e5f-5c23-b22b-aa22b7507289",
-        "slug": "people",
-        "name": "People"
+        "id": "42163f6c-a62f-5be9-87bc-1322ab4609dc",
+        "slug": "trip-design",
+        "name": "Trip Design & Sales"
       },
       "locations": [
         {
-          "id": "4d107e77-26aa-566e-a3b8-6fd308bd1239",
-          "slug": "london",
-          "name": "London",
-          "city": "London",
+          "id": "81889f63-890c-5fcf-848c-72c7c63e08fa",
+          "slug": "singapore",
+          "name": "Singapore",
+          "city": "Singapore",
           "region": null,
-          "country": "United Kingdom",
+          "country": "Singapore",
           "is_remote": false
-        },
-        {
-          "id": "7ef5d7a8-278e-595a-a649-b0f635ea4c43",
-          "slug": "remote",
-          "name": "Remote",
-          "city": null,
-          "region": null,
-          "country": "Worldwide",
-          "is_remote": true
         }
       ],
       "standard_fields": {
@@ -393,7 +474,7 @@
             },
             {
               "value": "referral",
-              "label": "Referral from a Lumora employee"
+              "label": "Referral from a Voyara employee"
             },
             {
               "value": "job_board",
@@ -422,33 +503,150 @@
       ]
     },
     {
-      "id": "24c71483-ff08-5bcc-aac0-86a661807506",
-      "slug": "customer-success-manager",
-      "title": "Customer Success Manager",
-      "summary": "Be a trusted partner to a portfolio of hospital customers, from onboarding through renewal and growth.",
-      "description_md": "## About the role\nYou will be the main point of contact for a portfolio of hospitals and\nclinic groups, making sure they get real, measurable value from Lumora.\n\n## What you'll do\n- Lead onboarding and adoption plans for new customers\n- Run regular business reviews with operational and clinical leaders\n- Spot risks early and turn them around\n- Partner with sales on renewals and expansion\n\n## What we're looking for\n- 2+ years in customer success or account management for B2B software\n- Excellent communication with both clinical and technical audiences",
+      "id": "a59e6a1e-eb31-5b4c-892a-926207744042",
+      "slug": "performance-marketing-manager",
+      "title": "Performance Marketing Manager",
+      "summary": "Own paid acquisition across search, social and meta-search, and find the travellers who'll love what we do.",
+      "description_md": "## About the role\nYou will lead our paid acquisition channels across India and the GCC,\nowning budgets, experiments and growth targets.\n\n## What you'll do\n- Plan and run campaigns across Google, Meta and travel meta-search\n- Own CAC, ROAS and funnel conversion for your channels\n- Run disciplined experiments on creative, audiences and landing pages\n- Partner with analytics on attribution and forecasting\n\n## What we're looking for\n- 5+ years in performance marketing, ideally in travel or e-commerce\n- Hands-on with ad platforms and analytics tools\n- Strong commercial judgement and comfort with numbers",
+      "employment_type": "full_time",
+      "workplace_type": "hybrid",
+      "experience_level": "senior",
+      "published_at": "2026-12-01T04:30:00Z",
+      "closes_at": null,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "department": {
+        "id": "a107bf80-23cc-5a6d-9996-62cad03f513e",
+        "slug": "marketing",
+        "name": "Marketing"
+      },
+      "locations": [
+        {
+          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
+          "slug": "bengaluru",
+          "name": "Bengaluru",
+          "city": "Bengaluru",
+          "region": "Karnataka",
+          "country": "India",
+          "is_remote": false
+        },
+        {
+          "id": "8f8f4132-2fc9-5133-a2a0-4a61a17b2d5d",
+          "slug": "dubai",
+          "name": "Dubai",
+          "city": "Dubai",
+          "region": null,
+          "country": "United Arab Emirates",
+          "is_remote": false
+        }
+      ],
+      "standard_fields": {
+        "phone": "optional",
+        "location": "required",
+        "linkedin_url": "optional",
+        "portfolio_url": "hidden",
+        "resume": "required",
+        "cover_letter": "optional"
+      },
+      "questions": [
+        {
+          "key": "work_authorization",
+          "label": "Are you authorized to work in the country of this role?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "authorized",
+              "label": "Yes, no sponsorship needed"
+            },
+            {
+              "value": "needs_sponsorship",
+              "label": "I will need visa sponsorship"
+            },
+            {
+              "value": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "is_required": true,
+          "help_text": null
+        },
+        {
+          "key": "notice_period_days",
+          "label": "What is your notice period, in days?",
+          "field_type": "number",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "heard_about_us",
+          "label": "How did you hear about us?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "linkedin",
+              "label": "LinkedIn"
+            },
+            {
+              "value": "referral",
+              "label": "Referral from a Voyara employee"
+            },
+            {
+              "value": "job_board",
+              "label": "Job board"
+            },
+            {
+              "value": "event",
+              "label": "Event or meetup"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "referrer_name",
+          "label": "If you were referred, who referred you?",
+          "field_type": "text",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        }
+      ]
+    },
+    {
+      "id": "cd95f8eb-1cfb-5954-bbfc-859cbb337c31",
+      "slug": "on-trip-support-associate",
+      "title": "On-Trip Support Associate (24x7)",
+      "summary": "Be the calm voice travellers reach when plans change mid-trip, and solve it before it spoils their holiday.",
+      "description_md": "## About the role\nOur on-trip support desk looks after travellers while they're away:\nrebooking missed transfers, finding a new hotel at midnight, or simply\nanswering \"what time is my pickup?\". Rotational shifts, including nights.\n\n## What you'll do\n- Resolve traveller issues by phone, chat and WhatsApp\n- Coordinate with hotels, transfer partners and airlines in real time\n- Escalate and follow through until every issue is closed\n- Keep travellers informed and reassured\n\n## What we're looking for\n- Excellent communication in English; Hindi or a regional language is a plus\n- Calm under pressure, with strong problem-solving instincts\n- Comfortable with rotational shifts\n- Freshers welcome",
       "employment_type": "full_time",
       "workplace_type": "onsite",
-      "experience_level": "mid",
-      "published_at": "2026-11-28T09:00:00Z",
+      "experience_level": "entry",
+      "published_at": "2026-11-30T04:30:00Z",
       "closes_at": null,
       "salary_min": null,
       "salary_max": null,
       "salary_currency": null,
       "salary_period": null,
       "department": {
-        "id": "394695f4-5f46-562e-9081-97385f9556d1",
-        "slug": "customer-success",
-        "name": "Customer Success"
+        "id": "b8864297-80ec-5d9c-8d24-f8ffe1e0e0d0",
+        "slug": "customer-experience",
+        "name": "Customer Experience"
       },
       "locations": [
         {
-          "id": "04386359-d60f-5a09-a391-3728afee84e8",
-          "slug": "austin",
-          "name": "Austin",
-          "city": "Austin",
-          "region": "Texas",
-          "country": "United States",
+          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
+          "slug": "bengaluru",
+          "name": "Bengaluru",
+          "city": "Bengaluru",
+          "region": "Karnataka",
+          "country": "India",
           "is_remote": false
         }
       ],
@@ -501,7 +699,7 @@
             },
             {
               "value": "referral",
-              "label": "Referral from a Lumora employee"
+              "label": "Referral from a Voyara employee"
             },
             {
               "value": "job_board",
@@ -530,19 +728,127 @@
       ]
     },
     {
-      "id": "92c2c795-9506-56d8-92b3-1b63129fa2eb",
-      "slug": "product-designer-clinical-workflows",
-      "title": "Product Designer, Clinical Workflows",
-      "summary": "Shape the tools nurses and coordinators use every shift, from discovery on the ward to polished, accessible interfaces.",
-      "description_md": "## About the role\nYou will join a cross-functional squad focused on how clinical teams plan\nand hand over shifts. Expect to spend real time with users in hospitals,\nand to turn messy, high-stakes workflows into calm and clear software.\n\n## What you'll do\n- Run discovery with clinicians, coordinators and operations leads\n- Prototype quickly, test with real users, and iterate\n- Deliver high-quality, accessible UI in our design system\n- Partner closely with engineers through build and launch\n\n## What we're looking for\n- 3+ years of product design experience in complex B2B or SaaS products\n- A portfolio showing end-to-end work, from research to shipped product\n- Strong interaction design and systems thinking",
+      "id": "3f70acab-5ea4-502b-b952-483623e2449a",
+      "slug": "senior-travel-consultant-europe",
+      "title": "Senior Travel Consultant, Europe",
+      "summary": "Turn travellers' Europe daydreams into personalised, day-by-day itineraries, and guide them from first call to booking.",
+      "description_md": "## About the role\nYou will own the conversation with travellers planning trips to Europe:\nunderstanding what they want, designing an itinerary that fits, and\nguiding them confidently to booking. You will be the expert they trust.\n\n## What you'll do\n- Consult with travellers by phone, chat and video to understand their trip\n- Design and refine personalised itineraries on our trip-builder platform\n- Advise on routes, stays, experiences, visas and budgets\n- Convert enquiries into bookings and hit monthly targets\n- Share destination knowledge with the wider trip design team\n\n## What we're looking for\n- 3+ years in international leisure travel sales or consulting\n- Deep knowledge of at least three European countries\n- Excellent spoken and written English; another language is a plus\n- A genuine love of travel and of helping people",
+      "employment_type": "full_time",
+      "workplace_type": "onsite",
+      "experience_level": "senior",
+      "published_at": "2026-11-28T04:30:00Z",
+      "closes_at": null,
+      "salary_min": 600000.0,
+      "salary_max": 900000.0,
+      "salary_currency": "INR",
+      "salary_period": "year",
+      "department": {
+        "id": "42163f6c-a62f-5be9-87bc-1322ab4609dc",
+        "slug": "trip-design",
+        "name": "Trip Design & Sales"
+      },
+      "locations": [
+        {
+          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
+          "slug": "bengaluru",
+          "name": "Bengaluru",
+          "city": "Bengaluru",
+          "region": "Karnataka",
+          "country": "India",
+          "is_remote": false
+        }
+      ],
+      "standard_fields": {
+        "phone": "optional",
+        "location": "required",
+        "linkedin_url": "optional",
+        "portfolio_url": "hidden",
+        "resume": "required",
+        "cover_letter": "optional"
+      },
+      "questions": [
+        {
+          "key": "work_authorization",
+          "label": "Are you authorized to work in the country of this role?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "authorized",
+              "label": "Yes, no sponsorship needed"
+            },
+            {
+              "value": "needs_sponsorship",
+              "label": "I will need visa sponsorship"
+            },
+            {
+              "value": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "is_required": true,
+          "help_text": null
+        },
+        {
+          "key": "notice_period_days",
+          "label": "What is your notice period, in days?",
+          "field_type": "number",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "heard_about_us",
+          "label": "How did you hear about us?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "linkedin",
+              "label": "LinkedIn"
+            },
+            {
+              "value": "referral",
+              "label": "Referral from a Voyara employee"
+            },
+            {
+              "value": "job_board",
+              "label": "Job board"
+            },
+            {
+              "value": "event",
+              "label": "Event or meetup"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "referrer_name",
+          "label": "If you were referred, who referred you?",
+          "field_type": "text",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        }
+      ]
+    },
+    {
+      "id": "4b8cf03d-65cd-5074-93ea-b5a3352ce5f0",
+      "slug": "product-designer-trip-builder",
+      "title": "Product Designer, Trip Builder",
+      "summary": "Design the experience travellers use to build and customise their dream trip, on web and mobile.",
+      "description_md": "## About the role\nOur trip builder is where a vague idea becomes a real holiday. You will\nown its experience end to end, from research with travellers to polished,\naccessible interfaces used by millions.\n\n## What you'll do\n- Run research with travellers and trip designers\n- Prototype, test and iterate quickly\n- Deliver high-quality UI in our design system\n- Partner closely with engineers through build and launch\n\n## What we're looking for\n- 3+ years of product design in consumer or marketplace products\n- A portfolio showing end-to-end work\n- Strong interaction design and visual craft",
       "employment_type": "full_time",
       "workplace_type": "remote",
       "experience_level": "mid",
-      "published_at": "2026-11-25T09:00:00Z",
+      "published_at": "2026-11-25T04:30:00Z",
       "closes_at": null,
-      "salary_min": 65000.0,
-      "salary_max": 82000.0,
-      "salary_currency": "GBP",
+      "salary_min": 1800000.0,
+      "salary_max": 2600000.0,
+      "salary_currency": "INR",
       "salary_period": "year",
       "department": {
         "id": "55b94759-71c3-5545-a80c-190d717ee4a0",
@@ -551,21 +857,21 @@
       },
       "locations": [
         {
-          "id": "4d107e77-26aa-566e-a3b8-6fd308bd1239",
-          "slug": "london",
-          "name": "London",
-          "city": "London",
-          "region": null,
-          "country": "United Kingdom",
+          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
+          "slug": "bengaluru",
+          "name": "Bengaluru",
+          "city": "Bengaluru",
+          "region": "Karnataka",
+          "country": "India",
           "is_remote": false
         },
         {
           "id": "7ef5d7a8-278e-595a-a649-b0f635ea4c43",
           "slug": "remote",
-          "name": "Remote",
+          "name": "Remote (India)",
           "city": null,
           "region": null,
-          "country": "Worldwide",
+          "country": "India",
           "is_remote": true
         }
       ],
@@ -618,7 +924,7 @@
             },
             {
               "value": "referral",
-              "label": "Referral from a Lumora employee"
+              "label": "Referral from a Voyara employee"
             },
             {
               "value": "job_board",
@@ -647,24 +953,153 @@
       ]
     },
     {
-      "id": "f495490c-c903-5eb3-8a48-d31f8099496a",
-      "slug": "data-engineer",
-      "title": "Data Engineer",
-      "summary": "Build the pipelines and models behind our analytics and forecasting products, in Python, dbt and Postgres.",
-      "description_md": "## About the role\nOur Data & AI team turns operational data from hundreds of hospitals into\nstaffing forecasts and insights. You will own pipelines end to end, from\ningestion to well-modelled, well-tested datasets.\n\n## What you'll do\n- Build and maintain batch and streaming pipelines in Python\n- Model data in dbt with strong testing and documentation\n- Work with analysts and ML engineers to ship data products\n- Improve data quality monitoring and lineage\n\n## What we're looking for\n- 3+ years in data engineering\n- Strong Python and SQL\n- Experience with orchestration (Airflow, Dagster or similar)",
+      "id": "32d68ec0-8123-5437-b8df-fa5dd4ed4465",
+      "slug": "backend-engineer-itinerary-platform",
+      "title": "Backend Engineer, Itinerary Platform",
+      "summary": "Build the engine that assembles flights, stays, transfers and activities into millions of personalised itineraries, in real time.",
+      "description_md": "## About the role\nThe Itinerary Platform team owns the services that search, price and\nassemble trips: supplier integrations, our pricing engine and the APIs\nbehind the trip builder. You will design new capabilities and make the\nexisting ones faster and more reliable.\n\n## What you'll do\n- Build backend services in TypeScript and Python on Postgres and Kafka\n- Integrate flight, hotel and activity suppliers at scale\n- Improve search and pricing latency on critical traveller journeys\n- Own reliability for what you ship, including on-call\n\n## What we're looking for\n- 4+ years building production backend systems\n- Strong data modelling and SQL skills\n- Experience with third-party integrations and caching\n- Travel-tech experience is a bonus, not a requirement",
       "employment_type": "full_time",
       "workplace_type": "hybrid",
+      "experience_level": "senior",
+      "published_at": "2026-11-20T04:30:00Z",
+      "closes_at": null,
+      "salary_min": 2800000.0,
+      "salary_max": 4200000.0,
+      "salary_currency": "INR",
+      "salary_period": "year",
+      "department": {
+        "id": "ddb01e1a-25ae-5890-a65e-db7615d021dc",
+        "slug": "engineering",
+        "name": "Engineering"
+      },
+      "locations": [
+        {
+          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
+          "slug": "bengaluru",
+          "name": "Bengaluru",
+          "city": "Bengaluru",
+          "region": "Karnataka",
+          "country": "India",
+          "is_remote": false
+        },
+        {
+          "id": "7ef5d7a8-278e-595a-a649-b0f635ea4c43",
+          "slug": "remote",
+          "name": "Remote (India)",
+          "city": null,
+          "region": null,
+          "country": "India",
+          "is_remote": true
+        }
+      ],
+      "standard_fields": {
+        "phone": "optional",
+        "location": "required",
+        "linkedin_url": "optional",
+        "portfolio_url": "optional",
+        "resume": "required",
+        "cover_letter": "hidden"
+      },
+      "questions": [
+        {
+          "key": "work_authorization",
+          "label": "Are you authorized to work in the country of this role?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "authorized",
+              "label": "Yes, no sponsorship needed"
+            },
+            {
+              "value": "needs_sponsorship",
+              "label": "I will need visa sponsorship"
+            },
+            {
+              "value": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "is_required": true,
+          "help_text": null
+        },
+        {
+          "key": "github_url",
+          "label": "GitHub or code sample link",
+          "field_type": "url",
+          "options": [],
+          "is_required": false,
+          "help_text": "Optional, but helpful. Public repos or a gist are both fine."
+        },
+        {
+          "key": "languages",
+          "label": "Which languages have you used in production?",
+          "field_type": "multi_select",
+          "options": [
+            {
+              "value": "typescript",
+              "label": "TypeScript"
+            },
+            {
+              "value": "python",
+              "label": "Python"
+            },
+            {
+              "value": "go",
+              "label": "Go"
+            },
+            {
+              "value": "kotlin",
+              "label": "Kotlin / Java"
+            },
+            {
+              "value": "sql",
+              "label": "SQL"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "expected_salary",
+          "label": "What are your salary expectations (annual)?",
+          "field_type": "number",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "proudest_work",
+          "label": "Tell us about a piece of work you are proud of.",
+          "field_type": "long_text",
+          "options": [],
+          "is_required": true,
+          "help_text": "A few paragraphs is perfect. Links welcome."
+        }
+      ]
+    },
+    {
+      "id": "861887d6-d891-553c-9d25-2d265121a554",
+      "slug": "visa-operations-executive",
+      "title": "Visa Operations Executive",
+      "summary": "Guide travellers through visa applications for 40+ countries, accurately and on time.",
+      "description_md": "## About the role\nYou will help travellers get the right visa, the first time: checking\ndocuments, preparing applications and tracking them through to approval.\n\n## What you'll do\n- Advise travellers on visa requirements and timelines\n- Review documents and prepare applications for Schengen, UK, US and more\n- Coordinate with embassies, VFS and partner agents\n- Keep our visa knowledge base current\n\n## What we're looking for\n- 2+ years of visa processing experience\n- Strong attention to detail and organisation\n- Clear, reassuring communication",
+      "employment_type": "full_time",
+      "workplace_type": "onsite",
       "experience_level": "mid",
-      "published_at": "2026-11-20T09:00:00Z",
+      "published_at": "2026-11-18T04:30:00Z",
       "closes_at": null,
       "salary_min": null,
       "salary_max": null,
       "salary_currency": null,
       "salary_period": null,
       "department": {
-        "id": "1f07629b-0076-59c1-8ac4-e3cff4733a75",
-        "slug": "data",
-        "name": "Data & AI"
+        "id": "90d73453-ffe9-559e-8c08-98d3224ca1e2",
+        "slug": "operations",
+        "name": "Travel Operations"
       },
       "locations": [
         {
@@ -675,264 +1110,6 @@
           "region": "Karnataka",
           "country": "India",
           "is_remote": false
-        }
-      ],
-      "standard_fields": {
-        "phone": "optional",
-        "location": "required",
-        "linkedin_url": "optional",
-        "portfolio_url": "optional",
-        "resume": "required",
-        "cover_letter": "hidden"
-      },
-      "questions": [
-        {
-          "key": "work_authorization",
-          "label": "Are you authorized to work in the country of this role?",
-          "field_type": "single_select",
-          "options": [
-            {
-              "value": "authorized",
-              "label": "Yes, no sponsorship needed"
-            },
-            {
-              "value": "needs_sponsorship",
-              "label": "I will need visa sponsorship"
-            },
-            {
-              "value": "unsure",
-              "label": "Not sure"
-            }
-          ],
-          "is_required": true,
-          "help_text": null
-        },
-        {
-          "key": "github_url",
-          "label": "GitHub or code sample link",
-          "field_type": "url",
-          "options": [],
-          "is_required": false,
-          "help_text": "Optional, but helpful. Public repos or a gist are both fine."
-        },
-        {
-          "key": "languages",
-          "label": "Which languages have you used in production?",
-          "field_type": "multi_select",
-          "options": [
-            {
-              "value": "typescript",
-              "label": "TypeScript"
-            },
-            {
-              "value": "python",
-              "label": "Python"
-            },
-            {
-              "value": "go",
-              "label": "Go"
-            },
-            {
-              "value": "kotlin",
-              "label": "Kotlin / Java"
-            },
-            {
-              "value": "sql",
-              "label": "SQL"
-            },
-            {
-              "value": "other",
-              "label": "Other"
-            }
-          ],
-          "is_required": false,
-          "help_text": null
-        },
-        {
-          "key": "expected_salary",
-          "label": "What are your salary expectations (annual)?",
-          "field_type": "number",
-          "options": [],
-          "is_required": false,
-          "help_text": null
-        },
-        {
-          "key": "proudest_work",
-          "label": "Tell us about a piece of work you are proud of.",
-          "field_type": "long_text",
-          "options": [],
-          "is_required": true,
-          "help_text": "A few paragraphs is perfect. Links welcome."
-        }
-      ]
-    },
-    {
-      "id": "3dc19ee6-cc93-5e97-b517-277583bdd59e",
-      "slug": "senior-backend-engineer-platform",
-      "title": "Senior Backend Engineer, Platform",
-      "summary": "Design and run the event-driven core that powers scheduling for 600+ hospitals, at a scale where every millisecond and every edge case matters.",
-      "description_md": "## About the role\nThe Platform team owns the services every Lumora product is built on:\nidentity, scheduling primitives, our event bus and the public API. You will\ndesign new capabilities, make the existing ones faster and more reliable,\nand help other teams build on top of them with confidence.\n\n## What you'll do\n- Design and build backend services in TypeScript and Go on Postgres and Kafka\n- Own reliability for critical paths, including on-call (one week in six)\n- Lead technical design reviews and write clear, decision-ready docs\n- Mentor engineers across the platform and product teams\n\n## What we're looking for\n- 6+ years building production backend systems\n- Deep experience with relational databases and data modelling\n- A track record of improving reliability in systems people depend on\n- Clear written communication\n\n## Nice to have\n- Experience in healthcare, scheduling or other regulated domains\n- Familiarity with event sourcing or CQRS",
-      "employment_type": "full_time",
-      "workplace_type": "hybrid",
-      "experience_level": "senior",
-      "published_at": "2026-11-18T09:00:00Z",
-      "closes_at": null,
-      "salary_min": 95000.0,
-      "salary_max": 125000.0,
-      "salary_currency": "GBP",
-      "salary_period": "year",
-      "department": {
-        "id": "ddb01e1a-25ae-5890-a65e-db7615d021dc",
-        "slug": "engineering",
-        "name": "Engineering"
-      },
-      "locations": [
-        {
-          "id": "4d107e77-26aa-566e-a3b8-6fd308bd1239",
-          "slug": "london",
-          "name": "London",
-          "city": "London",
-          "region": null,
-          "country": "United Kingdom",
-          "is_remote": false
-        },
-        {
-          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
-          "slug": "bengaluru",
-          "name": "Bengaluru",
-          "city": "Bengaluru",
-          "region": "Karnataka",
-          "country": "India",
-          "is_remote": false
-        }
-      ],
-      "standard_fields": {
-        "phone": "optional",
-        "location": "required",
-        "linkedin_url": "optional",
-        "portfolio_url": "optional",
-        "resume": "required",
-        "cover_letter": "hidden"
-      },
-      "questions": [
-        {
-          "key": "work_authorization",
-          "label": "Are you authorized to work in the country of this role?",
-          "field_type": "single_select",
-          "options": [
-            {
-              "value": "authorized",
-              "label": "Yes, no sponsorship needed"
-            },
-            {
-              "value": "needs_sponsorship",
-              "label": "I will need visa sponsorship"
-            },
-            {
-              "value": "unsure",
-              "label": "Not sure"
-            }
-          ],
-          "is_required": true,
-          "help_text": null
-        },
-        {
-          "key": "github_url",
-          "label": "GitHub or code sample link",
-          "field_type": "url",
-          "options": [],
-          "is_required": false,
-          "help_text": "Optional, but helpful. Public repos or a gist are both fine."
-        },
-        {
-          "key": "languages",
-          "label": "Which languages have you used in production?",
-          "field_type": "multi_select",
-          "options": [
-            {
-              "value": "typescript",
-              "label": "TypeScript"
-            },
-            {
-              "value": "python",
-              "label": "Python"
-            },
-            {
-              "value": "go",
-              "label": "Go"
-            },
-            {
-              "value": "kotlin",
-              "label": "Kotlin / Java"
-            },
-            {
-              "value": "sql",
-              "label": "SQL"
-            },
-            {
-              "value": "other",
-              "label": "Other"
-            }
-          ],
-          "is_required": false,
-          "help_text": null
-        },
-        {
-          "key": "expected_salary",
-          "label": "What are your salary expectations (annual)?",
-          "field_type": "number",
-          "options": [],
-          "is_required": false,
-          "help_text": null
-        },
-        {
-          "key": "proudest_work",
-          "label": "Tell us about a piece of work you are proud of.",
-          "field_type": "long_text",
-          "options": [],
-          "is_required": true,
-          "help_text": "A few paragraphs is perfect. Links welcome."
-        }
-      ]
-    },
-    {
-      "id": "b84a17fa-dfc7-551b-b242-2c745a8370cb",
-      "slug": "enterprise-account-executive",
-      "title": "Enterprise Account Executive",
-      "summary": "Lead complex sales cycles with large health systems across North America.",
-      "description_md": "## About the role\nYou will own the full sales cycle with large health systems, from first\nconversation through to signature, working with solutions engineering,\nsecurity and leadership to land multi-year partnerships.\n\n## What you'll do\n- Build and manage a pipeline of enterprise healthcare opportunities\n- Run multi-stakeholder sales cycles with clinical and executive buyers\n- Forecast accurately and keep CRM data clean\n- Feed customer insight back to product\n\n## What we're looking for\n- 5+ years of closing enterprise SaaS deals, ideally in healthcare\n- Experience with deal sizes above $250k ARR\n- Comfortable with travel (around 30%)",
-      "employment_type": "full_time",
-      "workplace_type": "hybrid",
-      "experience_level": "senior",
-      "published_at": "2026-11-10T09:00:00Z",
-      "closes_at": null,
-      "salary_min": 140000.0,
-      "salary_max": 170000.0,
-      "salary_currency": "USD",
-      "salary_period": "year",
-      "department": {
-        "id": "1a025d68-e4db-5879-b883-a235c31f3b79",
-        "slug": "sales",
-        "name": "Sales"
-      },
-      "locations": [
-        {
-          "id": "04386359-d60f-5a09-a391-3728afee84e8",
-          "slug": "austin",
-          "name": "Austin",
-          "city": "Austin",
-          "region": "Texas",
-          "country": "United States",
-          "is_remote": false
-        },
-        {
-          "id": "7ef5d7a8-278e-595a-a649-b0f635ea4c43",
-          "slug": "remote",
-          "name": "Remote",
-          "city": null,
-          "region": null,
-          "country": "Worldwide",
-          "is_remote": true
         }
       ],
       "standard_fields": {
@@ -984,7 +1161,7 @@
             },
             {
               "value": "referral",
-              "label": "Referral from a Lumora employee"
+              "label": "Referral from a Voyara employee"
             },
             {
               "value": "job_board",
@@ -1013,35 +1190,26 @@
       ]
     },
     {
-      "id": "ac25e9d4-9743-51b1-b2d9-7b71e72abf50",
-      "slug": "software-engineering-intern-2027",
-      "title": "Software Engineering Intern (Summer 2027)",
-      "summary": "A 12-week paid internship on a real product team, with a mentor, a real project and a real shot at a graduate offer.",
-      "description_md": "## About the programme\nInterns join a product or platform team for 12 weeks, ship real features\nto production, and present their work to the whole company at the end of\nthe summer.\n\n## What we're looking for\n- Currently studying computer science or a related subject, graduating in 2028\n- Some experience building software, through coursework, projects or open source\n- Curiosity, and a willingness to ask lots of questions",
+      "id": "39aabc76-583c-51cd-ae2c-eb57220b0b1c",
+      "slug": "travel-design-intern-2027",
+      "title": "Travel Design Intern (Summer 2027)",
+      "summary": "A paid, 10-week internship learning to design real trips for real travellers, with a mentor and a shot at a full-time offer.",
+      "description_md": "## About the programme\nInterns join the trip design team for 10 weeks, learn our destinations and\ntools, and design itineraries for real travellers with a mentor's support.\n\n## What we're looking for\n- Graduating in 2027 or 2028, any discipline\n- Curious about the world and great with people\n- Clear communication and a love of planning",
       "employment_type": "internship",
-      "workplace_type": "hybrid",
+      "workplace_type": "onsite",
       "experience_level": "entry",
-      "published_at": "2026-11-01T09:00:00Z",
-      "closes_at": "2027-02-28T23:59:00Z",
+      "published_at": "2026-11-01T04:30:00Z",
+      "closes_at": "2027-02-28T18:29:00Z",
       "salary_min": null,
       "salary_max": null,
       "salary_currency": null,
       "salary_period": null,
       "department": {
-        "id": "ddb01e1a-25ae-5890-a65e-db7615d021dc",
-        "slug": "engineering",
-        "name": "Engineering"
+        "id": "42163f6c-a62f-5be9-87bc-1322ab4609dc",
+        "slug": "trip-design",
+        "name": "Trip Design & Sales"
       },
       "locations": [
-        {
-          "id": "4d107e77-26aa-566e-a3b8-6fd308bd1239",
-          "slug": "london",
-          "name": "London",
-          "city": "London",
-          "region": null,
-          "country": "United Kingdom",
-          "is_remote": false
-        },
         {
           "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
           "slug": "bengaluru",
@@ -1101,7 +1269,7 @@
             },
             {
               "value": "referral",
-              "label": "Referral from a Lumora employee"
+              "label": "Referral from a Voyara employee"
             },
             {
               "value": "job_board",

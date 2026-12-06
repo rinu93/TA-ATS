@@ -1,18 +1,27 @@
 @import "tailwindcss";
 
 /*
- * Theme. Brand colours come from company_profile.brand and are injected as
- * CSS variables on <body> by the root layout, so re-branding the careers site
- * is a content change, not a code change.
+ * Theme. Every colour comes from company_profile.brand (light or dark mode plus
+ * overrides) and is injected as CSS variables on <html> by the root layout, so
+ * re-theming the careers site is a content change, never a code change.
+ * The values below are only the fallback (light) palette.
  */
 :root {
-  --brand: #0f5f5c;
+  --brand: #0f766e;
   --brand-foreground: #ffffff;
-  --accent: #f2a541;
+  --accent: #f59e0b;
   --paper: #fbfaf7;
+  --surface: #ffffff;
   --ink: #1c1917;
   --muted: #57534e;
   --line: #e7e5e4;
+  --danger: #b91c1c;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --danger: #fca5a5;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -20,9 +29,11 @@
   --color-brand-foreground: var(--brand-foreground);
   --color-accent: var(--accent);
   --color-paper: var(--paper);
+  --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -32,24 +43,39 @@ body {
 }
 
 .font-heading {
-  /* --heading-font is set per brand on <body>, so resolve it here, not in :root. */
+  /* --heading-font is set per brand on <html>, so resolve it here, not in :root. */
   font-family: var(--heading-font, var(--font-geist-sans)), ui-serif, Georgia, serif;
   font-optical-sizing: auto;
   letter-spacing: -0.01em;
 }
 
-/* Brand tint helpers (colour-mix keeps them correct for any brand colour). */
+/* Brand tints. color-mix keeps them right for any brand colour in either mode. */
 .bg-brand-soft {
-  background-color: color-mix(in oklab, var(--brand) 8%, var(--paper));
+  background-color: color-mix(in oklab, var(--brand) 10%, var(--paper));
 }
 .bg-accent-soft {
-  background-color: color-mix(in oklab, var(--accent) 18%, var(--paper));
+  background-color: color-mix(in oklab, var(--accent) 16%, var(--paper));
 }
+.bg-danger-soft {
+  background-color: color-mix(in oklab, var(--danger) 12%, var(--paper));
+}
+/* Brand-coloured text that stays readable: pulled toward the text colour. */
 .text-brand-strong {
-  color: color-mix(in oklab, var(--brand) 85%, black);
+  color: color-mix(in oklab, var(--brand) 80%, var(--ink));
 }
 .ring-brand-soft {
   --tw-ring-color: color-mix(in oklab, var(--brand) 30%, transparent);
+}
+
+/* "Journey" hero: a dotted route that draws itself once. */
+.journey-route {
+  stroke-dasharray: 2 10;
+  animation: journey-dash 30s linear infinite;
+}
+@keyframes journey-dash {
+  to {
+    stroke-dashoffset: -480;
+  }
 }
 
 :focus-visible {
@@ -58,6 +84,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .journey-plane {
+    display: none;
+  }
   * {
     scroll-behavior: auto !important;
     transition: none !important;

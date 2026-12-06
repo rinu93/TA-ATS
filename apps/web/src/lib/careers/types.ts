@@ -26,13 +26,36 @@ export type SiteSection =
   | "perks"
   | "testimonials"
   | "locations"
-  | "jobs";
+  | "jobs"
+  | "highlights"
+  | "process";
 
 export interface Brand {
+  mode: "light" | "dark";
   primary: string;
   primary_foreground: string;
   accent: string;
+  // Always filled in by ta-data (defaults per mode), validated for contrast.
+  background: string;
+  surface: string;
+  text: string;
+  muted: string;
+  border: string;
   heading_font: "sans" | "serif";
+  hero_style: "glow" | "journey";
+}
+
+export interface HiringStep {
+  title: string;
+  description: string;
+  duration: string | null;
+}
+
+export interface Highlights {
+  eyebrow: string | null;
+  heading: string;
+  intro: string | null;
+  items: { title: string; subtitle: string | null; tag: string | null; image_url: string | null }[];
 }
 
 export interface SiteConfig {
@@ -40,6 +63,7 @@ export interface SiteConfig {
   hero_cta_label: string;
   jobs_heading: string;
   culture_heading: string;
+  process_heading: string;
   locations_heading: string;
   privacy_notice_url: string | null;
   seo_description: string | null;
@@ -59,6 +83,9 @@ export interface CompanyProfile {
   stats: { label: string; value: string }[];
   social_links: { network: string; url: string }[];
   site_config: SiteConfig;
+  hiring_process: HiringStep[];
+  /** Empty object when not configured. */
+  highlights: Highlights | Record<string, never>;
 }
 
 export interface CultureValue {

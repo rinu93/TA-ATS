@@ -1,128 +1,198 @@
 # Careers site content. Edit, then run `uv run ta-data build` (from /data).
-# Lumora is a placeholder company - replace everything here with your own.
+#
+# Voyara is a FICTIONAL placeholder travel company used to demo the template for
+# travel / personalised-trip businesses. Replace everything here with the real
+# customer's name, copy, logo and imagery.
 
 company:
-  name: Lumora
-  legal_name: Lumora Technologies Ltd.
-  tagline: Build the tools that help clinicians spend more time with patients.
+  name: Voyara
+  legal_name: Voyara Journeys Pvt. Ltd.
+  tagline: Help millions of travellers take the trip they've always dreamed of.
   mission: >-
-    We make healthcare operations calm, fast and humane, so care teams can focus
-    on care.
+    Every traveller is different, so every trip should be too. We design
+    personalised holidays that feel made-to-measure, from the first idea to the
+    flight home.
   website_url: https://example.com
   logo_url: /brand/logo.svg
   about_md: |
-    Lumora builds scheduling, staffing and patient-flow software used by more
-    than 600 hospitals and clinics. Our products quietly remove hours of
-    admin work from every shift, so nurses and doctors can spend that time with
-    patients instead.
+    Voyara designs personalised international holidays for travellers who want
+    more than a packaged tour. Our trip designers, destination experts and
+    engineers work together to turn "we'd love to see Iceland someday" into a
+    day-by-day itinerary, with flights, stays, transfers, activities and visas
+    handled in one place.
 
-    We are a team of engineers, designers, clinicians and operators spread
-    across three hubs and a dozen time zones. We care about craft, we write
-    things down, and we measure ourselves by the outcomes of the people who
-    rely on our software.
+    Since our first trip in 2016 we have planned more than 250,000 holidays to
+    90+ countries. Our in-house platform lets travellers build and tweak an
+    itinerary in minutes, and our people make sure every trip feels personal,
+    from the first chat to a 2 a.m. call when a ferry gets cancelled.
+
+    We are a young, fast-moving team across India, the Middle East and Southeast
+    Asia, and we are hiring people who love travel as much as we do.
   brand:
-    primary: "#0f5f5c"
-    primary_foreground: "#ffffff"
-    accent: "#f2a541"
+    mode: dark
+    primary: "#ff8a3d"          # sunset orange
+    primary_foreground: "#1a0d03"
+    accent: "#38bdf8"           # sky blue
+    background: "#0a1020"       # night sky
+    surface: "#121b2f"
+    text: "#eef2f8"
+    muted: "#a6b2c6"
+    border: "#243150"
     heading_font: serif
+    hero_style: journey
   stats:
-    - { label: People, value: "420+" }
-    - { label: Countries, value: "14" }
-    - { label: Hospitals served, value: "600+" }
-    - { label: Glassdoor rating, value: "4.7" }
+    - { label: Trips designed, value: "250K+" }
+    - { label: Countries covered, value: "90+" }
+    - { label: Travel experts, value: "600+" }
+    - { label: Traveller rating, value: "4.8★" }
   social_links:
     - { network: linkedin, url: "https://www.linkedin.com/" }
-    - { network: github, url: "https://github.com/" }
+    - { network: instagram, url: "https://www.instagram.com/" }
+    - { network: youtube, url: "https://www.youtube.com/" }
   site_config:
-    sections: [about, stats, culture, perks, testimonials, locations, jobs]
-    hero_cta_label: See open roles
+    sections: [about, highlights, culture, process, perks, testimonials, locations, jobs]
+    hero_cta_label: Find your role
     jobs_heading: Open roles
-    culture_heading: How we work
-    locations_heading: Where we work
+    culture_heading: How we travel together
+    locations_heading: Our basecamps
+    process_heading: Your journey to Voyara
     privacy_notice_url: /privacy
     seo_description: >-
-      Join Lumora and build calm, fast software for healthcare teams. Explore
-      open roles across engineering, product, data, sales and more.
+      Join Voyara and help travellers take personalised trips around the world.
+      Explore open roles in trip design, engineering, product, marketing and
+      customer experience.
     equal_opportunity_statement: >-
-      Lumora is an equal opportunity employer. We welcome applicants of every
-      background and do not discriminate on the basis of race, religion, colour,
-      national origin, gender, sexual orientation, age, marital status, veteran
-      status or disability status. Need an adjustment during the process? Tell
-      us, and we will make it happen.
+      Voyara is an equal opportunity employer. We welcome people of every
+      background, identity and ability, and we do not discriminate on the basis
+      of race, religion, gender, sexual orientation, age, disability or any other
+      protected characteristic. Need an adjustment during the process? Just ask.
+
+  highlights:
+    eyebrow: Where we send travellers
+    heading: Trips our teams design every day
+    intro: >-
+      From first-time Europe itineraries to once-in-a-lifetime honeymoons, our
+      people know these places inside out.
+    items:
+      - title: Switzerland
+        subtitle: "Scenic trains, alpine villages and glacier lakes"
+        tag: "Europe"
+      - title: Bali
+        subtitle: "Rice terraces, temples and slow beach days"
+        tag: "Southeast Asia"
+      - title: Iceland
+        subtitle: "Northern lights, waterfalls and road trips"
+        tag: "Nordics"
+      - title: Japan
+        subtitle: "Neon cities, onsens and cherry blossoms"
+        tag: "East Asia"
+      - title: Maldives
+        subtitle: "Overwater villas built for honeymoons"
+        tag: "Indian Ocean"
+      - title: Turkey
+        subtitle: "Bazaars, balloons over Cappadocia and coastlines"
+        tag: "Europe & Asia"
+
+  hiring_process:
+    - title: Apply
+      duration: 5 min
+      description: >-
+        Send us your resume and answer a few short questions. No cover letter
+        needed unless you want to write one.
+    - title: Intro call
+      duration: 30 min
+      description: >-
+        A friendly chat with our talent team about you, the role and what you
+        are looking for next.
+    - title: Skills conversation
+      duration: 45–60 min
+      description: >-
+        Meet your future manager. For trip design roles this includes a short
+        itinerary exercise; for tech roles, a practical problem.
+    - title: Team round
+      duration: 1–2 hrs
+      description: >-
+        Meet the people you would work with every day, and ask them anything.
+    - title: Offer
+      duration: within 48 hrs
+      description: >-
+        We move fast. Expect a decision soon after your final round, and a
+        welcome trip plan for your first week.
 
 culture_values:
-  - title: Patients first, always
+  - title: Traveller first
     icon: heart
     description: >-
-      Every decision starts with the person in the hospital bed. When trade-offs
-      get hard, we ask what is best for patient care, and go from there.
-  - title: Write it down
-    icon: pen
+      Every decision starts with the person on the trip. If it makes their
+      holiday better, it's worth doing, even when it's hard.
+  - title: Every trip is personal
+    icon: compass
     description: >-
-      We are remote-friendly by design. Decisions, plans and context live in
-      writing, so anyone can catch up, contribute and disagree, in any time zone.
-  - title: Calm urgency
+      No two travellers are alike. We listen closely, sweat the details and
+      never settle for one-size-fits-all.
+  - title: Move fast, stay kind
     icon: bolt
     description: >-
-      We move quickly on what matters and refuse to manufacture panic. Sustainable
-      pace beats heroics, every time.
-  - title: Own the outcome
-    icon: target
+      Travel doesn't wait, so neither do we. We ship quickly and solve problems
+      in real time, without losing our warmth.
+  - title: Own the journey
+    icon: route
     description: >-
-      Shipping is the start, not the finish. We follow our work into the world
-      and stay with it until it actually helps.
-  - title: Grow each other
-    icon: sprout
+      From the first enquiry to the flight home, we take responsibility for the
+      whole experience, not just our part of it.
+  - title: Curious about the world
+    icon: globe
     description: >-
-      Mentorship is part of everyone's job. We share what we know, give direct
-      and kind feedback, and celebrate each other's progress.
-  - title: Leave it better
-    icon: leaf
+      We explore new places, new ideas and new ways of working, and we share
+      what we learn.
+  - title: Win as a crew
+    icon: users
     description: >-
-      Code, processes, teams: we leave everything a little better than we found it.
+      Trip designers, engineers, marketers and ops work as one crew. Credit is
+      shared, and so are the 2 a.m. rescues.
 
 perks:
-  - title: Comprehensive health cover
+  - title: Annual travel allowance
+    category: Travel
+    icon: plane
+    description: A yearly allowance towards a trip of your choice, planned by your colleagues.
+  - title: Staff travel rates
+    category: Travel
+    icon: luggage
+    description: Discounted holidays for you and your family across every destination we sell.
+  - title: Health insurance
     category: Health
     icon: shield
-    description: Medical, dental and vision for you and your dependants, 100% employer-paid.
-  - title: Flexible hours, real time off
-    category: Time off
-    icon: sun
-    description: 28 days of paid leave plus local holidays, and a company-wide winter shutdown.
+    description: Comprehensive medical cover for you, your partner, children and parents.
   - title: Learning budget
     category: Growth
     icon: book
-    description: An annual budget for courses, books and conferences, plus dedicated learning days.
-  - title: Equity for everyone
+    description: Courses, certifications and destination training, plus familiarisation trips for travel teams.
+  - title: Flexible work
+    category: Time off
+    icon: sun
+    description: Hybrid working for most roles, plus generous leave and a birthday day off.
+  - title: ESOPs
     category: Money
     icon: chart
-    description: Every permanent employee receives stock options, because we all build the company.
-  - title: Parental leave
-    category: Family
-    icon: baby
-    description: 26 weeks fully paid for every parent, however your family grows.
-  - title: Home office setup
-    category: Remote
-    icon: home
-    description: A one-off setup budget and a monthly stipend for internet and co-working.
+    description: Stock options for long-term team members, so everyone shares in our journey.
 
 testimonials:
-  - person_name: Priya Raman
-    person_role: Staff Engineer, Platform
+  - person_name: Ananya Iyer
+    person_role: Senior Trip Designer, Europe
     location: bengaluru
     quote: >-
-      I have never worked somewhere that writes things down this well. I joined
-      from another time zone and was shipping in my second week.
-  - person_name: Tom Okafor
-    person_role: Product Designer
-    location: london
+      Last month a couple messaged me from a Swiss train to say it was the best
+      day of their lives. That never gets old.
+  - person_name: Rahul Menon
+    person_role: Engineering Lead, Itinerary Platform
+    location: bengaluru
     quote: >-
-      We sit in on real hospital shifts. Watching a charge nurse use something I
-      designed is the best feedback loop I have ever had.
-  - person_name: Maria Gonzalez
-    person_role: Customer Success Lead
-    location: austin
+      Our code decides what millions of holidays look like. The problems are
+      hard, the feedback is instant, and the team is brilliant.
+  - person_name: Sara Al Mansoori
+    person_role: Destination Specialist, Middle East
+    location: dubai
     quote: >-
-      People here are genuinely kind and genuinely ambitious. Turns out you
-      don't have to pick one.
+      I joined for the travel perks and stayed for the people. Everyone here
+      genuinely wants each trip to be special.

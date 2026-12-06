@@ -46,6 +46,8 @@ def company_row(c: ContentBundle) -> dict[str, Any]:
         "stats": [_dump(s) for s in p.stats],
         "social_links": [_dump(s) for s in p.social_links],
         "site_config": _dump(p.site_config),
+        "hiring_process": [_dump(h) for h in p.hiring_process],
+        "highlights": _dump(p.highlights) if p.highlights else {},
     }
 
 
@@ -347,6 +349,8 @@ JSONB_COLUMNS = {
     "stats",
     "social_links",
     "site_config",
+    "hiring_process",
+    "highlights",
     "options",
     "standard_fields",
     "custom_fields",

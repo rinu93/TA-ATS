@@ -4,8 +4,16 @@ import pytest
 from pydantic import ValidationError
 
 from ta_data.models.ats import ApplicationForm, AtsConfig, Pipeline
-from ta_data.models.company import Location, SiteConfig
+from ta_data.models.company import (
+    THEME_DEFAULTS,
+    Brand,
+    CompanyProfile,
+    Location,
+    SiteConfig,
+    ThemeMode,
+)
 from ta_data.models.jobs import Job, Salary
+from ta_data.validation.contrast import contrast_ratio
 
 
 def _stages(*cats: str) -> list[dict[str, str]]:
@@ -155,3 +163,57 @@ class TestLocationAndJob:
     def test_sections_unique(self) -> None:
         with pytest.raises(ValidationError, match="must not repeat"):
             SiteConfig(sections=["about", "about"])
+
+
+class TestBrandTheme:
+    def test_dark_mode_fills_dark_neutrals(self) -> None:
+        brand = Brand(mode="dark", primary="#ff8a3d", primary_foreground="#1a0d03")
+        assert brand.background == THEME_DEFAULTS[ThemeMode.DARK]["background"]
+        assert brand.text == THEME_DEFAULTS[ThemeMode.DARK]["text"]
+
+    def test_overrides_are_kept(self) -> None:
+        brand = Brand(
+            mode="dark", primary="#ff8a3d", primary_foreground="#1a0d03", background="#000000"
+        )
+        assert brand.background == "#000000"
+
+    def test_unreadable_text_is_rejected(self) -> None:
+        with pytest.raises(ValidationError, match=r"text #444444 on background"):
+            Brand(mode="dark", text="#444444", primary="#ff8a3d", primary_foreground="#000000")
+
+    def test_unreadable_button_text_is_rejected(self) -> None:
+        with pytest.raises(ValidationError, match="primary_foreground"):
+            Brand(primary="#0f766e", primary_foreground="#115e59")
+
+    def test_light_defaults_still_valid(self) -> None:
+        assert Brand().mode is ThemeMode.LIGHT
+
+    @pytest.mark.parametrize(
+        ("a", "b", "expected"),
+        [("#000000", "#ffffff", 21.0), ("#ffffff", "#ffffff", 1.0), ("#777777", "#ffffff", 4.48)],
+    )
+    def test_contrast_ratio(self, a: str, b: str, expected: float) -> None:
+        assert contrast_ratio(a, b) == pytest.approx(expected, abs=0.01)
+
+
+class TestSectionsNeedContent:
+    def _company(self, **kw: object) -> dict[str, object]:
+        return {"name": "X", "about_md": "About", **kw}
+
+    def test_process_section_needs_steps(self) -> None:
+        with pytest.raises(ValidationError, match="hiring_process is empty"):
+            CompanyProfile.model_validate(self._company(site_config={"sections": ["process"]}))
+
+    def test_highlights_section_needs_highlights(self) -> None:
+        with pytest.raises(ValidationError, match="highlights is not set"):
+            CompanyProfile.model_validate(self._company(site_config={"sections": ["highlights"]}))
+
+    def test_with_content_is_valid(self) -> None:
+        c = CompanyProfile.model_validate(
+            self._company(
+                site_config={"sections": ["process", "highlights"]},
+                hiring_process=[{"title": "Apply", "description": "Send a CV"}],
+                highlights={"heading": "H", "items": [{"title": "Bali"}]},
+            )
+        )
+        assert c.highlights is not None and c.highlights.items[0].title == "Bali"
