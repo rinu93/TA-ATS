@@ -187,3 +187,24 @@ ats:
     - { slug: accepted-other-offer,    label: Accepted another offer,              rejected_by: candidate }
     - { slug: not-interested,          label: No longer interested,                rejected_by: candidate }
     - { slug: unresponsive,            label: Stopped responding,                  rejected_by: candidate }
+
+  # Scheduler: working hours and rules for booking interviews, plus the rooms
+  # at each office. Admins can change these later in Settings.
+  scheduling:
+    timezone: Asia/Kolkata
+    work_days: [1, 2, 3, 4, 5]
+    day_start: "10:00"
+    day_end: "18:00"
+    slot_step_minutes: 30
+    buffer_minutes: 15
+    max_per_interviewer_per_day: 3
+    min_notice_hours: 4
+    self_schedule_hold_hours: 48
+    rooms:
+      - { slug: kodaikanal,    name: Kodaikanal,    location: chennai,   floor: 4th floor, seats: 8, has_screen: true }
+      - { slug: nilgiris,      name: Nilgiris,      location: chennai,   floor: 4th floor, seats: 6, has_screen: true }
+      - { slug: munnar,        name: Munnar,        location: chennai,   floor: 3rd floor, seats: 4 }
+      - { slug: coorg,         name: Coorg,         location: bengaluru, floor: 2nd floor, seats: 6, has_screen: true }
+      - { slug: araku,         name: Araku,         location: hyderabad, floor: 5th floor, seats: 4, has_screen: true }
+      - { slug: lonavala,      name: Lonavala,      location: mumbai,    floor: 12th floor, seats: 6, has_screen: true }
+      - { slug: mahabaleshwar, name: Mahabaleshwar, location: pune,      floor: 3rd floor, seats: 4, has_screen: true }

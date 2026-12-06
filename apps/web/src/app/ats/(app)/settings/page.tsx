@@ -13,6 +13,8 @@ import {
 } from "@/components/ats/settings-forms";
 import { Badge, Card, cx, PageHeader, PageSkeleton, StageDot } from "@/components/ats/ui";
 import { getStaff } from "@/lib/ats/auth";
+import { getSchedulingSetup } from "@/lib/ats/scheduler";
+import { RoomForm, SchedulingRulesForm } from "@/components/ats/scheduler-client";
 import { getSettings, type Settings } from "@/lib/ats/data";
 import { ROLE_LABELS, type Staff } from "@/lib/ats/types";
 import { STANDARD_FIELD_DEFAULTS } from "@/lib/careers/types";
@@ -25,6 +27,7 @@ const TABS = [
   { id: "forms", label: "Application forms" },
   { id: "reasons", label: "Rejection reasons" },
   { id: "team", label: "Team" },
+  { id: "scheduling", label: "Scheduling" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
@@ -75,6 +78,7 @@ async function SettingsContent({ searchParams }: Pick<PageProps<"/ats/settings">
         {tab === "forms" && <Forms settings={settings} isAdmin={isAdmin} />}
         {tab === "reasons" && <Reasons settings={settings} isAdmin={isAdmin} />}
         {tab === "team" && <Team settings={settings} me={staff} isAdmin={isAdmin} />}
+        {tab === "scheduling" && <Scheduling isAdmin={isAdmin} />}
       </div>
     </>
   );
@@ -318,6 +322,50 @@ function Role({ name, children }: { name: string; children: React.ReactNode }) {
     <div>
       <dt className="font-medium">{name}</dt>
       <dd className="text-muted">{children}</dd>
+    </div>
+  );
+}
+
+async function Scheduling({ isAdmin }: { isAdmin: boolean }) {
+  const { settings, offices } = await getSchedulingSetup();
+  const rooms = offices.flatMap((o) => o.rooms);
+  return (
+    <div className="space-y-6">
+      <Card title="Scheduling rules">
+        {isAdmin ? (
+          <SchedulingRulesForm settings={settings} />
+        ) : (
+          <ul className="space-y-1 text-sm">
+            <li>Working hours {settings.day_start}–{settings.day_end}, {settings.timezone}</li>
+            <li>{settings.buffer_minutes} min buffer, at most {settings.max_per_interviewer_per_day} interviews per interviewer a day</li>
+            <li>{settings.min_notice_hours}h notice; candidate links stay open {settings.self_schedule_hold_hours}h</li>
+          </ul>
+        )}
+      </Card>
+      <Card title="Interview rooms">
+        {isAdmin ? (
+          <div className="space-y-2">
+            {rooms.map((r) => (
+              <RoomForm key={r.id} offices={offices} room={r} />
+            ))}
+            <div className="border-t border-line pt-4">
+              <p className="mb-2 text-sm font-medium">Add a room</p>
+              <RoomForm offices={offices} />
+            </div>
+          </div>
+        ) : (
+          <ul className="divide-y divide-line text-sm">
+            {offices.flatMap((o) =>
+              o.rooms.map((r) => (
+                <li key={r.id} className="flex justify-between py-2">
+                  <span>{r.name} · {o.name}{r.floor ? `, ${r.floor}` : ""}</span>
+                  <span className="text-muted">{r.seats} seats{r.has_screen ? " · screen" : ""}{r.is_active ? "" : " · not in use"}</span>
+                </li>
+              )),
+            )}
+          </ul>
+        )}
+      </Card>
     </div>
   );
 }

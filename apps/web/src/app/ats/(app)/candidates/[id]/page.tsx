@@ -8,8 +8,11 @@ import { ApplicationActions, DeleteNoteButton, NoteForm } from "@/components/ats
 import { ApplicationStatusBadge, buttonClass, Card, Initials, PageSkeleton, StageDot } from "@/components/ats/ui";
 import { getStaff } from "@/lib/ats/auth";
 import { getCandidate, getSettings, resumeUrl } from "@/lib/ats/data";
+import { listCandidateInterviews } from "@/lib/ats/scheduler";
+import { InterviewStatusBadge, ModeBadge } from "@/components/ats/scheduler-ui";
+import { slotLabel } from "@/lib/scheduling/time";
 import { ago, daysSince, displayValue, formatDate, formatDateTime } from "@/lib/ats/format";
-import { APPLICATION_STATUS_LABELS, canEditHiring, type ApplicationDetail, type HistoryEvent } from "@/lib/ats/types";
+import { APPLICATION_STATUS_LABELS, canEditHiring, canSchedule, type Interview, type ApplicationDetail, type HistoryEvent } from "@/lib/ats/types";
 
 export const metadata: Metadata = { title: "Candidate" };
 
@@ -27,7 +30,11 @@ async function Candidate({ params }: Pick<PageProps<"/ats/candidates/[id]">, "pa
   const [staff, candidate] = await Promise.all([getStaff(), getCandidate(id)]);
   if (!candidate) notFound();
   const canEdit = canEditHiring(staff.role);
-  const [resume, settings] = await Promise.all([resumeUrl(candidate.resume_path), getSettings()]);
+  const [resume, settings, interviews] = await Promise.all([
+    resumeUrl(candidate.resume_path),
+    getSettings(),
+    listCandidateInterviews(candidate.id),
+  ]);
   const name = `${candidate.first_name} ${candidate.last_name}`;
   const customFields = Object.entries(candidate.custom_fields);
   const fieldLabels = Object.fromEntries(settings.customFields.map((f) => [f.key, f.label]));
@@ -84,6 +91,8 @@ async function Candidate({ params }: Pick<PageProps<"/ats/candidates/[id]">, "pa
               canEdit={canEdit}
               staffId={staff.id}
               isAdmin={staff.role === "admin"}
+              canBook={canSchedule(staff.role)}
+              interviews={interviews.filter((i) => i.application_id === app.id)}
               stages={settings.pipelines.find((p) => p.id === app.job.pipeline_id)?.stages ?? []}
               reasons={reasons}
             />
@@ -100,10 +109,14 @@ function ApplicationCard({
   canEdit,
   staffId,
   isAdmin,
+  canBook,
+  interviews,
   stages,
   reasons,
 }: {
   app: ApplicationDetail;
+  canBook: boolean;
+  interviews: Interview[];
   candidateName: string;
   canEdit: boolean;
   staffId: string;
@@ -128,6 +141,7 @@ function ApplicationCard({
             <span>· {daysSince(app.stage_entered_at)}d in stage · applied {formatDate(app.applied_at)}</span>
             {app.source && <span>· via {displayValue(app.source)}</span>}
           </p>
+          <Interviews app={app} canBook={canBook} interviews={interviews} />
         </div>
         {canEdit && (
           <ApplicationActions
@@ -256,6 +270,37 @@ function Detail({ label, children }: { label: string; children: React.ReactNode 
     <div className="flex justify-between gap-3">
       <dt className="text-muted">{label}</dt>
       <dd className="text-right">{children}</dd>
+    </div>
+  );
+}
+
+const SCHEDULABLE = new Set(["screening", "interview", "assessment"]);
+
+function Interviews({ app, canBook, interviews }: { app: ApplicationDetail; canBook: boolean; interviews: Interview[] }) {
+  const open = interviews.find(
+    (i) => i.status === "awaiting_candidate" || (i.status === "scheduled" && (i.ends_at ?? "") > new Date().toISOString()),
+  );
+  const bookable = canBook && app.status === "active" && !!app.stage && SCHEDULABLE.has(app.stage.category) && !open;
+  if (interviews.length === 0 && !bookable) return null;
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+      {interviews.slice(0, 4).map((i) => (
+        <Link
+          key={i.id}
+          href={`/ats/scheduler/interviews/${i.id}`}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper px-2 py-1 hover:border-brand"
+        >
+          <span className="font-medium">{i.stage_name}</span>
+          <span className="text-muted">{i.starts_at ? slotLabel(i.starts_at, "Asia/Kolkata") : "time not set"}</span>
+          <ModeBadge mode={i.mode} />
+          <InterviewStatusBadge status={i.status} />
+        </Link>
+      ))}
+      {bookable && (
+        <Link href={`/ats/scheduler/book/${app.id}`} className={buttonClass.secondary}>
+          Schedule {app.stage!.name}
+        </Link>
+      )}
     </div>
   );
 }

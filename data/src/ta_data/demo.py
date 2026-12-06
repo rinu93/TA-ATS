@@ -63,7 +63,7 @@ def load_demo_data(
             "select id from public.rejection_reasons where is_active order by position"
         ).fetchall()
     ]
-    counts = {"candidates": 0, "applications": 0, "notes": 0}
+    counts = {"candidates": 0, "applications": 0, "notes": 0, "interviews": 0}
     used: set[str] = set()
 
     for job_id, pipeline_id in jobs:
@@ -133,6 +133,7 @@ def load_demo_data(
                 )
                 counts["notes"] += 1
             _spread_history(conn, app_id, applied_at, now)
+    counts["interviews"] = _demo_interviews(conn, rng, now)
     return counts
 
 
@@ -160,3 +161,120 @@ def _spread_history(
             where id = %s""",
         (last, last, app_id),
     )
+
+
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+SLOT_TIMES = [(10, 0), (11, 30), (14, 0), (15, 30), (17, 0)]
+
+
+def _workdays(start: dt.date, count: int, step: int) -> list[dt.date]:
+    days: list[dt.date] = []
+    d = start
+    while len(days) < count:
+        if d.isoweekday() <= 5:
+            days.append(d)
+        d += dt.timedelta(days=step)
+    return days
+
+
+def _demo_interviews(conn: psycopg.Connection[Any], rng: random.Random, now: dt.datetime) -> int:
+    """Book interviews for demo candidates at screening and interview stages.
+
+    Needs staff to sit on the panels, so it does nothing until someone has been
+    given a role. Every interview gets its own time slot, so the demo never
+    breaks the Scheduler's rules (no clashes, no double-booked rooms).
+    """
+    staff = [
+        r[0]
+        for r in conn.execute(
+            """select id from public.profiles where is_active
+                 and role in ('admin', 'recruiter', 'hiring_manager', 'interviewer')
+               order by role, full_name"""
+        ).fetchall()
+    ]
+    if not staff:
+        return 0
+    rooms = [
+        r[0]
+        for r in conn.execute(
+            """select r.id from public.interview_rooms r
+                 join public.locations l on l.id = r.location_id
+                where l.is_headquarters and r.is_active order by r.position"""
+        ).fetchall()
+    ]
+    hq = conn.execute("select id from public.locations where is_headquarters").fetchone()
+    apps = conn.execute(
+        """select a.id, a.current_stage_id, coalesce(st.interview_mode, 'virtual')
+             from public.applications a
+             join public.candidates c on c.id = a.candidate_id
+             join public.pipeline_stages st on st.id = a.current_stage_id
+            where c.email::text like %s and a.status = 'active'
+              and st.category in ('screening', 'interview')
+            order by c.email""",
+        (f"%@{DEMO_DOMAIN}",),
+    ).fetchall()
+
+    today = now.astimezone(IST).date()
+    past = _workdays(today - dt.timedelta(days=1), 2, -1)
+    upcoming = _workdays(today, 4, 1)
+    slots = [(d, t) for d in upcoming for t in SLOT_TIMES] + [
+        (d, t) for d in past for t in SLOT_TIMES[:2]
+    ]
+    made = 0
+    for i, (app_id, stage_id, stage_mode) in enumerate(apps):
+        if i % 4 == 3 or not slots:
+            continue  # leave some for the scheduling queue
+        day, (hh, mm) = slots.pop(0)
+        start = dt.datetime(day.year, day.month, day.day, hh, mm, tzinfo=IST)
+        mode = stage_mode if stage_mode in ("f2f", "virtual") else rng.choice(["f2f", "virtual"])
+        if mode == "f2f" and not (rooms and hq):
+            mode = "virtual"
+        duration = rng.choice([45, 60, 60, 90])
+        ends = start + dt.timedelta(minutes=duration)
+        if i % 9 == 4:
+            status, starts = "awaiting_candidate", None
+        elif ends <= now:
+            status, starts = ("no_show" if i % 7 == 0 else "completed"), start
+        else:
+            status, starts = "scheduled", start
+        offered = (
+            [start, start + dt.timedelta(days=1), start + dt.timedelta(days=1, hours=2)]
+            if status == "awaiting_candidate"
+            else []
+        )
+        interview_id = conn.execute(
+            """insert into public.interviews
+                 (application_id, stage_id, status, mode, duration_minutes, starts_at,
+                  location_id, room_id, meeting_url, offered_slots, self_schedule_token,
+                  self_schedule_expires_at, notes, created_by)
+               values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
+                       case when %s then gen_random_uuid() end,
+                       case when %s then now() + interval '48 hours' end, %s, null)
+               returning id""",
+            (
+                app_id,
+                stage_id,
+                status,
+                mode,
+                duration,
+                starts,
+                hq[0] if mode == "f2f" and hq else None,
+                rooms[i % len(rooms)] if mode == "f2f" and starts else None,
+                None if mode == "f2f" else "https://meet.example.com/tripigo-demo",
+                offered,
+                status == "awaiting_candidate",
+                status == "awaiting_candidate",
+                "Demo interview",
+            ),
+        ).fetchone()[0]  # type: ignore[index]
+        panel = [staff[i % len(staff)]]
+        if len(staff) > 1 and i % 2 == 0:
+            panel.append(staff[(i + 1) % len(staff)])
+        for n, person in enumerate(panel):
+            conn.execute(
+                """insert into public.interview_panelists (interview_id, profile_id, is_required)
+                   values (%s, %s, %s)""",
+                (interview_id, person, n == 0),
+            )
+        made += 1
+    return made
