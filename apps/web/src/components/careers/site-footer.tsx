@@ -3,6 +3,9 @@ import Link from "next/link";
 import type { CompanyProfile } from "@/lib/careers/types";
 import { NAV_LINKS } from "@/lib/site";
 
+import { BrandMark } from "./brand-mark";
+import { TransitBand } from "./transport";
+
 const NETWORK_LABELS: Record<string, string> = {
   linkedin: "LinkedIn",
   x: "X",
@@ -17,10 +20,15 @@ const NETWORK_LABELS: Record<string, string> = {
 export function SiteFooter({ company }: { company: CompanyProfile }) {
   const { site_config: config } = company;
   return (
-    <footer className="mt-24 border-t border-line bg-surface/60">
+    <footer className="relative mt-24">
+      <TransitBand />
+      <div className="glass-card border-x-0 border-b-0">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[2fr_1fr_1fr]">
         <div className="max-w-md">
-          <p className="font-heading text-lg font-semibold">{company.name}</p>
+          <p className="font-heading flex items-center gap-2 text-lg font-semibold">
+            <BrandMark className="size-8" />
+            {company.name}
+          </p>
           {company.mission ? <p className="mt-2 text-sm text-muted">{company.mission}</p> : null}
           {config.equal_opportunity_statement ? (
             <p className="mt-6 text-xs leading-relaxed text-muted">
@@ -73,6 +81,7 @@ export function SiteFooter({ company }: { company: CompanyProfile }) {
         <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-muted sm:px-8">
           © {company.legal_name ?? company.name}
         </p>
+      </div>
       </div>
     </footer>
   );

@@ -112,7 +112,7 @@ export function JobBoard({
   return (
     <div className="grid gap-10 lg:grid-cols-[17rem_1fr]">
       <aside aria-label="Filter jobs" className="lg:sticky lg:top-24 lg:self-start">
-        <div className="space-y-4 rounded-2xl border border-line bg-surface p-4 sm:p-5">
+        <div className="space-y-4 glass-card rounded-2xl p-4 sm:p-5">
           <label className="flex flex-col gap-1.5 text-sm font-medium">
             Search
             <span className="relative">

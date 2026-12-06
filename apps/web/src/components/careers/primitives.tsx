@@ -66,6 +66,7 @@ export function Section({
   action,
   children,
   className = "",
+  wallpaper,
 }: {
   id?: string;
   eyebrow?: string;
@@ -74,15 +75,34 @@ export function Section({
   action?: ReactNode;
   children: ReactNode;
   className?: string;
+  /** AI-generated wallpaper behind the section; cards on it should be glass. */
+  wallpaper?: string;
 }) {
   const headingId = id ? `${id}-heading` : undefined;
   return (
-    <section id={id} aria-labelledby={headingId} className={`py-16 sm:py-20 ${className}`}>
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={`py-16 sm:py-20 ${wallpaper ? "on-wallpaper relative isolate overflow-hidden py-20 sm:py-28" : ""} ${className}`}
+    >
+      {wallpaper ? (
+        <>
+          <div
+            aria-hidden
+            className="wallpaper-img absolute inset-0 -z-20"
+            style={{ backgroundImage: `url(${wallpaper})` }}
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-gradient-to-b from-[#05070c]/85 via-[#05070c]/55 to-[#05070c]/85"
+          />
+        </>
+      ) : null}
       <Container>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="reveal flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             {eyebrow ? (
-              <p className="text-sm font-semibold tracking-wide text-brand-strong uppercase">
+              <p className={`text-sm font-semibold tracking-wide uppercase ${wallpaper ? "text-[#f2c766]" : "text-brand-strong"}`}>
                 {eyebrow}
               </p>
             ) : null}
@@ -117,15 +137,17 @@ export function PageHeader({
     return (
       <div className="relative isolate overflow-hidden border-b border-line bg-[#05070c]">
         {/* eslint-disable-next-line @next/next/no-img-element -- local wallpaper */}
-        <img src={image} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img src={image} alt="" className="ken-burns absolute inset-0 -z-20 h-full w-full object-cover" />
         <div
           aria-hidden
           className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/60 to-black/10"
         />
         <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-paper to-transparent" />
-        <Container className="py-20 text-[#f7f1e5] sm:py-28">
+        <Container className="on-wallpaper py-20 sm:py-28">
           {eyebrow ? (
-            <p className="text-sm font-semibold tracking-[0.2em] text-[#f2c766] uppercase">{eyebrow}</p>
+            <p className="glass-card inline-flex rounded-full px-3 py-1 text-xs font-semibold tracking-[0.2em] text-[#f2c766] uppercase">
+              {eyebrow}
+            </p>
           ) : null}
           <h1 className="font-heading mt-3 max-w-3xl text-4xl font-semibold drop-shadow sm:text-6xl">{title}</h1>
           {intro ? <div className="mt-5 max-w-2xl text-lg text-[#f7f1e5]/85">{intro}</div> : null}
@@ -171,7 +193,7 @@ export function Markdown({ children, className = "" }: { children: string; class
 
 export function Pill({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-medium text-muted">
+    <span className="glass-card inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium text-muted">
       {children}
     </span>
   );

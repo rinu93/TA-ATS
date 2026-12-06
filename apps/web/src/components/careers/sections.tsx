@@ -14,6 +14,7 @@ import type {
 
 import { JobList } from "./jobs";
 import { Container, ContentIcon, Markdown, Section } from "./primitives";
+import { TRANSPORT_ORDER, TransitBand, TransportBadge, TransportIcon, transportLabel } from "./transport";
 
 const ROUTE = "M40 380 C 220 120, 430 430, 640 210 S 930 70, 1060 150";
 const STOPS = [
@@ -73,8 +74,11 @@ export function Hero({ company, openRoles }: { company: CompanyProfile; openRole
       <HeroDecoration style={company.brand.hero_style} />
       <Container className="relative grid gap-12 py-20 sm:py-28 lg:grid-cols-[1.4fr_1fr] lg:items-center">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 text-sm font-medium text-muted">
-            <span className="size-2 rounded-full bg-brand" />
+          <p className="glass-card inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-medium text-muted">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
+              <span className="relative inline-flex size-2 rounded-full bg-brand" />
+            </span>
             {openRoles} open {openRoles === 1 ? "role" : "roles"} at {company.name}
           </p>
           <h1 className="font-heading mt-6 text-4xl leading-[1.08] font-semibold sm:text-6xl">
@@ -93,26 +97,52 @@ export function Hero({ company, openRoles }: { company: CompanyProfile; openRole
             </Link>
             <Link
               href="/culture"
-              className="inline-flex items-center rounded-full border border-line bg-surface px-6 py-3 font-semibold transition hover:border-ink/30"
+              className="glass-card inline-flex items-center rounded-full px-6 py-3 font-semibold transition hover:border-brand/50"
             >
               Life at {company.name}
             </Link>
           </div>
+          <ul aria-label="Ways our travellers move" className="mt-10 flex flex-wrap gap-2">
+            {TRANSPORT_ORDER.map((kind) => (
+              <li key={kind} className="glass-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm text-muted">
+                <span className="text-brand">
+                  <TransportIcon kind={kind} className="size-4" />
+                </span>
+                {transportLabel(kind)}
+              </li>
+            ))}
+          </ul>
         </div>
         {company.hero_image_url ? (
-          // eslint-disable-next-line @next/next/no-img-element -- content-managed image on any host
-          <img
-            src={company.hero_image_url}
-            alt=""
-            className="aspect-[4/5] w-full rounded-3xl object-cover shadow-2xl ring-1 ring-brand/30"
-          />
+          <div className="relative">
+            {/* eslint-disable-next-line @next/next/no-img-element -- content-managed image on any host */}
+            <img
+              src={company.hero_image_url}
+              alt=""
+              className="aspect-[4/5] w-full rounded-3xl object-cover shadow-2xl ring-1 ring-brand/30"
+            />
+            <div className="glass-card anim-fly absolute -left-6 top-10 hidden rounded-2xl px-4 py-3 sm:block">
+              <p className="flex items-center gap-2 text-sm font-semibold">
+                <span className="text-brand"><TransportIcon kind="plane" className="size-4 rotate-45" /></span>
+                Chennai → Bali
+              </p>
+              <p className="text-xs text-muted">Planned by our team, door to door</p>
+            </div>
+            <div className="glass-card absolute -right-4 bottom-10 hidden rounded-2xl px-4 py-3 sm:block">
+              <p className="flex items-center gap-2 text-sm font-semibold">
+                <span className="text-brand"><TransportIcon kind="train" className="size-4" /></span>
+                Flights, trains and stays
+              </p>
+              <p className="text-xs text-muted">One itinerary, made for one traveller</p>
+            </div>
+          </div>
         ) : company.stats.length ? (
           <dl className="grid grid-cols-2 gap-4">
             {company.stats.slice(0, 4).map((s, i) => (
               <div
                 key={s.label}
                 className={`rounded-2xl p-6 shadow-sm ${
-                  i % 3 === 0 ? "bg-brand text-brand-foreground" : "border border-line bg-surface"
+                  i % 3 === 0 ? "bg-brand text-brand-foreground" : "glass-card"
                 }`}
               >
                 <dt className={`text-sm ${i % 3 === 0 ? "opacity-80" : "text-muted"}`}>{s.label}</dt>
@@ -152,13 +182,13 @@ export function AboutSection({ company, full = false }: { company: CompanyProfil
               alt="A Tripigo team planning an itinerary together"
               className="aspect-[3/2] w-full rounded-3xl object-cover shadow-2xl ring-1 ring-line"
             />
-            <figcaption className="absolute -bottom-5 left-6 rounded-full bg-brand px-4 py-1.5 text-sm font-semibold text-brand-foreground shadow-lg">
+            <figcaption className="glass-card absolute -bottom-5 left-6 max-w-[calc(100%-3rem)] rounded-full px-4 py-1.5 text-sm font-semibold shadow-lg">
               Planning trips, together
             </figcaption>
           </figure>
         ) : null}
         {full && company.mission ? (
-          <aside className="rounded-2xl bg-accent-soft p-8">
+          <aside className="glass-card rounded-2xl p-8">
             <p className="text-sm font-semibold tracking-wide uppercase">Our mission</p>
             <p className="font-heading mt-3 text-2xl leading-snug">{company.mission}</p>
           </aside>
@@ -171,13 +201,16 @@ export function AboutSection({ company, full = false }: { company: CompanyProfil
 export function StatsBand({ company }: { company: CompanyProfile }) {
   if (!company.stats.length) return null;
   return (
-    <section aria-label="Company at a glance" className="bg-brand text-brand-foreground">
+    <section aria-label="Company at a glance" className="relative">
       <Container className="py-12">
-        <dl className="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
-          {company.stats.map((s) => (
-            <div key={s.label}>
-              <dd className="font-heading text-4xl font-semibold sm:text-5xl">{s.value}</dd>
-              <dt className="mt-2 text-sm opacity-80">{s.label}</dt>
+        <dl className="reveal-stagger grid grid-cols-2 gap-4 text-center md:grid-cols-4">
+          {company.stats.map((s, i) => (
+            <div key={s.label} className="glass-card glass-hover flex flex-col items-center rounded-2xl px-4 py-6">
+              <span className="text-brand">
+                <TransportIcon kind={TRANSPORT_ORDER[i % TRANSPORT_ORDER.length]} className="size-5" />
+              </span>
+              <dd className="font-heading mt-2 text-4xl font-semibold text-brand sm:text-5xl">{s.value}</dd>
+              <dt className="mt-2 text-sm text-muted">{s.label}</dt>
             </div>
           ))}
         </dl>
@@ -202,6 +235,7 @@ export function CultureGrid({
       eyebrow="Culture"
       title={heading}
       intro="The principles we hire for, work by and hold each other to."
+      wallpaper="/photos/wp-map.webp"
       action={
         linkToPage ? (
           <Link href="/culture" className="inline-flex items-center gap-1 font-semibold text-brand-strong">
@@ -210,10 +244,10 @@ export function CultureGrid({
         ) : null
       }
     >
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="reveal-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {values.map((v) => (
-          <li key={v.id} className="rounded-2xl border border-line bg-surface p-7 shadow-xs">
-            <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-soft text-brand-strong">
+          <li key={v.id} className="glass-card glass-hover rounded-2xl p-7">
+            <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand/20 text-[#f2c766] ring-1 ring-brand/40">
               <ContentIcon name={v.icon} className="size-5" />
             </span>
             <h3 className="mt-5 text-lg font-semibold">{v.title}</h3>
@@ -233,17 +267,17 @@ export function PerksGrid({ perks }: { perks: Perk[] }) {
       eyebrow="Benefits"
       title="Looking after you"
       intro="Support for your health, your growth and your life outside work."
-      className="bg-warm"
+      wallpaper="/photos/wp-backwaters.webp"
     >
-      <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="reveal-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {perks.map((p) => (
-          <li key={p.id} className="flex gap-4">
-            <span className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft">
+          <li key={p.id} className="glass-card glass-hover flex gap-4 rounded-2xl p-5">
+            <span className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-brand/20 text-[#f2c766] ring-1 ring-brand/40">
               <ContentIcon name={p.icon} className="size-5" />
             </span>
             <div>
               {p.category ? (
-                <p className="text-xs font-semibold tracking-wide text-muted uppercase">{p.category}</p>
+                <p className="text-xs font-semibold tracking-wide text-[#f2c766]/80 uppercase">{p.category}</p>
               ) : null}
               <h3 className="font-semibold">{p.title}</h3>
               <p className="mt-1 text-sm text-muted">{p.description}</p>
@@ -265,14 +299,14 @@ export function Testimonials({
   if (!testimonials.length) return null;
   const byId = new Map(locations.map((l) => [l.id, l]));
   return (
-    <Section id="testimonials" eyebrow="In their words" title="Hear from the team">
-      <ul className="grid gap-6 lg:grid-cols-3">
+    <Section id="testimonials" eyebrow="In their words" title="Hear from the team" wallpaper="/photos/wp-rooftop.webp">
+      <ul className="reveal-stagger grid gap-6 lg:grid-cols-3">
         {testimonials.map((t) => {
           const loc = t.location_id ? byId.get(t.location_id) : undefined;
           return (
             <li key={t.id}>
-              <figure className="flex h-full flex-col rounded-2xl bg-brand-soft p-8">
-                <Quote aria-hidden className="size-7 text-brand" />
+              <figure className="glass-card glass-hover flex h-full flex-col rounded-2xl p-8">
+                <Quote aria-hidden className="size-7 text-[#f2c766]" />
                 <blockquote className="font-heading mt-4 flex-1 text-xl leading-snug">
                   “{t.quote}”
                 </blockquote>
@@ -338,11 +372,11 @@ export function LocationsGrid({
         ) : null
       }
     >
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="reveal-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {locations.map((loc) => {
           const n = counts.get(loc.id) ?? 0;
           return (
-            <li key={loc.id} className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
+            <li key={loc.id} className="glass-card glass-hover group flex flex-col overflow-hidden rounded-2xl">
               {loc.image_url ? (
                 <div className="relative aspect-[4/3] overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element -- content-managed image */}
@@ -352,7 +386,7 @@ export function LocationsGrid({
                     loading="lazy"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent" />
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                 </div>
               ) : null}
               <div className="flex flex-1 flex-col p-6">
@@ -414,7 +448,7 @@ export function HighlightsSection({ highlights }: { highlights: CompanyProfile["
   const h = highlights as Highlights;
   return (
     <Section id="highlights" eyebrow={h.eyebrow ?? undefined} title={h.heading} intro={h.intro}>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="reveal-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {h.items.map((item, i) => (
           <li
             key={item.title}
@@ -441,7 +475,7 @@ export function HighlightsSection({ highlights }: { highlights: CompanyProfile["
             )}
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-paper/95 via-paper/40 to-transparent" />
             {item.tag ? (
-              <span className="absolute top-5 left-5 rounded-full border border-line bg-paper/70 px-2.5 py-0.5 text-xs font-medium backdrop-blur">
+              <span className="glass-card absolute top-5 left-5 rounded-full px-2.5 py-0.5 text-xs font-medium">
                 {item.tag}
               </span>
             ) : null}
@@ -463,23 +497,24 @@ export function ProcessSection({ steps, heading }: { steps: HiringStep[]; headin
       eyebrow="How hiring works"
       title={heading}
       intro="No surprises: here's every stop between applying and your first day."
-      className="bg-warm"
+      wallpaper="/photos/wp-journey.webp"
     >
-      <ol className="relative grid gap-8 md:grid-cols-[repeat(auto-fit,minmax(0,1fr))] md:gap-6">
+      <ol className="reveal-stagger relative grid gap-5 md:grid-cols-[repeat(auto-fit,minmax(0,1fr))] md:gap-4">
         {/* The dotted route connecting the stops (horizontal on desktop, vertical on mobile). */}
         <div
           aria-hidden
-          className="absolute top-5 bottom-5 left-5 border-l-2 border-dashed border-accent/50 md:top-5 md:right-[10%] md:bottom-auto md:left-[10%] md:border-t-2 md:border-l-0"
+          className="absolute top-8 bottom-8 left-[1.6rem] border-l-2 border-dashed border-[#f2c766]/50 md:top-[2.85rem] md:right-[8%] md:bottom-auto md:left-[8%] md:border-t-2 md:border-l-0"
         />
         {steps.map((step, i) => (
-          <li key={step.title} className="relative flex gap-4 md:flex-col md:items-center md:text-center">
-            <span className="relative z-10 inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-brand font-semibold text-brand-foreground ring-8 ring-paper">
-              {i + 1}
+          <li key={step.title} className="glass-card glass-hover relative flex gap-4 rounded-2xl p-4 md:flex-col md:items-center md:p-5 md:text-center">
+            <span className="relative z-10 flex shrink-0 flex-col items-center gap-1">
+              <TransportBadge kind={TRANSPORT_ORDER[i % TRANSPORT_ORDER.length]} />
+              <span className="text-xs font-semibold text-[#f2c766]">Stop {i + 1}</span>
             </span>
             <div>
               <h3 className="font-semibold">{step.title}</h3>
               {step.duration ? (
-                <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-brand-strong">
+                <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#f2c766]">
                   <Clock aria-hidden className="size-3.5" />
                   {step.duration}
                 </p>
@@ -504,11 +539,11 @@ export function PhotoMosaic({
   photos: { src: string; alt: string; caption: string }[];
 }) {
   return (
-    <Section eyebrow={eyebrow} title={title} className="bg-warm">
-      <ul className="grid gap-5 md:grid-cols-3">
+    <Section eyebrow={eyebrow} title={title}>
+      <ul className="reveal-stagger grid gap-5 md:grid-cols-3">
         {photos.map((p, i) => (
           <li key={p.src} className={i === 1 ? "md:translate-y-8" : ""}>
-            <figure className="group overflow-hidden rounded-3xl border border-line bg-surface shadow-xl">
+            <figure className="glass-card glass-hover group overflow-hidden rounded-3xl">
               <div className="aspect-[4/5] overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element -- local photo */}
                 <img
@@ -538,9 +573,10 @@ export function JourneyCta({
   return (
     <section aria-label="Join us" className="relative isolate overflow-hidden">
       {/* eslint-disable-next-line @next/next/no-img-element -- local wallpaper */}
-      <img src={image} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/55 to-transparent" />
-      <Container className="py-24 text-[#f7f1e5] sm:py-32">
+      <img src={image} alt="" loading="lazy" className="ken-burns absolute inset-0 -z-20 h-full w-full object-cover" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
+      <Container className="on-wallpaper py-20 sm:py-28">
+        <div className="glass-card reveal max-w-xl rounded-3xl p-8 sm:p-10">
         <p className="text-sm font-semibold tracking-[0.2em] text-[#f2c766] uppercase">Your next journey</p>
         <h2 className="font-heading mt-3 max-w-xl text-4xl font-semibold sm:text-5xl">
           Help a million travellers find their way.
@@ -555,7 +591,51 @@ export function JourneyCta({
           {company.site_config.hero_cta_label}
           <ArrowRight aria-hidden className="size-4" />
         </Link>
+        </div>
       </Container>
+      <TransitBand className="on-wallpaper -mt-8" />
     </section>
+  );
+}
+
+/** Photos of the ways our travellers move, each with an animated badge. */
+export function TravelModes() {
+  const modes = [
+    { kind: "plane" as const, src: "/photos/travel-flight.webp", title: "Flights", text: "Fares, connections and the window seat, sorted before take-off." },
+    { kind: "train" as const, src: "/photos/travel-train.webp", title: "Trains", text: "From the Nilgiri toy train to overnight sleepers across the country." },
+    { kind: "bus" as const, src: "/photos/travel-bus.webp", title: "Buses", text: "Coastal sleeper coaches and hill routes, booked seat by seat." },
+  ];
+  return (
+    <Section
+      id="travel"
+      eyebrow="Every way to travel"
+      title="By air, rail and road"
+      intro="Our teams stitch every leg of a trip into one plan. These are the journeys you'd help build."
+    >
+      <ul className="reveal-stagger grid gap-5 md:grid-cols-3">
+        {modes.map((m) => (
+          <li key={m.kind}>
+            <figure className="glass-card glass-hover group relative isolate overflow-hidden rounded-3xl">
+              <div className="aspect-[4/3] overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element -- local photo */}
+                <img
+                  src={m.src}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                />
+              </div>
+              <figcaption className="glass-card absolute inset-x-3 bottom-3 flex items-start gap-3 rounded-2xl p-4">
+                <TransportBadge kind={m.kind} className="size-10" />
+                <span>
+                  <span className="block font-semibold">{m.title}</span>
+                  <span className="block text-sm text-muted">{m.text}</span>
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
