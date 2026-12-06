@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { ApplyForm } from "@/components/careers/apply-form";
 import { JobMeta } from "@/components/careers/jobs";
 import { Container, Markdown, Pill } from "@/components/careers/primitives";
-import { getCompany, getJob } from "@/lib/careers/data";
+import { getCompany, getJob, getLocations } from "@/lib/careers/data";
 import {
   EMPLOYMENT_TYPE_LABELS,
   EXPERIENCE_LEVEL_LABELS,
@@ -100,15 +100,22 @@ async function JobDetail({ params }: Pick<PageProps<"/jobs/[slug]">, "params">) 
   const { slug } = await params;
   const [job, company] = await Promise.all([getJob(slug), getCompany()]);
   if (!job) notFound();
+  const locations = await getLocations();
 
   const salary = formatSalary(job);
+  const photo =
+    job.locations.map((l) => locations.find((x) => x.id === l.id)?.image_url).find(Boolean) ??
+    "/photos/banner-airport.webp";
   const jsonLd = JSON.stringify(jobPostingJsonLd(job, company)).replace(/</g, "\\u003c");
 
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-      <div className="border-b border-line bg-brand-soft">
-        <Container className="py-12 sm:py-16">
+      <div className="relative isolate overflow-hidden border-b border-line bg-[#05070c]">
+        {/* eslint-disable-next-line @next/next/no-img-element -- content-managed photo */}
+        <img src={photo} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/70 to-black/20" />
+        <Container className="py-14 sm:py-20">
           <Link href="/jobs" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-strong">
             <ArrowLeft aria-hidden className="size-4" /> All roles
           </Link>

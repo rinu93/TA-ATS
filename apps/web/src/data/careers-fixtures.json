@@ -8,17 +8,17 @@
     "mission": "Every traveller is different, so every trip should be too. We plan personalised holidays that feel made-to-measure, from the first idea to the flight home.",
     "website_url": "https://example.com",
     "logo_url": "/brand/logo.svg",
-    "hero_image_url": "/photos/hero.webp",
+    "hero_image_url": "/photos/hero-wing.webp",
     "brand": {
       "mode": "dark",
-      "primary": "#ff8a3d",
-      "primary_foreground": "#1a0d03",
-      "accent": "#4fd1c5",
-      "background": "#0b1c24",
-      "surface": "#10262f",
-      "text": "#eef6f5",
-      "muted": "#a3babd",
-      "border": "#23404a",
+      "primary": "#e9b54a",
+      "primary_foreground": "#1b1306",
+      "accent": "#5b9bff",
+      "background": "#080b12",
+      "surface": "#111829",
+      "text": "#f7f1e5",
+      "muted": "#b8ac93",
+      "border": "#2a3145",
       "heading_font": "serif",
       "hero_style": "journey"
     },
@@ -53,6 +53,7 @@
     "site_config": {
       "sections": [
         "about",
+        "stats",
         "highlights",
         "process",
         "culture",
@@ -355,7 +356,7 @@
       "is_remote": false,
       "is_headquarters": true,
       "description": "Our corporate office and biggest team: product, catalog, finance, the founder's office and our on-trip support desk.",
-      "image_url": null,
+      "image_url": "/photos/city-chennai.webp",
       "latitude": 12.9863,
       "longitude": 80.2432,
       "position": 10
@@ -373,7 +374,7 @@
       "is_remote": false,
       "is_headquarters": false,
       "description": "Home to most of engineering and the itinerary platform.",
-      "image_url": null,
+      "image_url": "/photos/city-bengaluru.webp",
       "latitude": 12.9352,
       "longitude": 77.6245,
       "position": 20
@@ -391,7 +392,7 @@
       "is_remote": false,
       "is_headquarters": false,
       "description": "Our app developers: Android, iOS and web.",
-      "image_url": null,
+      "image_url": "/photos/city-hyderabad.webp",
       "latitude": 17.4435,
       "longitude": 78.3772,
       "position": 30
@@ -409,7 +410,7 @@
       "is_remote": false,
       "is_headquarters": false,
       "description": "Sales, corporate travel and partnerships.",
-      "image_url": null,
+      "image_url": "/photos/city-mumbai.webp",
       "latitude": 18.9986,
       "longitude": 72.8302,
       "position": 40
@@ -427,7 +428,7 @@
       "is_remote": false,
       "is_headquarters": false,
       "description": "Marketing, growth and content.",
-      "image_url": null,
+      "image_url": "/photos/city-pune.webp",
       "latitude": 18.559,
       "longitude": 73.7868,
       "position": 50

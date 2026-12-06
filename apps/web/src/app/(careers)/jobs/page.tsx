@@ -27,6 +27,7 @@ export default async function JobsPage() {
       <PageHeader
         eyebrow="Careers"
         title={company.site_config.jobs_heading}
+        image="/photos/banner-airport.webp"
         intro={`${jobs.length} open ${jobs.length === 1 ? "role" : "roles"} across ${company.name}. Don't see the perfect fit? New roles open often, so check back soon.`}
       />
       <Container className="py-12">

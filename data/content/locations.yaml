@@ -1,5 +1,6 @@
 locations:
   - slug: chennai
+    image_url: /photos/city-chennai.webp
     name: Chennai HQ
     city: Chennai
     region: Tamil Nadu
@@ -15,6 +16,7 @@ locations:
       founder's office and our on-trip support desk.
 
   - slug: bengaluru
+    image_url: /photos/city-bengaluru.webp
     name: Bengaluru
     city: Bengaluru
     region: Karnataka
@@ -28,6 +30,7 @@ locations:
       Home to most of engineering and the itinerary platform.
 
   - slug: hyderabad
+    image_url: /photos/city-hyderabad.webp
     name: Hyderabad
     city: Hyderabad
     region: Telangana
@@ -41,6 +44,7 @@ locations:
       Our app developers: Android, iOS and web.
 
   - slug: mumbai
+    image_url: /photos/city-mumbai.webp
     name: Mumbai
     city: Mumbai
     region: Maharashtra
@@ -54,6 +58,7 @@ locations:
       Sales, corporate travel and partnerships.
 
   - slug: pune
+    image_url: /photos/city-pune.webp
     name: Pune
     city: Pune
     region: Maharashtra
