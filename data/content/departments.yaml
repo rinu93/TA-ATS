@@ -1,22 +1,11 @@
 departments:
-  - slug: trip-design
-    name: Trip Design & Sales
-    description: Travel consultants and destination experts who craft every itinerary.
-  - slug: customer-experience
-    name: Customer Experience
-    description: On-trip support, around the clock and around the world.
-  - slug: operations
-    name: Travel Operations
-    description: Bookings, visas, suppliers and everything that makes a trip run on time.
-  - slug: engineering
-    name: Engineering
-    description: The itinerary platform, pricing engine and traveller apps.
-  - slug: product-design
-    name: Product & Design
-    description: Product management, design and research.
-  - slug: marketing
-    name: Marketing
-    description: Brand, content, performance and partnerships.
-  - slug: people
-    name: People
-    description: Talent acquisition, people operations and culture.
+  - { slug: product-management, name: Product Management, description: "Chart the route for a million travellers." }
+  - { slug: engineering, name: Engineering, description: "The engine room: platform, data and AI." }
+  - { slug: developers, name: Developers, description: "Web, iOS and Android, in every traveller's pocket." }
+  - { slug: catalog, name: Catalog, description: "Every hotel, room, activity and fare, done right." }
+  - { slug: sales, name: Sales, description: "Corporate travel, partners and B2B deals." }
+  - { slug: marketing, name: Marketing, description: "Brand, growth and content." }
+  - { slug: founders-office, name: "Founder's Office", description: "Work with the founder on the bets that matter most." }
+  - { slug: finance, name: Finance, description: "Fares, FX, forecasts and keeping us flying." }
+  - { slug: travel-design, name: Travel Design, description: "Craft the itineraries travellers rave about." }
+  - { slug: operations, name: Operations, description: "On-trip support, wherever travellers land." }

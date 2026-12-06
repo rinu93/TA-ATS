@@ -4,8 +4,24 @@ import { MessageSquare, MoreHorizontal } from "lucide-react";
 import Link from "next/link";
 import { useOptimistic, useRef, useState, useTransition, useActionState, useEffect } from "react";
 
-import { moveApplication, rejectApplication, reopenApplication, type ActionResult } from "@/lib/ats/actions";
-import type { BoardCard, RejectionReason, Stage } from "@/lib/ats/types";
+import {
+  moveApplication,
+  rejectApplication,
+  reopenApplication,
+  setInterviewMode,
+  setOfferStep,
+  type ActionResult,
+} from "@/lib/ats/actions";
+import {
+  INTERVIEW_MODE_LABELS,
+  OFFER_STEP_LABELS,
+  OFFER_STEPS,
+  type BoardCard,
+  type InterviewMode,
+  type OfferStep,
+  type RejectionReason,
+  type Stage,
+} from "@/lib/ats/types";
 
 import { buttonClass, cx, inputClass, StageDot } from "./ui";
 
@@ -23,11 +39,14 @@ export function Board({
   cards,
   reasons,
   canEdit,
+  canSetMode = canEdit,
 }: {
   stages: Stage[];
   cards: BoardCardView[];
   reasons: RejectionReason[];
   canEdit: boolean;
+  /** Schedulers can set face to face / virtual without moving candidates. */
+  canSetMode?: boolean;
 }) {
   const [showClosed, setShowClosed] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -49,6 +68,14 @@ export function Board({
     startTransition(async () => {
       applyMove({ applicationId: card.application_id, stageId });
       const result = await moveApplication(card.application_id, stageId);
+      if (!result.ok) setError(`${card.name}: ${result.error}`);
+    });
+  }
+
+  function run(card: BoardCardView, action: () => Promise<ActionResult>) {
+    setError(null);
+    startTransition(async () => {
+      const result = await action();
       if (!result.ok) setError(`${card.name}: ${result.error}`);
     });
   }
@@ -101,7 +128,7 @@ export function Board({
                   if (card && card.status !== "rejected" && card.status !== "withdrawn") move(card, stage.id);
                 }}
                 className={cx(
-                  "flex w-72 flex-col rounded-xl border bg-surface",
+                  "flex w-72 flex-col rounded-2xl border bg-surface",
                   dragOver === stage.id ? "border-brand" : "border-line",
                 )}
               >
@@ -120,6 +147,9 @@ export function Board({
                       stage={stage}
                       stages={stages}
                       canEdit={canEdit}
+                      canSetMode={canSetMode}
+                      onMode={(mode) => run(card, () => setInterviewMode(card.application_id, mode))}
+                      onOfferStep={(step) => run(card, () => setOfferStep(card.application_id, step))}
                       onMove={(stageId) => move(card, stageId)}
                       onReject={() => setRejecting(card)}
                       onReopen={() => reopen(card)}
@@ -144,6 +174,9 @@ function CardItem({
   stage,
   stages,
   canEdit,
+  canSetMode,
+  onMode,
+  onOfferStep,
   onMove,
   onReject,
   onReopen,
@@ -152,6 +185,9 @@ function CardItem({
   stage: Stage;
   stages: Stage[];
   canEdit: boolean;
+  canSetMode: boolean;
+  onMode: (mode: InterviewMode) => void;
+  onOfferStep: (step: OfferStep) => void;
   onMove: (stageId: string) => void;
   onReject: () => void;
   onReopen: () => void;
@@ -159,6 +195,9 @@ function CardItem({
   const closed = card.status === "rejected" || card.status === "withdrawn";
   const index = stages.findIndex((s) => s.id === stage.id);
   const next = stages[index + 1];
+  const hasMode = stage.interview_mode !== null && stage.interview_mode !== undefined;
+  const isOffer = stage.category === "offer";
+  const showMenu = canEdit || (canSetMode && hasMode && !closed);
   return (
     <li
       draggable={canEdit && !closed}
@@ -179,7 +218,7 @@ function CardItem({
           </Link>
           <p className="truncate text-xs text-muted">{card.location ?? card.email}</p>
         </div>
-        {canEdit && (
+        {showMenu && (
           <details className="relative">
             <summary
               className="list-none rounded-md p-1 text-muted hover:bg-raised hover:text-ink [&::-webkit-details-marker]:hidden"
@@ -188,7 +227,29 @@ function CardItem({
               <MoreHorizontal aria-hidden className="size-4" />
             </summary>
             <div className="absolute right-0 z-20 mt-1 w-56 rounded-lg border border-line bg-surface p-1 shadow-xl">
-              {closed ? (
+              {!closed && hasMode && canSetMode && (
+                <>
+                  <p className="px-2 pt-1 pb-1 text-xs text-muted">Interview mode</p>
+                  {(Object.keys(INTERVIEW_MODE_LABELS) as InterviewMode[]).map((m) => (
+                    <MenuButton key={m} onClick={() => onMode(m)}>
+                      {INTERVIEW_MODE_LABELS[m]} {card.interview_mode === m && "✓"}
+                    </MenuButton>
+                  ))}
+                  {canEdit && <div className="my-1 border-t border-line" />}
+                </>
+              )}
+              {!closed && isOffer && canEdit && (
+                <>
+                  <p className="px-2 pt-1 pb-1 text-xs text-muted">Offer step</p>
+                  {OFFER_STEPS.map((st) => (
+                    <MenuButton key={st} onClick={() => onOfferStep(st)}>
+                      {OFFER_STEP_LABELS[st]} {card.offer_step === st && "✓"}
+                    </MenuButton>
+                  ))}
+                  <div className="my-1 border-t border-line" />
+                </>
+              )}
+              {!canEdit ? null : closed ? (
                 <MenuButton onClick={onReopen}>Reopen application</MenuButton>
               ) : (
                 <>
@@ -210,6 +271,12 @@ function CardItem({
           </details>
         )}
       </div>
+      {!closed && (hasMode || isOffer) && (
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          {hasMode && <ModeBadge mode={card.interview_mode} />}
+          {isOffer && card.offer_step && <OfferSteps step={card.offer_step} />}
+        </div>
+      )}
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
         {closed ? (
           <span className="text-danger">{card.rejection_reason ?? card.status}</span>
@@ -235,6 +302,41 @@ function CardItem({
         </button>
       )}
     </li>
+  );
+}
+
+function ModeBadge({ mode }: { mode: InterviewMode | null }) {
+  if (!mode) {
+    return (
+      <span className="rounded-md bg-raised px-1.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-muted">
+        Mode not set
+      </span>
+    );
+  }
+  return (
+    <span
+      className={cx(
+        "rounded-md px-1.5 py-0.5 text-[10.5px] font-bold tracking-wide",
+        mode === "f2f" ? "bg-brand-soft text-brand" : "bg-accent-soft text-accent",
+      )}
+      title={INTERVIEW_MODE_LABELS[mode]}
+    >
+      {mode === "f2f" ? "F2F" : "VIRTUAL"}
+    </span>
+  );
+}
+
+function OfferSteps({ step }: { step: OfferStep }) {
+  const at = OFFER_STEPS.indexOf(step);
+  return (
+    <span className="flex items-center gap-1.5 text-[11px] text-muted" title="Offer step">
+      <span className="flex gap-0.5" aria-hidden>
+        {OFFER_STEPS.map((s, i) => (
+          <span key={s} className={cx("h-1.5 w-3 rounded-full", i <= at ? "bg-brand" : "bg-raised")} />
+        ))}
+      </span>
+      {OFFER_STEP_LABELS[step]}
+    </span>
   );
 }
 

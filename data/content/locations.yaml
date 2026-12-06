@@ -1,4 +1,19 @@
 locations:
+  - slug: chennai
+    name: Chennai HQ
+    city: Chennai
+    region: Tamil Nadu
+    country: India
+    country_code: IN
+    address: Taramani, Chennai 600113
+    timezone: Asia/Kolkata
+    is_headquarters: true
+    latitude: 12.9863
+    longitude: 80.2432
+    description: >-
+      Our corporate office and biggest team: product, catalog, finance, the
+      founder's office and our on-trip support desk.
+
   - slug: bengaluru
     name: Bengaluru
     city: Bengaluru
@@ -7,43 +22,46 @@ locations:
     country_code: IN
     address: Koramangala, Bengaluru 560034
     timezone: Asia/Kolkata
-    is_headquarters: true
     latitude: 12.9352
     longitude: 77.6245
     description: >-
-      Our headquarters and biggest basecamp: trip design, engineering, product,
-      marketing and our 24x7 on-trip support desk.
+      Home to most of engineering and the itinerary platform.
 
-  - slug: dubai
-    name: Dubai
-    city: Dubai
-    country: United Arab Emirates
-    country_code: AE
-    address: Business Bay, Dubai
-    timezone: Asia/Dubai
-    latitude: 25.1857
-    longitude: 55.2727
-    description: >-
-      Home to our Middle East travel experts and supplier partnerships team,
-      serving travellers across the GCC.
-
-  - slug: singapore
-    name: Singapore
-    city: Singapore
-    country: Singapore
-    country_code: SG
-    address: Tanjong Pagar, Singapore
-    timezone: Asia/Singapore
-    latitude: 1.2764
-    longitude: 103.8458
-    description: >-
-      Our Southeast Asia hub, close to the destinations and partners our
-      travellers love most.
-
-  - slug: remote
-    name: Remote (India)
+  - slug: hyderabad
+    name: Hyderabad
+    city: Hyderabad
+    region: Telangana
     country: India
-    is_remote: true
+    country_code: IN
+    address: HITEC City, Hyderabad 500081
+    timezone: Asia/Kolkata
+    latitude: 17.4435
+    longitude: 78.3772
     description: >-
-      Selected roles are fully remote within India, with team meet-ups (and
-      the occasional offsite somewhere beautiful) every quarter.
+      Our app developers: Android, iOS and web.
+
+  - slug: mumbai
+    name: Mumbai
+    city: Mumbai
+    region: Maharashtra
+    country: India
+    country_code: IN
+    address: Lower Parel, Mumbai 400013
+    timezone: Asia/Kolkata
+    latitude: 18.9986
+    longitude: 72.8302
+    description: >-
+      Sales, corporate travel and partnerships.
+
+  - slug: pune
+    name: Pune
+    city: Pune
+    region: Maharashtra
+    country: India
+    country_code: IN
+    address: Baner, Pune 411045
+    timezone: Asia/Kolkata
+    latitude: 18.559
+    longitude: 73.7868
+    description: >-
+      Marketing, growth and content.

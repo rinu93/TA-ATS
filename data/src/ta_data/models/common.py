@@ -37,6 +37,8 @@ class AppRole(StrEnum):
     RECRUITER = "recruiter"
     HIRING_MANAGER = "hiring_manager"
     INTERVIEWER = "interviewer"
+    SOURCER = "sourcer"
+    SCHEDULER = "scheduler"
 
 
 class EmploymentType(StrEnum):

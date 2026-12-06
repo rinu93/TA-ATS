@@ -62,7 +62,7 @@ def test_error_messages_name_the_file(tmp_path: Path, raw_content: dict[str, Any
     raw_content["locations"][0]["timezone"] = "Nowhere/Land"
     with pytest.raises(ContentError) as exc:
         load_content(_write(tmp_path, raw_content))
-    assert "locations.yaml: locations.0.timezone (bengaluru)" in str(exc.value)
+    assert "locations.yaml: locations.0.timezone (chennai)" in str(exc.value)
 
 
 def test_unknown_top_level_key(tmp_path: Path, raw_content: dict[str, Any]) -> None:
@@ -80,20 +80,15 @@ def test_stable_ids_are_deterministic() -> None:
 def test_fixtures_only_include_live_jobs(content: ContentBundle) -> None:
     now = dt.datetime(2026, 12, 6, tzinfo=dt.UTC)
     slugs = [j["slug"] for j in build_fixtures(content, now)["jobs"]]
-    assert "head-of-supply-partnerships" not in slugs  # draft
+    assert "product-manager-payments" not in slugs  # draft
     assert "content-writer-destinations" not in slugs  # closed
-    assert "backend-engineer-itinerary-platform" in slugs
-    # Later, the internship closes.
-    later = dt.datetime(2027, 3, 1, tzinfo=dt.UTC)
-    assert "travel-design-intern-2027" not in [
-        j["slug"] for j in build_fixtures(content, later)["jobs"]
-    ]
+    assert "senior-backend-engineer-itinerary-platform" in slugs
 
 
 def test_fixtures_hide_private_salary(content: ContentBundle) -> None:
     jobs = {j["slug"]: j for j in build_fixtures(content)["jobs"]}
-    assert jobs["performance-marketing-manager"]["salary_min"] is None  # show: false
-    assert jobs["backend-engineer-itinerary-platform"]["salary_min"] == 2800000
+    assert jobs["product-manager-trip-planner"]["salary_min"] is None  # show: false
+    assert jobs["senior-travel-consultant-europe"]["salary_min"] == 600000
 
 
 def test_fixtures_are_json_and_have_no_internal_fields(content: ContentBundle) -> None:

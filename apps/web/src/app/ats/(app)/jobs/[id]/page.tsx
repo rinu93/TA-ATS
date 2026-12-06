@@ -1,4 +1,4 @@
-import { ExternalLink, Pencil } from "lucide-react";
+import { ClipboardCheck, ExternalLink, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -49,6 +49,9 @@ async function JobPipeline({ params, searchParams }: PageProps<"/ats/jobs/[id]">
                 <ExternalLink aria-hidden className="size-4" /> Careers page
               </Link>
             )}
+            <Link href={`/ats/jobs/${board.job.id}/kickoff`} className={buttonClass.secondary}>
+              <ClipboardCheck aria-hidden className="size-4" /> Kick-off &amp; sign-off
+            </Link>
             {canEdit && <JobStatusControl jobId={board.job.id} status={board.job.status} />}
             {canEdit && (
               <Link href={`/ats/jobs/${board.job.id}/edit`} className={buttonClass.secondary}>
@@ -64,7 +67,13 @@ async function JobPipeline({ params, searchParams }: PageProps<"/ats/jobs/[id]">
           {board.job.status === "open" ? "It's live on the careers site." : "It's a draft until you open it."}
         </p>
       )}
-      <Board stages={board.stages} cards={cards} reasons={board.reasons} canEdit={canEdit} />
+      <Board
+        stages={board.stages}
+        cards={cards}
+        reasons={board.reasons}
+        canEdit={canEdit}
+        canSetMode={canEdit || staff.role === "scheduler"}
+      />
     </>
   );
 }

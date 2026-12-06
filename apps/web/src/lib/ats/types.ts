@@ -10,7 +10,23 @@ import type {
   WorkplaceType,
 } from "@/lib/careers/types";
 
-export type StaffRole = "admin" | "recruiter" | "hiring_manager" | "interviewer";
+export type StaffRole =
+  | "admin"
+  | "recruiter"
+  | "hiring_manager"
+  | "interviewer"
+  | "sourcer"
+  | "scheduler";
+export type InterviewMode = "f2f" | "virtual";
+export type OfferStep = "discussion" | "details" | "approvals" | "extended";
+export type TatStatus =
+  | "no_target"
+  | "awaiting_signoff"
+  | "on_track"
+  | "at_risk"
+  | "delayed"
+  | "met"
+  | "missed";
 export type JobStatus = "draft" | "open" | "on_hold" | "closed" | "archived";
 export type StageCategory =
   | "applied"
@@ -29,6 +45,7 @@ export interface Staff {
   full_name: string;
   job_title: string | null;
   role: StaffRole;
+  theme: ThemeId;
 }
 
 export interface StaffMember extends Staff {
@@ -44,6 +61,7 @@ export interface Stage {
   position: number;
   color: string | null;
   sla_days: number | null;
+  interview_mode: InterviewMode | "either" | null;
 }
 
 export interface Pipeline {
@@ -121,6 +139,9 @@ export interface JobRow {
   headcount: number;
   published_at: string | null;
   closes_at: string | null;
+  opened_at: string;
+  expected_tat_days: number | null;
+  target_close_date: string | null;
   pipeline_id: string | null;
   application_form_id: string | null;
   hiring_manager_id: string | null;
@@ -157,6 +178,8 @@ export interface BoardCard {
   stage_entered_at: string;
   rejection_reason: string | null;
   notes: number;
+  interview_mode: InterviewMode | null;
+  offer_step: OfferStep | null;
 }
 
 export interface CandidateListRow {
@@ -233,7 +256,103 @@ export const ROLE_LABELS: Record<StaffRole, string> = {
   recruiter: "Recruiter",
   hiring_manager: "Hiring manager",
   interviewer: "Interviewer",
+  sourcer: "Sourcer",
+  scheduler: "Scheduler",
 };
+
+export const INTERVIEW_MODE_LABELS: Record<InterviewMode, string> = {
+  f2f: "Face to face",
+  virtual: "Virtual",
+};
+
+export const OFFER_STEPS: OfferStep[] = ["discussion", "details", "approvals", "extended"];
+export const OFFER_STEP_LABELS: Record<OfferStep, string> = {
+  discussion: "Offer discussion",
+  details: "Offer details",
+  approvals: "Approvals",
+  extended: "Draft & extend",
+};
+
+export const TAT_LABELS: Record<TatStatus, string> = {
+  no_target: "No TAT set",
+  awaiting_signoff: "Awaiting sign-off",
+  on_track: "On track",
+  at_risk: "At risk",
+  delayed: "Delayed",
+  met: "Closed on time",
+  missed: "Closed late",
+};
+
+/** A requisition against its Expected TAT (the requisition_tat view). */
+export interface RequisitionTat {
+  job_id: string;
+  requisition_code: string | null;
+  title: string;
+  status: JobStatus;
+  department: string | null;
+  hiring_manager: string | null;
+  recruiter: string | null;
+  recruiter_id: string | null;
+  hiring_manager_id: string | null;
+  opened_at: string;
+  expected_tat_days: number | null;
+  target_close_date: string | null;
+  closed_at: string | null;
+  days_elapsed: number;
+  days_past_target: number | null;
+  signoffs_total: number;
+  signoffs_approved: number;
+  signoffs_declined: number;
+  kickoff_held: boolean;
+  kickoff_at: string | null;
+  active: number;
+  hired: number;
+  at_applied: number;
+  at_screening: number;
+  at_interview: number;
+  at_offer: number;
+  tat_status: TatStatus;
+}
+
+export interface Kickoff {
+  job_id: string;
+  meeting_at: string | null;
+  meeting_location: string | null;
+  attendees: string | null;
+  must_haves: string[];
+  nice_to_haves: string[];
+  sourcing_plan: string | null;
+  notes: string | null;
+  held_at: string | null;
+}
+
+export interface Signoff {
+  id: string;
+  job_id: string;
+  label: string;
+  approver_id: string | null;
+  approver: string | null;
+  status: "pending" | "approved" | "declined";
+  comment: string | null;
+  decided_at: string | null;
+  decided_by: string | null;
+  position: number;
+}
+
+export const THEMES = [
+  { id: "night-campfire", label: "Campfire", mode: "night", photo: "/photos/t-campfire.webp" },
+  { id: "night-forest", label: "Forest", mode: "night", photo: "/photos/t-forest.webp" },
+  { id: "night-ride", label: "Night ride", mode: "night", photo: "/photos/t-ride.webp" },
+  { id: "night-flight", label: "Night flight", mode: "night", photo: "/photos/t-flight.webp" },
+  { id: "night-island", label: "Island dusk", mode: "night", photo: "/photos/ats-bg.webp" },
+  { id: "light-mountains", label: "Mountains", mode: "light", photo: "/photos/t-mountains.webp" },
+  { id: "light-ocean", label: "Ocean", mode: "light", photo: "/photos/t-ocean.webp" },
+] as const;
+export type ThemeId = (typeof THEMES)[number]["id"];
+export const DEFAULT_THEME: ThemeId = "night-campfire";
+export function isTheme(value: unknown): value is ThemeId {
+  return THEMES.some((t) => t.id === value);
+}
 
 export const JOB_STATUS_LABELS: Record<JobStatus, string> = {
   draft: "Draft",

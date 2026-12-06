@@ -7,8 +7,17 @@ import { CAREERS_TAG } from "@/lib/careers/data";
 import { createServerSupabase } from "@/lib/supabase/server";
 
 import { db, getStaff, requireRole } from "./auth";
+import { zonedToIso } from "./format";
 import { parseJobForm, safeNext, slugify, type JobErrors } from "./job-input";
-import type { JobStatus, StaffRole, StageCategory } from "./types";
+import {
+  isTheme,
+  OFFER_STEPS,
+  type InterviewMode,
+  type JobStatus,
+  type OfferStep,
+  type StaffRole,
+  type StageCategory,
+} from "./types";
 
 /**
  * ATS mutations. Each one checks the caller's role first (fast, friendly
@@ -38,6 +47,10 @@ function dbError(error: { message: string; code?: string }): ActionResult {
   }
   // Messages raised by our own functions (22023, P0002) are written for people.
   if (error.code === "22023" || error.code === "P0002") return { ok: false, error: error.message };
+  // Our triggers raise 23514 with a sentence; Postgres's own check messages don't read well.
+  if (error.code === "23514" && !error.message.startsWith("new row")) {
+    return { ok: false, error: error.message };
+  }
   console.error("ATS action failed", error);
   return { ok: false, error: "Something went wrong. Please try again." };
 }
@@ -486,4 +499,150 @@ export async function addCustomField(_prev: ActionResult | null, form: FormData)
   }
   refresh();
   return { ok: true, message: "Field added." };
+}
+
+// ---------------------------------------------------------------------------
+// Appearance: each person picks their own theme
+// ---------------------------------------------------------------------------
+export async function setTheme(theme: string): Promise<ActionResult> {
+  const staff = await getStaff();
+  if (!isTheme(theme)) return { ok: false, error: "Choose one of the themes." };
+  const supabase = await db();
+  const { error } = await supabase.from("profiles").update({ theme }).eq("id", staff.id);
+  if (error) return dbError(error);
+  refresh();
+  return { ok: true };
+}
+
+// ---------------------------------------------------------------------------
+// Interview mode and offer steps (rules enforced by set_application_details)
+// ---------------------------------------------------------------------------
+export async function setInterviewMode(applicationId: string, mode: InterviewMode): Promise<ActionResult> {
+  await requireRole("admin", "recruiter", "scheduler");
+  if (!UUID.test(applicationId) || (mode !== "f2f" && mode !== "virtual")) {
+    return { ok: false, error: "Invalid request." };
+  }
+  const supabase = await db();
+  const { error } = await supabase.rpc("set_application_details", {
+    p_application_id: applicationId,
+    p_interview_mode: mode,
+  });
+  if (error) return dbError(error);
+  refresh();
+  return { ok: true };
+}
+
+export async function setOfferStep(applicationId: string, step: OfferStep): Promise<ActionResult> {
+  await requireRole("admin", "recruiter");
+  if (!UUID.test(applicationId) || !OFFER_STEPS.includes(step)) return { ok: false, error: "Invalid request." };
+  const supabase = await db();
+  const { error } = await supabase.rpc("set_application_details", {
+    p_application_id: applicationId,
+    p_offer_step: step,
+  });
+  if (error) return dbError(error);
+  refresh();
+  return { ok: true };
+}
+
+// ---------------------------------------------------------------------------
+// Requisition kick-off and hiring sign-off
+// ---------------------------------------------------------------------------
+function lines(form: FormData, name: string): string[] {
+  return str(form, name)
+    .split(/\r?\n/)
+    .map((l) => l.replace(/^[-*•]\s*/, "").trim())
+    .filter(Boolean)
+    .slice(0, 30)
+    .map((l) => l.slice(0, 300));
+}
+
+export async function saveKickoff(_prev: ActionResult | null, form: FormData): Promise<ActionResult> {
+  await requireRole("admin", "recruiter");
+  const jobId = uuid(form, "job_id");
+  if (!jobId) return { ok: false, error: "Invalid request." };
+  const meetingRaw = str(form, "meeting_at");
+  const meeting_at = meetingRaw ? zonedToIso(meetingRaw) : null;
+  if (meetingRaw && !meeting_at) return { ok: false, error: "Enter a valid meeting date and time." };
+  const tatRaw = str(form, "expected_tat_days");
+  const tat = tatRaw ? Number(tatRaw) : null;
+  if (tat !== null && (!Number.isInteger(tat) || tat < 1 || tat > 365)) {
+    return { ok: false, error: "Expected TAT must be a whole number of days from 1 to 365." };
+  }
+  const held = form.get("held") === "on";
+  const supabase = await db();
+  const { data: existing } = await supabase
+    .from("requisition_kickoffs")
+    .select("held_at")
+    .eq("job_id", jobId)
+    .maybeSingle();
+  const { error } = await supabase.from("requisition_kickoffs").upsert(
+    {
+      job_id: jobId,
+      meeting_at,
+      meeting_location: str(form, "meeting_location").slice(0, 200) || null,
+      attendees: str(form, "attendees").slice(0, 1000) || null,
+      must_haves: lines(form, "must_haves"),
+      nice_to_haves: lines(form, "nice_to_haves"),
+      sourcing_plan: str(form, "sourcing_plan").slice(0, 5000) || null,
+      notes: str(form, "notes").slice(0, 10000) || null,
+      held_at: held ? (existing?.held_at ?? new Date().toISOString()) : null,
+    },
+    { onConflict: "job_id" },
+  );
+  if (error) return dbError(error);
+  const { error: jobError } = await supabase.from("jobs").update({ expected_tat_days: tat }).eq("id", jobId);
+  if (jobError) return dbError(jobError);
+  refresh();
+  return { ok: true, message: "Kick-off saved." };
+}
+
+export async function addSignoff(_prev: ActionResult | null, form: FormData): Promise<ActionResult> {
+  await requireRole("admin", "recruiter");
+  const jobId = uuid(form, "job_id");
+  const label = str(form, "label");
+  if (!jobId) return { ok: false, error: "Invalid request." };
+  if (!label || label.length > 80) return { ok: false, error: "Name the sign-off (up to 80 characters)." };
+  const supabase = await db();
+  const { count } = await supabase
+    .from("requisition_signoffs")
+    .select("id", { count: "exact", head: true })
+    .eq("job_id", jobId);
+  const { error } = await supabase.from("requisition_signoffs").insert({
+    job_id: jobId,
+    label,
+    approver_id: uuid(form, "approver_id"),
+    position: count ?? 0,
+  });
+  if (error) return dbError(error);
+  refresh();
+  return { ok: true, message: "Sign-off added." };
+}
+
+export async function removeSignoff(signoffId: string): Promise<ActionResult> {
+  await requireRole("admin", "recruiter");
+  if (!UUID.test(signoffId)) return { ok: false, error: "Invalid request." };
+  const supabase = await db();
+  const { error } = await supabase.from("requisition_signoffs").delete().eq("id", signoffId);
+  if (error) return dbError(error);
+  refresh();
+  return { ok: true };
+}
+
+export async function decideSignoff(_prev: ActionResult | null, form: FormData): Promise<ActionResult> {
+  await getStaff(); // the named approver may be any role; decide_signoff checks who
+  const signoffId = uuid(form, "signoff_id");
+  const decision = str(form, "decision");
+  if (!signoffId || (decision !== "approve" && decision !== "decline")) {
+    return { ok: false, error: "Invalid request." };
+  }
+  const supabase = await db();
+  const { error } = await supabase.rpc("decide_signoff", {
+    p_signoff_id: signoffId,
+    p_approve: decision === "approve",
+    p_comment: str(form, "comment").slice(0, 2000) || null,
+  });
+  if (error) return dbError(error);
+  refresh();
+  return { ok: true, message: decision === "approve" ? "Approved." : "Declined." };
 }

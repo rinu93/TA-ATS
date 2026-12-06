@@ -1,11 +1,13 @@
 # TA Suite
 
-An end-to-end Talent Acquisition suite for a single company:
+An end-to-end Talent Acquisition suite for a single company, set up for **Tripigo**:
 
 | Module | Status |
 | --- | --- |
 | **Careers site**: About, Culture, Locations, Jobs, job pages, apply form | ✅ Milestone 1 |
 | **ATS**: staff sign-in, jobs, pipeline boards, candidate profiles, notes, settings | ✅ Milestone 2 |
+| **Release 1**: travel photo themes, recruiter scorecard, requisitions against Expected TAT, kick-off and hiring sign-off, F2F/virtual interviews, offer steps | ✅ |
+| **Scheduler**, communication templates and workflows, dashboard builder and Recruitment Update tracker | ⏳ Next releases |
 | **Engagement**: interview scheduling, interviewer feedback | ⏳ Planned |
 | **Offer**: offer creation, approvals, letters, acceptance | ⏳ Planned |
 
@@ -93,14 +95,14 @@ Auth: an account without a profile can't see anything, but there's no reason to 
 | --- | --- |
 | Admin | Everything: settings, team, careers content |
 | Recruiter | Create, edit and publish jobs; move, reject and reopen candidates |
-| Hiring manager, Interviewer | See jobs and candidates; add notes |
+| Hiring manager, Interviewer, Sourcer | See jobs and candidates; add notes; approve sign-offs they're named on |
+| Scheduler | As above, plus set an interview to face to face or virtual |
 
 ## Customising the careers site
 
-All company content lives in [`data/content`](data/content). The sample content is
-**Voyara**, a fictional travel company that designs personalised trips, shown in a dark
-theme. It's a demo for travel-industry customers; replace it with the real customer's
-content. The careers template is themeable per customer, while the ATS and other modules
+All company content lives in [`data/content`](data/content). It's set up for
+**Tripigo** (corporate office in Chennai; teams in Bengaluru, Hyderabad, Mumbai and Pune).
+The stats, about text and testimonials are starting copy: check them before launch. The careers template is themeable per customer, while the ATS and other modules
 stay generic.
 
 **Theming (`company.brand`):** `mode: light | dark` picks a neutral palette, and
@@ -141,6 +143,16 @@ Company-specific hiring choices are **data**, not code:
 Admins change all of this in **ATS → Settings**. `data/content/ats.yaml` is the starting
 configuration that `ta-data build` seeds into a new database.
 
+## Requisitions and Expected TAT
+
+Each job is a requisition with an **open date** and an **Expected TAT** (days), agreed at
+the kick-off. The `requisition_tat` view works out the target close date and a status:
+*on track*, *at risk* (80% of the TAT used), *delayed* (past target), *awaiting sign-off*,
+or *closed on time / late*. A req with hiring sign-offs can't be opened until every
+sign-off is approved; the database enforces this. Interview stages carry a face to face
+or virtual mode, and the offer stage moves through discussion → details → approvals →
+draft & extend.
+
 ## ATS screens
 
 | | |
@@ -150,8 +162,8 @@ configuration that `ta-data build` seeds into a new database.
 
 ## Security model
 
-- Row Level Security on every table. Roles are `admin`, `recruiter`, `hiring_manager`
-  and `interviewer` (see `supabase/migrations/…_security_and_views.sql`).
+- Row Level Security on every table. Roles are `admin`, `recruiter`, `hiring_manager`,
+  `interviewer`, `sourcer` and `scheduler` (see `supabase/migrations/…_security_and_views.sql`).
 - The public site never reads the `jobs` table. It reads the `careers_jobs` view, which
   exposes open jobs only, public columns only, and salary only when `show_salary` is set.
 - Anonymous visitors can write only through `submit_application()`, which re-validates

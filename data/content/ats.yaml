@@ -7,37 +7,29 @@ ats:
   pipelines:
     - slug: standard
       name: Standard
-      description: Default process for most roles.
+      description: Applied, TA and HM screening, TA and HM interviews, then offer.
       is_default: true
       stages:
-        - { slug: applied,        name: Applied,                  category: applied,   color: "#64748b", sla_days: 3 }
-        - { slug: recruiter-screen, name: Recruiter screen,       category: screening, color: "#0ea5e9", sla_days: 5 }
-        - { slug: hm-interview,   name: Hiring manager interview, category: interview, color: "#6366f1", sla_days: 7 }
-        - { slug: final-interview, name: Final interviews,        category: interview, color: "#8b5cf6", sla_days: 10 }
-        - { slug: offer,          name: Offer,                    category: offer,     color: "#f59e0b", sla_days: 7 }
-        - { slug: hired,          name: Hired,                    category: hired,     color: "#16a34a" }
+        - { slug: applied,      name: Applied,      category: applied,   color: "#64748b", sla_days: 3 }
+        - { slug: ta-screening, name: TA Screening, category: screening, color: "#0ea5e9", sla_days: 5,  interview_mode: virtual }
+        - { slug: hm-screening, name: HM Screening, category: screening, color: "#38bdf8", sla_days: 7,  interview_mode: virtual }
+        - { slug: ta-interview, name: TA Interview, category: interview, color: "#f59e0b", sla_days: 8,  interview_mode: either }
+        - { slug: hm-interview, name: HM Interview, category: interview, color: "#f97316", sla_days: 10, interview_mode: either }
+        - { slug: offer,        name: Offer,        category: offer,     color: "#22c55e", sla_days: 7 }
+        - { slug: joined,       name: Joined,       category: hired,     color: "#16a34a" }
 
-    - slug: engineering
-      name: Engineering
-      description: Adds a take-home or pairing exercise and a system design round.
+    - slug: leadership
+      name: Leadership
+      description: Standard stages plus a founder interview, for senior and founder's office roles.
       stages:
-        - { slug: applied,          name: Applied,              category: applied,    color: "#64748b", sla_days: 3 }
-        - { slug: recruiter-screen, name: Recruiter screen,     category: screening,  color: "#0ea5e9", sla_days: 5 }
-        - { slug: technical-screen, name: Technical screen,     category: interview,  color: "#6366f1", sla_days: 7 }
-        - { slug: exercise,         name: Pairing exercise,     category: assessment, color: "#14b8a6", sla_days: 7 }
-        - { slug: onsite,           name: Final loop,           category: interview,  color: "#8b5cf6", sla_days: 10 }
-        - { slug: offer,            name: Offer,                category: offer,      color: "#f59e0b", sla_days: 7 }
-        - { slug: hired,            name: Hired,                category: hired,      color: "#16a34a" }
-
-    - slug: early-careers
-      name: Early careers
-      description: Internships and graduate programmes, with an assessment centre.
-      stages:
-        - { slug: applied,            name: Applied,            category: applied,    color: "#64748b", sla_days: 7 }
-        - { slug: online-assessment,  name: Online assessment,  category: assessment, color: "#14b8a6", sla_days: 10 }
-        - { slug: assessment-centre,  name: Assessment centre,  category: interview,  color: "#8b5cf6", sla_days: 14 }
-        - { slug: offer,              name: Offer,              category: offer,      color: "#f59e0b", sla_days: 7 }
-        - { slug: hired,              name: Hired,              category: hired,      color: "#16a34a" }
+        - { slug: applied,           name: Applied,           category: applied,   color: "#64748b", sla_days: 3 }
+        - { slug: ta-screening,      name: TA Screening,      category: screening, color: "#0ea5e9", sla_days: 5,  interview_mode: virtual }
+        - { slug: hm-screening,      name: HM Screening,      category: screening, color: "#38bdf8", sla_days: 7,  interview_mode: virtual }
+        - { slug: ta-interview,      name: TA Interview,      category: interview, color: "#f59e0b", sla_days: 8,  interview_mode: either }
+        - { slug: hm-interview,      name: HM Interview,      category: interview, color: "#f97316", sla_days: 10, interview_mode: either }
+        - { slug: founder-interview, name: Founder Interview, category: interview, color: "#a855f7", sla_days: 7,  interview_mode: f2f }
+        - { slug: offer,             name: Offer,             category: offer,     color: "#22c55e", sla_days: 7 }
+        - { slug: joined,            name: Joined,            category: hired,     color: "#16a34a" }
 
   custom_fields:
     # Candidate profile
@@ -46,8 +38,8 @@ ats:
       label: Work authorization
       field_type: single_select
       options:
-        - { value: authorized, label: "Authorized to work, no sponsorship needed" }
-        - { value: needs_sponsorship, label: Will need visa sponsorship }
+        - { value: authorized, label: "Authorised to work in India" }
+        - { value: needs_sponsorship, label: Will need a work visa }
         - { value: unsure, label: Not sure }
     - entity: candidate
       key: notice_period_days
@@ -67,15 +59,16 @@ ats:
       key: expected_salary
       label: Expected salary
       field_type: number
-      help_text: Annual, in the job's currency.
+      help_text: Annual CTC, in the job's currency.
     - entity: application
       key: heard_about_us
       label: Source (self-reported)
       field_type: single_select
       options:
         - { value: linkedin, label: LinkedIn }
-        - { value: referral, label: Referral from a Voyara employee }
+        - { value: referral, label: Referral from a Tripigo employee }
         - { value: job_board, label: Job board }
+        - { value: naukri, label: Naukri }
         - { value: event, label: Event or meetup }
         - { value: other, label: Other }
     - entity: application
@@ -115,13 +108,13 @@ ats:
         cover_letter: optional
       questions:
         - key: work_authorization
-          label: Are you authorized to work in the country of this role?
+          label: Are you authorised to work in India?
           field_type: single_select
           is_required: true
           maps_to: candidate.work_authorization
           options:
-            - { value: authorized, label: "Yes, no sponsorship needed" }
-            - { value: needs_sponsorship, label: I will need visa sponsorship }
+            - { value: authorized, label: "Yes" }
+            - { value: needs_sponsorship, label: I will need a work visa }
             - { value: unsure, label: Not sure }
         - key: notice_period_days
           label: What is your notice period, in days?
@@ -133,8 +126,9 @@ ats:
           maps_to: application.heard_about_us
           options:
             - { value: linkedin, label: LinkedIn }
-            - { value: referral, label: Referral from a Voyara employee }
+            - { value: referral, label: Referral from a Tripigo employee }
             - { value: job_board, label: Job board }
+            - { value: naukri, label: Naukri }
             - { value: event, label: Event or meetup }
             - { value: other, label: Other }
         - key: referrer_name
@@ -150,13 +144,13 @@ ats:
         cover_letter: hidden
       questions:
         - key: work_authorization
-          label: Are you authorized to work in the country of this role?
+          label: Are you authorised to work in India?
           field_type: single_select
           is_required: true
           maps_to: candidate.work_authorization
           options:
-            - { value: authorized, label: "Yes, no sponsorship needed" }
-            - { value: needs_sponsorship, label: I will need visa sponsorship }
+            - { value: authorized, label: "Yes" }
+            - { value: needs_sponsorship, label: I will need a work visa }
             - { value: unsure, label: Not sure }
         - key: github_url
           label: GitHub or code sample link
@@ -174,7 +168,7 @@ ats:
             - { value: sql, label: SQL }
             - { value: other, label: Other }
         - key: expected_salary
-          label: What are your salary expectations (annual)?
+          label: What is your expected annual CTC (INR)?
           field_type: number
           maps_to: application.expected_salary
         - key: proudest_work

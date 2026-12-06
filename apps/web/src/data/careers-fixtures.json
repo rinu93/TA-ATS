@@ -1,43 +1,43 @@
 {
   "company": {
     "id": true,
-    "name": "Voyara",
-    "legal_name": "Voyara Journeys Pvt. Ltd.",
-    "tagline": "Help millions of travellers take the trip they've always dreamed of.",
-    "about_md": "Voyara designs personalised international holidays for travellers who want\nmore than a packaged tour. Our trip designers, destination experts and\nengineers work together to turn \"we'd love to see Iceland someday\" into a\nday-by-day itinerary, with flights, stays, transfers, activities and visas\nhandled in one place.\n\nSince our first trip in 2016 we have planned more than 250,000 holidays to\n90+ countries. Our in-house platform lets travellers build and tweak an\nitinerary in minutes, and our people make sure every trip feels personal,\nfrom the first chat to a 2 a.m. call when a ferry gets cancelled.\n\nWe are a young, fast-moving team across India, the Middle East and Southeast\nAsia, and we are hiring people who love travel as much as we do.",
-    "mission": "Every traveller is different, so every trip should be too. We design personalised holidays that feel made-to-measure, from the first idea to the flight home.",
+    "name": "Tripigo",
+    "legal_name": "Tripigo",
+    "tagline": "Make every trip easier to plan, and every traveller feel looked after.",
+    "about_md": "Tripigo is the easiest way to plan a trip. Every month our teams design\nthousands of personalised journeys, from beach escapes to Himalayan treks,\nwith flights, stays, transfers and activities handled in one place.\n\nProduct managers, engineers, developers, catalog specialists, sales,\nmarketing, finance and the founder's office all work on one thing: making\ntrips easier to plan. Our corporate office is in Chennai, with teams in\nBengaluru, Hyderabad, Mumbai and Pune.",
+    "mission": "Every traveller is different, so every trip should be too. We plan personalised holidays that feel made-to-measure, from the first idea to the flight home.",
     "website_url": "https://example.com",
     "logo_url": "/brand/logo.svg",
-    "hero_image_url": null,
+    "hero_image_url": "/photos/hero.webp",
     "brand": {
       "mode": "dark",
       "primary": "#ff8a3d",
       "primary_foreground": "#1a0d03",
-      "accent": "#38bdf8",
-      "background": "#0a1020",
-      "surface": "#121b2f",
-      "text": "#eef2f8",
-      "muted": "#a6b2c6",
-      "border": "#243150",
+      "accent": "#4fd1c5",
+      "background": "#0b1c24",
+      "surface": "#10262f",
+      "text": "#eef6f5",
+      "muted": "#a3babd",
+      "border": "#23404a",
       "heading_font": "serif",
       "hero_style": "journey"
     },
     "stats": [
       {
-        "label": "Trips designed",
-        "value": "250K+"
-      },
-      {
-        "label": "Countries covered",
-        "value": "90+"
-      },
-      {
-        "label": "Travel experts",
-        "value": "600+"
+        "label": "Trips planned",
+        "value": "1.2M+"
       },
       {
         "label": "Traveller rating",
         "value": "4.8★"
+      },
+      {
+        "label": "Teams hiring",
+        "value": "10"
+      },
+      {
+        "label": "Hubs in India",
+        "value": "5"
       }
     ],
     "social_links": [
@@ -48,99 +48,100 @@
       {
         "network": "instagram",
         "url": "https://www.instagram.com/"
-      },
-      {
-        "network": "youtube",
-        "url": "https://www.youtube.com/"
       }
     ],
     "site_config": {
       "sections": [
         "about",
         "highlights",
-        "culture",
         "process",
+        "culture",
         "perks",
         "testimonials",
         "locations",
         "jobs"
       ],
-      "hero_cta_label": "Find your role",
+      "hero_cta_label": "See open roles",
       "jobs_heading": "Open roles",
-      "culture_heading": "How we travel together",
-      "process_heading": "Your journey to Voyara",
-      "locations_heading": "Our basecamps",
+      "culture_heading": "How we work",
+      "process_heading": "Six stops to your first day",
+      "locations_heading": "Where we work",
       "privacy_notice_url": "/privacy",
-      "seo_description": "Join Voyara and help travellers take personalised trips around the world. Explore open roles in trip design, engineering, product, marketing and customer experience.",
-      "equal_opportunity_statement": "Voyara is an equal opportunity employer. We welcome people of every background, identity and ability, and we do not discriminate on the basis of race, religion, gender, sexual orientation, age, disability or any other protected characteristic. Need an adjustment during the process? Just ask."
+      "seo_description": "Join Tripigo and help travellers plan personalised trips. Open roles in product, engineering, catalog, sales, marketing, finance and the founder's office, across Chennai, Bengaluru, Hyderabad, Mumbai and Pune.",
+      "equal_opportunity_statement": "Tripigo is an equal opportunity employer. We welcome people of every background, identity and ability, and we do not discriminate on the basis of race, religion, caste, gender, sexual orientation, age, disability or any other protected characteristic. Need an adjustment during the process? Just ask."
     },
     "hiring_process": [
       {
-        "title": "Apply",
-        "description": "Send us your resume and answer a few short questions. No cover letter needed unless you want to write one.",
+        "title": "Applied",
+        "description": "Share your CV and a few answers. We acknowledge every application.",
         "duration": "5 min"
       },
       {
-        "title": "Intro call",
-        "description": "A friendly chat with our talent team about you, the role and what you are looking for next.",
-        "duration": "30 min"
+        "title": "TA Screening",
+        "description": "A relaxed call with our talent team about you, the role and what you want next.",
+        "duration": "30 min · virtual"
       },
       {
-        "title": "Skills conversation",
-        "description": "Meet your future manager. For trip design roles this includes a short itinerary exercise; for tech roles, a practical problem.",
-        "duration": "45–60 min"
+        "title": "HM Screening",
+        "description": "Your hiring manager reviews your profile and says hello.",
+        "duration": "45 min · virtual"
       },
       {
-        "title": "Team round",
-        "description": "Meet the people you would work with every day, and ask them anything.",
-        "duration": "1–2 hrs"
+        "title": "TA Interview",
+        "description": "A real exercise with the team, like a trip plan, case study or code.",
+        "duration": "60 min · face to face or virtual"
+      },
+      {
+        "title": "HM Interview",
+        "description": "A deeper conversation with your future manager and a teammate.",
+        "duration": "90 min · face to face or virtual"
       },
       {
         "title": "Offer",
-        "description": "We move fast. Expect a decision soon after your final round, and a welcome trip plan for your first week.",
-        "duration": "within 48 hrs"
+        "description": "Offer discussion, the details, approvals, then your offer letter.",
+        "duration": "3–5 days"
       }
     ],
     "highlights": {
-      "eyebrow": "Where we send travellers",
-      "heading": "Trips our teams design every day",
-      "intro": "From first-time Europe itineraries to once-in-a-lifetime honeymoons, our people know these places inside out.",
+      "eyebrow": "Where our work takes you",
+      "heading": "Trips our teams plan every day",
+      "intro": "From weekend getaways to once-in-a-lifetime honeymoons, our people know these trips inside out.",
       "items": [
         {
-          "title": "Switzerland",
-          "subtitle": "Scenic trains, alpine villages and glacier lakes",
-          "tag": "Europe",
-          "image_url": null
+          "title": "Beach escapes",
+          "subtitle": "Maldives, Bali and the Andamans",
+          "tag": "Most booked",
+          "image_url": "/photos/beach.webp"
         },
         {
-          "title": "Bali",
-          "subtitle": "Rice terraces, temples and slow beach days",
-          "tag": "Southeast Asia",
-          "image_url": null
+          "title": "Mountain trails",
+          "subtitle": "Himachal, Ladakh and the Swiss Alps",
+          "tag": "Treks",
+          "image_url": "/photos/mountains.webp"
         },
         {
-          "title": "Iceland",
-          "subtitle": "Northern lights, waterfalls and road trips",
-          "tag": "Nordics",
-          "image_url": null
+          "title": "Hotels and stays",
+          "subtitle": "40,000 properties, done right",
+          "tag": "Catalog",
+          "image_url": "/photos/stays.webp"
         },
         {
-          "title": "Japan",
-          "subtitle": "Neon cities, onsens and cherry blossoms",
-          "tag": "East Asia",
-          "image_url": null
+          "title": "City breaks",
+          "subtitle": "Dubai, Singapore and Tokyo",
+          "tag": "Short trips",
+          "image_url": "/photos/city.webp"
         },
         {
-          "title": "Maldives",
-          "subtitle": "Overwater villas built for honeymoons",
-          "tag": "Indian Ocean",
-          "image_url": null
+          "title": "Slow travel",
+          "subtitle": "Kerala backwaters and houseboats",
+          "tag": "India",
+          "image_url": "/photos/backwaters.webp"
         },
         {
-          "title": "Turkey",
-          "subtitle": "Bazaars, balloons over Cappadocia and coastlines",
-          "tag": "Europe & Asia",
-          "image_url": null
+          "title": "Bucket-list moments",
+          "subtitle": "Balloons over Cappadocia",
+          "tag": "Experiences",
+          "image_url": "/photos/balloons.webp"
         }
       ]
     }
@@ -182,9 +183,9 @@
       "position": 50
     },
     {
-      "id": "e55a431e-d7a6-5e8f-90ca-33c0e092b43a",
-      "title": "Win as a crew",
-      "description": "Trip designers, engineers, marketers and ops work as one crew. Credit is shared, and so are the 2 a.m. rescues.",
+      "id": "8e40f856-5a72-5791-b3ea-8eb885ffbfb3",
+      "title": "One crew",
+      "description": "Product, engineering, catalog, sales, marketing and finance work as one team. Credit is shared, and so are the late-night rescues.",
       "icon": "users",
       "position": 60
     }
@@ -209,7 +210,7 @@
     {
       "id": "beac9222-852d-509a-91c1-fb3abd683136",
       "title": "Health insurance",
-      "description": "Comprehensive medical cover for you, your partner, children and parents.",
+      "description": "Medical cover for you, your partner, children and parents.",
       "category": "Health",
       "icon": "shield",
       "position": 30
@@ -217,14 +218,14 @@
     {
       "id": "643c946f-b512-58a7-86e3-e4d0a72d5a31",
       "title": "Learning budget",
-      "description": "Courses, certifications and destination training, plus familiarisation trips for travel teams.",
+      "description": "Courses, certifications and destination training.",
       "category": "Growth",
       "icon": "book",
       "position": 40
     },
     {
-      "id": "97ec9384-1b4f-51b0-806a-179ca4bf1806",
-      "title": "Flexible work",
+      "id": "61a94184-a6bf-5c1e-8b7e-5d2c374690b4",
+      "title": "Work from anywhere weeks",
       "description": "Hybrid working for most roles, plus generous leave and a birthday day off.",
       "category": "Time off",
       "icon": "sun",
@@ -233,7 +234,7 @@
     {
       "id": "3e4cb356-5d2f-5b2e-9cfe-b70149872ac1",
       "title": "ESOPs",
-      "description": "Stock options for long-term team members, so everyone shares in our journey.",
+      "description": "Stock options for long-term team members, so everyone shares in the journey.",
       "category": "Money",
       "icon": "chart",
       "position": 60
@@ -241,85 +242,124 @@
   ],
   "testimonials": [
     {
-      "id": "6b1db999-0df2-571a-b4b5-1fb7ebc3ac12",
-      "person_name": "Ananya Iyer",
-      "person_role": "Senior Trip Designer, Europe",
-      "quote": "Last month a couple messaged me from a Swiss train to say it was the best day of their lives. That never gets old.",
+      "id": "c07f435b-1ea9-526f-b691-2448899064f5",
+      "person_name": "Meera",
+      "person_role": "Travel Consultant",
+      "quote": "I planned my first Ladakh itinerary in week two. Six months later I was riding it with the team.",
       "photo_url": null,
-      "location_id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
+      "location_id": "2b11bf43-09f7-50a0-86cf-f67da2b07dad",
       "position": 10
     },
     {
-      "id": "c2855a89-a2d2-5c6e-bdd6-4efb94b56cac",
-      "person_name": "Rahul Menon",
-      "person_role": "Engineering Lead, Itinerary Platform",
-      "quote": "Our code decides what millions of holidays look like. The problems are hard, the feedback is instant, and the team is brilliant.",
+      "id": "5122713c-0de8-5b1b-95ae-6e0c9a4935b4",
+      "person_name": "Arjun",
+      "person_role": "Backend Engineer",
+      "quote": "Engineering here means shipping something a traveller uses tomorrow morning in Bali.",
       "photo_url": null,
       "location_id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
       "position": 20
     },
     {
-      "id": "77eff02b-76de-5962-9b58-bb65e59b9f1f",
-      "person_name": "Sara Al Mansoori",
-      "person_role": "Destination Specialist, Middle East",
-      "quote": "I joined for the travel perks and stayed for the people. Everyone here genuinely wants each trip to be special.",
+      "id": "2e923128-7e24-5407-8013-5a5ead1c938d",
+      "person_name": "Zara",
+      "person_role": "On-Trip Support",
+      "quote": "At 3 a.m. a family's flight was cancelled. By 4 a.m. they were in a beachfront room. That's the job.",
       "photo_url": null,
-      "location_id": "8f8f4132-2fc9-5133-a2a0-4a61a17b2d5d",
+      "location_id": "2b11bf43-09f7-50a0-86cf-f67da2b07dad",
       "position": 30
     }
   ],
   "departments": [
     {
-      "id": "42163f6c-a62f-5be9-87bc-1322ab4609dc",
-      "slug": "trip-design",
-      "name": "Trip Design & Sales",
-      "description": "Travel consultants and destination experts who craft every itinerary.",
+      "id": "d01bfa20-91b1-5dac-a2ef-a0e70fcec90b",
+      "slug": "product-management",
+      "name": "Product Management",
+      "description": "Chart the route for a million travellers.",
       "position": 10
-    },
-    {
-      "id": "b8864297-80ec-5d9c-8d24-f8ffe1e0e0d0",
-      "slug": "customer-experience",
-      "name": "Customer Experience",
-      "description": "On-trip support, around the clock and around the world.",
-      "position": 20
-    },
-    {
-      "id": "90d73453-ffe9-559e-8c08-98d3224ca1e2",
-      "slug": "operations",
-      "name": "Travel Operations",
-      "description": "Bookings, visas, suppliers and everything that makes a trip run on time.",
-      "position": 30
     },
     {
       "id": "ddb01e1a-25ae-5890-a65e-db7615d021dc",
       "slug": "engineering",
       "name": "Engineering",
-      "description": "The itinerary platform, pricing engine and traveller apps.",
+      "description": "The engine room: platform, data and AI.",
+      "position": 20
+    },
+    {
+      "id": "d967fd75-3775-500d-9e33-0d34b43eb12d",
+      "slug": "developers",
+      "name": "Developers",
+      "description": "Web, iOS and Android, in every traveller's pocket.",
+      "position": 30
+    },
+    {
+      "id": "ae9206dc-969c-58a4-ae94-e9b80aa00912",
+      "slug": "catalog",
+      "name": "Catalog",
+      "description": "Every hotel, room, activity and fare, done right.",
       "position": 40
     },
     {
-      "id": "55b94759-71c3-5545-a80c-190d717ee4a0",
-      "slug": "product-design",
-      "name": "Product & Design",
-      "description": "Product management, design and research.",
+      "id": "1a025d68-e4db-5879-b883-a235c31f3b79",
+      "slug": "sales",
+      "name": "Sales",
+      "description": "Corporate travel, partners and B2B deals.",
       "position": 50
     },
     {
       "id": "a107bf80-23cc-5a6d-9996-62cad03f513e",
       "slug": "marketing",
       "name": "Marketing",
-      "description": "Brand, content, performance and partnerships.",
+      "description": "Brand, growth and content.",
       "position": 60
     },
     {
-      "id": "b1dd4164-6e5f-5c23-b22b-aa22b7507289",
-      "slug": "people",
-      "name": "People",
-      "description": "Talent acquisition, people operations and culture.",
+      "id": "04c5a0e8-a3bf-58b6-9f78-f306b08ab40e",
+      "slug": "founders-office",
+      "name": "Founder's Office",
+      "description": "Work with the founder on the bets that matter most.",
       "position": 70
+    },
+    {
+      "id": "59a10ea4-9965-524c-ac8a-8414e25311cc",
+      "slug": "finance",
+      "name": "Finance",
+      "description": "Fares, FX, forecasts and keeping us flying.",
+      "position": 80
+    },
+    {
+      "id": "3ec92cb7-bd55-54af-bee7-aa1f5db20e37",
+      "slug": "travel-design",
+      "name": "Travel Design",
+      "description": "Craft the itineraries travellers rave about.",
+      "position": 90
+    },
+    {
+      "id": "90d73453-ffe9-559e-8c08-98d3224ca1e2",
+      "slug": "operations",
+      "name": "Operations",
+      "description": "On-trip support, wherever travellers land.",
+      "position": 100
     }
   ],
   "locations": [
+    {
+      "id": "2b11bf43-09f7-50a0-86cf-f67da2b07dad",
+      "slug": "chennai",
+      "name": "Chennai HQ",
+      "city": "Chennai",
+      "region": "Tamil Nadu",
+      "country": "India",
+      "country_code": "IN",
+      "address": "Taramani, Chennai 600113",
+      "timezone": "Asia/Kolkata",
+      "is_remote": false,
+      "is_headquarters": true,
+      "description": "Our corporate office and biggest team: product, catalog, finance, the founder's office and our on-trip support desk.",
+      "image_url": null,
+      "latitude": 12.9863,
+      "longitude": 80.2432,
+      "position": 10
+    },
     {
       "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
       "slug": "bengaluru",
@@ -331,97 +371,97 @@
       "address": "Koramangala, Bengaluru 560034",
       "timezone": "Asia/Kolkata",
       "is_remote": false,
-      "is_headquarters": true,
-      "description": "Our headquarters and biggest basecamp: trip design, engineering, product, marketing and our 24x7 on-trip support desk.",
+      "is_headquarters": false,
+      "description": "Home to most of engineering and the itinerary platform.",
       "image_url": null,
       "latitude": 12.9352,
       "longitude": 77.6245,
-      "position": 10
-    },
-    {
-      "id": "8f8f4132-2fc9-5133-a2a0-4a61a17b2d5d",
-      "slug": "dubai",
-      "name": "Dubai",
-      "city": "Dubai",
-      "region": null,
-      "country": "United Arab Emirates",
-      "country_code": "AE",
-      "address": "Business Bay, Dubai",
-      "timezone": "Asia/Dubai",
-      "is_remote": false,
-      "is_headquarters": false,
-      "description": "Home to our Middle East travel experts and supplier partnerships team, serving travellers across the GCC.",
-      "image_url": null,
-      "latitude": 25.1857,
-      "longitude": 55.2727,
       "position": 20
     },
     {
-      "id": "81889f63-890c-5fcf-848c-72c7c63e08fa",
-      "slug": "singapore",
-      "name": "Singapore",
-      "city": "Singapore",
-      "region": null,
-      "country": "Singapore",
-      "country_code": "SG",
-      "address": "Tanjong Pagar, Singapore",
-      "timezone": "Asia/Singapore",
+      "id": "80c974f6-9a8a-5190-9e02-d397afe84e9f",
+      "slug": "hyderabad",
+      "name": "Hyderabad",
+      "city": "Hyderabad",
+      "region": "Telangana",
+      "country": "India",
+      "country_code": "IN",
+      "address": "HITEC City, Hyderabad 500081",
+      "timezone": "Asia/Kolkata",
       "is_remote": false,
       "is_headquarters": false,
-      "description": "Our Southeast Asia hub, close to the destinations and partners our travellers love most.",
+      "description": "Our app developers: Android, iOS and web.",
       "image_url": null,
-      "latitude": 1.2764,
-      "longitude": 103.8458,
+      "latitude": 17.4435,
+      "longitude": 78.3772,
       "position": 30
     },
     {
-      "id": "7ef5d7a8-278e-595a-a649-b0f635ea4c43",
-      "slug": "remote",
-      "name": "Remote (India)",
-      "city": null,
-      "region": null,
+      "id": "dbf9696e-d59f-5eef-ba8f-a7965bff69b1",
+      "slug": "mumbai",
+      "name": "Mumbai",
+      "city": "Mumbai",
+      "region": "Maharashtra",
       "country": "India",
-      "country_code": null,
-      "address": null,
-      "timezone": null,
-      "is_remote": true,
+      "country_code": "IN",
+      "address": "Lower Parel, Mumbai 400013",
+      "timezone": "Asia/Kolkata",
+      "is_remote": false,
       "is_headquarters": false,
-      "description": "Selected roles are fully remote within India, with team meet-ups (and the occasional offsite somewhere beautiful) every quarter.",
+      "description": "Sales, corporate travel and partnerships.",
       "image_url": null,
-      "latitude": null,
-      "longitude": null,
+      "latitude": 18.9986,
+      "longitude": 72.8302,
       "position": 40
+    },
+    {
+      "id": "62757879-2bda-5921-95f1-7929069872ee",
+      "slug": "pune",
+      "name": "Pune",
+      "city": "Pune",
+      "region": "Maharashtra",
+      "country": "India",
+      "country_code": "IN",
+      "address": "Baner, Pune 411045",
+      "timezone": "Asia/Kolkata",
+      "is_remote": false,
+      "is_headquarters": false,
+      "description": "Marketing, growth and content.",
+      "image_url": null,
+      "latitude": 18.559,
+      "longitude": 73.7868,
+      "position": 50
     }
   ],
   "jobs": [
     {
-      "id": "08507028-b0ac-5011-9976-e99f3e515131",
-      "slug": "destination-specialist-southeast-asia",
-      "title": "Destination Specialist, Southeast Asia",
-      "summary": "Be our go-to expert for Bali, Thailand, Vietnam and beyond, shaping the experiences we offer and the itineraries we design.",
-      "description_md": "## About the role\nYou will curate the best of Southeast Asia for our travellers: discovering\nstays and experiences, keeping our destination content sharp, and helping\ntrip designers build itineraries that feel truly local.\n\n## What you'll do\n- Research and recommend hotels, experiences and routes across the region\n- Work with local partners on quality and pricing\n- Train trip designers and review complex itineraries\n- Visit destinations to keep our knowledge first-hand\n\n## What we're looking for\n- 2+ years in travel product, destination management or tour operations\n- Lived or travelled extensively in Southeast Asia\n- Strong relationship-building and negotiation skills",
+      "id": "a63dc669-45cf-5e33-8e70-6ce5a0752eeb",
+      "slug": "finance-analyst-fpa",
+      "title": "Finance Analyst, FP&A",
+      "summary": "Forecasts, fares and FX for a growing travel business.",
+      "description_md": "## About the role\nYou will build the forecasts and reports the leadership team runs the\nbusiness on, from bookings and margins to FX exposure.\n\n## What we're looking for\n- 2+ years in FP&A, ideally after a CA, CFA or MBA\n- Excellent with spreadsheets and comfortable with SQL",
       "employment_type": "full_time",
       "workplace_type": "hybrid",
       "experience_level": "mid",
-      "published_at": "2026-12-02T03:00:00Z",
+      "published_at": "2026-12-04T04:30:00Z",
       "closes_at": null,
       "salary_min": null,
       "salary_max": null,
       "salary_currency": null,
       "salary_period": null,
       "department": {
-        "id": "42163f6c-a62f-5be9-87bc-1322ab4609dc",
-        "slug": "trip-design",
-        "name": "Trip Design & Sales"
+        "id": "59a10ea4-9965-524c-ac8a-8414e25311cc",
+        "slug": "finance",
+        "name": "Finance"
       },
       "locations": [
         {
-          "id": "81889f63-890c-5fcf-848c-72c7c63e08fa",
-          "slug": "singapore",
-          "name": "Singapore",
-          "city": "Singapore",
-          "region": null,
-          "country": "Singapore",
+          "id": "2b11bf43-09f7-50a0-86cf-f67da2b07dad",
+          "slug": "chennai",
+          "name": "Chennai HQ",
+          "city": "Chennai",
+          "region": "Tamil Nadu",
+          "country": "India",
           "is_remote": false
         }
       ],
@@ -436,16 +476,16 @@
       "questions": [
         {
           "key": "work_authorization",
-          "label": "Are you authorized to work in the country of this role?",
+          "label": "Are you authorised to work in India?",
           "field_type": "single_select",
           "options": [
             {
               "value": "authorized",
-              "label": "Yes, no sponsorship needed"
+              "label": "Yes"
             },
             {
               "value": "needs_sponsorship",
-              "label": "I will need visa sponsorship"
+              "label": "I will need a work visa"
             },
             {
               "value": "unsure",
@@ -474,11 +514,15 @@
             },
             {
               "value": "referral",
-              "label": "Referral from a Voyara employee"
+              "label": "Referral from a Tripigo employee"
             },
             {
               "value": "job_board",
               "label": "Job board"
+            },
+            {
+              "value": "naukri",
+              "label": "Naukri"
             },
             {
               "value": "event",
@@ -503,493 +547,34 @@
       ]
     },
     {
-      "id": "a59e6a1e-eb31-5b4c-892a-926207744042",
-      "slug": "performance-marketing-manager",
-      "title": "Performance Marketing Manager",
-      "summary": "Own paid acquisition across search, social and meta-search, and find the travellers who'll love what we do.",
-      "description_md": "## About the role\nYou will lead our paid acquisition channels across India and the GCC,\nowning budgets, experiments and growth targets.\n\n## What you'll do\n- Plan and run campaigns across Google, Meta and travel meta-search\n- Own CAC, ROAS and funnel conversion for your channels\n- Run disciplined experiments on creative, audiences and landing pages\n- Partner with analytics on attribution and forecasting\n\n## What we're looking for\n- 5+ years in performance marketing, ideally in travel or e-commerce\n- Hands-on with ad platforms and analytics tools\n- Strong commercial judgement and comfort with numbers",
+      "id": "c6caa0e1-3059-53f3-b6e4-9466443ddd75",
+      "slug": "android-developer-kotlin",
+      "title": "Android Developer (Kotlin)",
+      "summary": "Ship the app travellers open at the airport.",
+      "description_md": "## About the role\nOur Android app is how most travellers check their trip on the go. You\nwill build features end to end, from boarding passes to live support chat.\n\n## What we're looking for\n- 3+ years of Android development with Kotlin and Jetpack Compose\n- Care for performance on low-end devices and patchy networks",
       "employment_type": "full_time",
       "workplace_type": "hybrid",
-      "experience_level": "senior",
-      "published_at": "2026-12-01T04:30:00Z",
-      "closes_at": null,
-      "salary_min": null,
-      "salary_max": null,
-      "salary_currency": null,
-      "salary_period": null,
-      "department": {
-        "id": "a107bf80-23cc-5a6d-9996-62cad03f513e",
-        "slug": "marketing",
-        "name": "Marketing"
-      },
-      "locations": [
-        {
-          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
-          "slug": "bengaluru",
-          "name": "Bengaluru",
-          "city": "Bengaluru",
-          "region": "Karnataka",
-          "country": "India",
-          "is_remote": false
-        },
-        {
-          "id": "8f8f4132-2fc9-5133-a2a0-4a61a17b2d5d",
-          "slug": "dubai",
-          "name": "Dubai",
-          "city": "Dubai",
-          "region": null,
-          "country": "United Arab Emirates",
-          "is_remote": false
-        }
-      ],
-      "standard_fields": {
-        "phone": "optional",
-        "location": "required",
-        "linkedin_url": "optional",
-        "portfolio_url": "hidden",
-        "resume": "required",
-        "cover_letter": "optional"
-      },
-      "questions": [
-        {
-          "key": "work_authorization",
-          "label": "Are you authorized to work in the country of this role?",
-          "field_type": "single_select",
-          "options": [
-            {
-              "value": "authorized",
-              "label": "Yes, no sponsorship needed"
-            },
-            {
-              "value": "needs_sponsorship",
-              "label": "I will need visa sponsorship"
-            },
-            {
-              "value": "unsure",
-              "label": "Not sure"
-            }
-          ],
-          "is_required": true,
-          "help_text": null
-        },
-        {
-          "key": "notice_period_days",
-          "label": "What is your notice period, in days?",
-          "field_type": "number",
-          "options": [],
-          "is_required": false,
-          "help_text": null
-        },
-        {
-          "key": "heard_about_us",
-          "label": "How did you hear about us?",
-          "field_type": "single_select",
-          "options": [
-            {
-              "value": "linkedin",
-              "label": "LinkedIn"
-            },
-            {
-              "value": "referral",
-              "label": "Referral from a Voyara employee"
-            },
-            {
-              "value": "job_board",
-              "label": "Job board"
-            },
-            {
-              "value": "event",
-              "label": "Event or meetup"
-            },
-            {
-              "value": "other",
-              "label": "Other"
-            }
-          ],
-          "is_required": false,
-          "help_text": null
-        },
-        {
-          "key": "referrer_name",
-          "label": "If you were referred, who referred you?",
-          "field_type": "text",
-          "options": [],
-          "is_required": false,
-          "help_text": null
-        }
-      ]
-    },
-    {
-      "id": "cd95f8eb-1cfb-5954-bbfc-859cbb337c31",
-      "slug": "on-trip-support-associate",
-      "title": "On-Trip Support Associate (24x7)",
-      "summary": "Be the calm voice travellers reach when plans change mid-trip, and solve it before it spoils their holiday.",
-      "description_md": "## About the role\nOur on-trip support desk looks after travellers while they're away:\nrebooking missed transfers, finding a new hotel at midnight, or simply\nanswering \"what time is my pickup?\". Rotational shifts, including nights.\n\n## What you'll do\n- Resolve traveller issues by phone, chat and WhatsApp\n- Coordinate with hotels, transfer partners and airlines in real time\n- Escalate and follow through until every issue is closed\n- Keep travellers informed and reassured\n\n## What we're looking for\n- Excellent communication in English; Hindi or a regional language is a plus\n- Calm under pressure, with strong problem-solving instincts\n- Comfortable with rotational shifts\n- Freshers welcome",
-      "employment_type": "full_time",
-      "workplace_type": "onsite",
-      "experience_level": "entry",
-      "published_at": "2026-11-30T04:30:00Z",
-      "closes_at": null,
-      "salary_min": null,
-      "salary_max": null,
-      "salary_currency": null,
-      "salary_period": null,
-      "department": {
-        "id": "b8864297-80ec-5d9c-8d24-f8ffe1e0e0d0",
-        "slug": "customer-experience",
-        "name": "Customer Experience"
-      },
-      "locations": [
-        {
-          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
-          "slug": "bengaluru",
-          "name": "Bengaluru",
-          "city": "Bengaluru",
-          "region": "Karnataka",
-          "country": "India",
-          "is_remote": false
-        }
-      ],
-      "standard_fields": {
-        "phone": "optional",
-        "location": "required",
-        "linkedin_url": "optional",
-        "portfolio_url": "hidden",
-        "resume": "required",
-        "cover_letter": "optional"
-      },
-      "questions": [
-        {
-          "key": "work_authorization",
-          "label": "Are you authorized to work in the country of this role?",
-          "field_type": "single_select",
-          "options": [
-            {
-              "value": "authorized",
-              "label": "Yes, no sponsorship needed"
-            },
-            {
-              "value": "needs_sponsorship",
-              "label": "I will need visa sponsorship"
-            },
-            {
-              "value": "unsure",
-              "label": "Not sure"
-            }
-          ],
-          "is_required": true,
-          "help_text": null
-        },
-        {
-          "key": "notice_period_days",
-          "label": "What is your notice period, in days?",
-          "field_type": "number",
-          "options": [],
-          "is_required": false,
-          "help_text": null
-        },
-        {
-          "key": "heard_about_us",
-          "label": "How did you hear about us?",
-          "field_type": "single_select",
-          "options": [
-            {
-              "value": "linkedin",
-              "label": "LinkedIn"
-            },
-            {
-              "value": "referral",
-              "label": "Referral from a Voyara employee"
-            },
-            {
-              "value": "job_board",
-              "label": "Job board"
-            },
-            {
-              "value": "event",
-              "label": "Event or meetup"
-            },
-            {
-              "value": "other",
-              "label": "Other"
-            }
-          ],
-          "is_required": false,
-          "help_text": null
-        },
-        {
-          "key": "referrer_name",
-          "label": "If you were referred, who referred you?",
-          "field_type": "text",
-          "options": [],
-          "is_required": false,
-          "help_text": null
-        }
-      ]
-    },
-    {
-      "id": "3f70acab-5ea4-502b-b952-483623e2449a",
-      "slug": "senior-travel-consultant-europe",
-      "title": "Senior Travel Consultant, Europe",
-      "summary": "Turn travellers' Europe daydreams into personalised, day-by-day itineraries, and guide them from first call to booking.",
-      "description_md": "## About the role\nYou will own the conversation with travellers planning trips to Europe:\nunderstanding what they want, designing an itinerary that fits, and\nguiding them confidently to booking. You will be the expert they trust.\n\n## What you'll do\n- Consult with travellers by phone, chat and video to understand their trip\n- Design and refine personalised itineraries on our trip-builder platform\n- Advise on routes, stays, experiences, visas and budgets\n- Convert enquiries into bookings and hit monthly targets\n- Share destination knowledge with the wider trip design team\n\n## What we're looking for\n- 3+ years in international leisure travel sales or consulting\n- Deep knowledge of at least three European countries\n- Excellent spoken and written English; another language is a plus\n- A genuine love of travel and of helping people",
-      "employment_type": "full_time",
-      "workplace_type": "onsite",
-      "experience_level": "senior",
-      "published_at": "2026-11-28T04:30:00Z",
-      "closes_at": null,
-      "salary_min": 600000.0,
-      "salary_max": 900000.0,
-      "salary_currency": "INR",
-      "salary_period": "year",
-      "department": {
-        "id": "42163f6c-a62f-5be9-87bc-1322ab4609dc",
-        "slug": "trip-design",
-        "name": "Trip Design & Sales"
-      },
-      "locations": [
-        {
-          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
-          "slug": "bengaluru",
-          "name": "Bengaluru",
-          "city": "Bengaluru",
-          "region": "Karnataka",
-          "country": "India",
-          "is_remote": false
-        }
-      ],
-      "standard_fields": {
-        "phone": "optional",
-        "location": "required",
-        "linkedin_url": "optional",
-        "portfolio_url": "hidden",
-        "resume": "required",
-        "cover_letter": "optional"
-      },
-      "questions": [
-        {
-          "key": "work_authorization",
-          "label": "Are you authorized to work in the country of this role?",
-          "field_type": "single_select",
-          "options": [
-            {
-              "value": "authorized",
-              "label": "Yes, no sponsorship needed"
-            },
-            {
-              "value": "needs_sponsorship",
-              "label": "I will need visa sponsorship"
-            },
-            {
-              "value": "unsure",
-              "label": "Not sure"
-            }
-          ],
-          "is_required": true,
-          "help_text": null
-        },
-        {
-          "key": "notice_period_days",
-          "label": "What is your notice period, in days?",
-          "field_type": "number",
-          "options": [],
-          "is_required": false,
-          "help_text": null
-        },
-        {
-          "key": "heard_about_us",
-          "label": "How did you hear about us?",
-          "field_type": "single_select",
-          "options": [
-            {
-              "value": "linkedin",
-              "label": "LinkedIn"
-            },
-            {
-              "value": "referral",
-              "label": "Referral from a Voyara employee"
-            },
-            {
-              "value": "job_board",
-              "label": "Job board"
-            },
-            {
-              "value": "event",
-              "label": "Event or meetup"
-            },
-            {
-              "value": "other",
-              "label": "Other"
-            }
-          ],
-          "is_required": false,
-          "help_text": null
-        },
-        {
-          "key": "referrer_name",
-          "label": "If you were referred, who referred you?",
-          "field_type": "text",
-          "options": [],
-          "is_required": false,
-          "help_text": null
-        }
-      ]
-    },
-    {
-      "id": "4b8cf03d-65cd-5074-93ea-b5a3352ce5f0",
-      "slug": "product-designer-trip-builder",
-      "title": "Product Designer, Trip Builder",
-      "summary": "Design the experience travellers use to build and customise their dream trip, on web and mobile.",
-      "description_md": "## About the role\nOur trip builder is where a vague idea becomes a real holiday. You will\nown its experience end to end, from research with travellers to polished,\naccessible interfaces used by millions.\n\n## What you'll do\n- Run research with travellers and trip designers\n- Prototype, test and iterate quickly\n- Deliver high-quality UI in our design system\n- Partner closely with engineers through build and launch\n\n## What we're looking for\n- 3+ years of product design in consumer or marketplace products\n- A portfolio showing end-to-end work\n- Strong interaction design and visual craft",
-      "employment_type": "full_time",
-      "workplace_type": "remote",
       "experience_level": "mid",
       "published_at": "2026-11-25T04:30:00Z",
       "closes_at": null,
-      "salary_min": 1800000.0,
-      "salary_max": 2600000.0,
-      "salary_currency": "INR",
-      "salary_period": "year",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
       "department": {
-        "id": "55b94759-71c3-5545-a80c-190d717ee4a0",
-        "slug": "product-design",
-        "name": "Product & Design"
+        "id": "d967fd75-3775-500d-9e33-0d34b43eb12d",
+        "slug": "developers",
+        "name": "Developers"
       },
       "locations": [
         {
-          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
-          "slug": "bengaluru",
-          "name": "Bengaluru",
-          "city": "Bengaluru",
-          "region": "Karnataka",
+          "id": "80c974f6-9a8a-5190-9e02-d397afe84e9f",
+          "slug": "hyderabad",
+          "name": "Hyderabad",
+          "city": "Hyderabad",
+          "region": "Telangana",
           "country": "India",
           "is_remote": false
-        },
-        {
-          "id": "7ef5d7a8-278e-595a-a649-b0f635ea4c43",
-          "slug": "remote",
-          "name": "Remote (India)",
-          "city": null,
-          "region": null,
-          "country": "India",
-          "is_remote": true
-        }
-      ],
-      "standard_fields": {
-        "phone": "optional",
-        "location": "required",
-        "linkedin_url": "optional",
-        "portfolio_url": "hidden",
-        "resume": "required",
-        "cover_letter": "optional"
-      },
-      "questions": [
-        {
-          "key": "work_authorization",
-          "label": "Are you authorized to work in the country of this role?",
-          "field_type": "single_select",
-          "options": [
-            {
-              "value": "authorized",
-              "label": "Yes, no sponsorship needed"
-            },
-            {
-              "value": "needs_sponsorship",
-              "label": "I will need visa sponsorship"
-            },
-            {
-              "value": "unsure",
-              "label": "Not sure"
-            }
-          ],
-          "is_required": true,
-          "help_text": null
-        },
-        {
-          "key": "notice_period_days",
-          "label": "What is your notice period, in days?",
-          "field_type": "number",
-          "options": [],
-          "is_required": false,
-          "help_text": null
-        },
-        {
-          "key": "heard_about_us",
-          "label": "How did you hear about us?",
-          "field_type": "single_select",
-          "options": [
-            {
-              "value": "linkedin",
-              "label": "LinkedIn"
-            },
-            {
-              "value": "referral",
-              "label": "Referral from a Voyara employee"
-            },
-            {
-              "value": "job_board",
-              "label": "Job board"
-            },
-            {
-              "value": "event",
-              "label": "Event or meetup"
-            },
-            {
-              "value": "other",
-              "label": "Other"
-            }
-          ],
-          "is_required": false,
-          "help_text": null
-        },
-        {
-          "key": "referrer_name",
-          "label": "If you were referred, who referred you?",
-          "field_type": "text",
-          "options": [],
-          "is_required": false,
-          "help_text": null
-        }
-      ]
-    },
-    {
-      "id": "32d68ec0-8123-5437-b8df-fa5dd4ed4465",
-      "slug": "backend-engineer-itinerary-platform",
-      "title": "Backend Engineer, Itinerary Platform",
-      "summary": "Build the engine that assembles flights, stays, transfers and activities into millions of personalised itineraries, in real time.",
-      "description_md": "## About the role\nThe Itinerary Platform team owns the services that search, price and\nassemble trips: supplier integrations, our pricing engine and the APIs\nbehind the trip builder. You will design new capabilities and make the\nexisting ones faster and more reliable.\n\n## What you'll do\n- Build backend services in TypeScript and Python on Postgres and Kafka\n- Integrate flight, hotel and activity suppliers at scale\n- Improve search and pricing latency on critical traveller journeys\n- Own reliability for what you ship, including on-call\n\n## What we're looking for\n- 4+ years building production backend systems\n- Strong data modelling and SQL skills\n- Experience with third-party integrations and caching\n- Travel-tech experience is a bonus, not a requirement",
-      "employment_type": "full_time",
-      "workplace_type": "hybrid",
-      "experience_level": "senior",
-      "published_at": "2026-11-20T04:30:00Z",
-      "closes_at": null,
-      "salary_min": 2800000.0,
-      "salary_max": 4200000.0,
-      "salary_currency": "INR",
-      "salary_period": "year",
-      "department": {
-        "id": "ddb01e1a-25ae-5890-a65e-db7615d021dc",
-        "slug": "engineering",
-        "name": "Engineering"
-      },
-      "locations": [
-        {
-          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
-          "slug": "bengaluru",
-          "name": "Bengaluru",
-          "city": "Bengaluru",
-          "region": "Karnataka",
-          "country": "India",
-          "is_remote": false
-        },
-        {
-          "id": "7ef5d7a8-278e-595a-a649-b0f635ea4c43",
-          "slug": "remote",
-          "name": "Remote (India)",
-          "city": null,
-          "region": null,
-          "country": "India",
-          "is_remote": true
         }
       ],
       "standard_fields": {
@@ -1003,16 +588,16 @@
       "questions": [
         {
           "key": "work_authorization",
-          "label": "Are you authorized to work in the country of this role?",
+          "label": "Are you authorised to work in India?",
           "field_type": "single_select",
           "options": [
             {
               "value": "authorized",
-              "label": "Yes, no sponsorship needed"
+              "label": "Yes"
             },
             {
               "value": "needs_sponsorship",
-              "label": "I will need visa sponsorship"
+              "label": "I will need a work visa"
             },
             {
               "value": "unsure",
@@ -1065,7 +650,7 @@
         },
         {
           "key": "expected_salary",
-          "label": "What are your salary expectations (annual)?",
+          "label": "What is your expected annual CTC (INR)?",
           "field_type": "number",
           "options": [],
           "is_required": false,
@@ -1082,32 +667,32 @@
       ]
     },
     {
-      "id": "861887d6-d891-553c-9d25-2d265121a554",
-      "slug": "visa-operations-executive",
-      "title": "Visa Operations Executive",
-      "summary": "Guide travellers through visa applications for 40+ countries, accurately and on time.",
-      "description_md": "## About the role\nYou will help travellers get the right visa, the first time: checking\ndocuments, preparing applications and tracking them through to approval.\n\n## What you'll do\n- Advise travellers on visa requirements and timelines\n- Review documents and prepare applications for Schengen, UK, US and more\n- Coordinate with embassies, VFS and partner agents\n- Keep our visa knowledge base current\n\n## What we're looking for\n- 2+ years of visa processing experience\n- Strong attention to detail and organisation\n- Clear, reassuring communication",
+      "id": "2c8fd335-a0d4-5ded-bd55-c8ecf3aed4c4",
+      "slug": "sales-manager-corporate-travel",
+      "title": "Sales Manager, Corporate Travel",
+      "summary": "Win and grow India's fastest-moving companies.",
+      "description_md": "## About the role\nYou will bring companies onto Tripigo for their team travel, offsites and\nincentive trips, and grow those accounts year after year.\n\n## What we're looking for\n- 5+ years in B2B sales, ideally corporate travel or SaaS\n- A strong network across Mumbai's mid-size and large companies",
       "employment_type": "full_time",
-      "workplace_type": "onsite",
-      "experience_level": "mid",
-      "published_at": "2026-11-18T04:30:00Z",
+      "workplace_type": "hybrid",
+      "experience_level": "senior",
+      "published_at": "2026-11-20T04:30:00Z",
       "closes_at": null,
       "salary_min": null,
       "salary_max": null,
       "salary_currency": null,
       "salary_period": null,
       "department": {
-        "id": "90d73453-ffe9-559e-8c08-98d3224ca1e2",
-        "slug": "operations",
-        "name": "Travel Operations"
+        "id": "1a025d68-e4db-5879-b883-a235c31f3b79",
+        "slug": "sales",
+        "name": "Sales"
       },
       "locations": [
         {
-          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
-          "slug": "bengaluru",
-          "name": "Bengaluru",
-          "city": "Bengaluru",
-          "region": "Karnataka",
+          "id": "dbf9696e-d59f-5eef-ba8f-a7965bff69b1",
+          "slug": "mumbai",
+          "name": "Mumbai",
+          "city": "Mumbai",
+          "region": "Maharashtra",
           "country": "India",
           "is_remote": false
         }
@@ -1123,16 +708,16 @@
       "questions": [
         {
           "key": "work_authorization",
-          "label": "Are you authorized to work in the country of this role?",
+          "label": "Are you authorised to work in India?",
           "field_type": "single_select",
           "options": [
             {
               "value": "authorized",
-              "label": "Yes, no sponsorship needed"
+              "label": "Yes"
             },
             {
               "value": "needs_sponsorship",
-              "label": "I will need visa sponsorship"
+              "label": "I will need a work visa"
             },
             {
               "value": "unsure",
@@ -1161,11 +746,15 @@
             },
             {
               "value": "referral",
-              "label": "Referral from a Voyara employee"
+              "label": "Referral from a Tripigo employee"
             },
             {
               "value": "job_board",
               "label": "Job board"
+            },
+            {
+              "value": "naukri",
+              "label": "Naukri"
             },
             {
               "value": "event",
@@ -1190,32 +779,32 @@
       ]
     },
     {
-      "id": "39aabc76-583c-51cd-ae2c-eb57220b0b1c",
-      "slug": "travel-design-intern-2027",
-      "title": "Travel Design Intern (Summer 2027)",
-      "summary": "A paid, 10-week internship learning to design real trips for real travellers, with a mentor and a shot at a full-time offer.",
-      "description_md": "## About the programme\nInterns join the trip design team for 10 weeks, learn our destinations and\ntools, and design itineraries for real travellers with a mentor's support.\n\n## What we're looking for\n- Graduating in 2027 or 2028, any discipline\n- Curious about the world and great with people\n- Clear communication and a love of planning",
-      "employment_type": "internship",
-      "workplace_type": "onsite",
-      "experience_level": "entry",
-      "published_at": "2026-11-01T04:30:00Z",
-      "closes_at": "2027-02-28T18:29:00Z",
+      "id": "a5896ee0-e53c-5e4b-a44a-67d7fdce988e",
+      "slug": "product-manager-trip-planner",
+      "title": "Product Manager, Trip Planner",
+      "summary": "Shape how a million travellers plan their trips.",
+      "description_md": "## About the role\nYou will own the Trip Planner: the place where a traveller turns an idea\ninto a day-by-day plan. You will work with engineering, design, catalog\nand sales to decide what we build next and why.\n\n## What you'll do\n- Talk to travellers every week and turn what you learn into a roadmap\n- Write clear specs and make trade-offs with engineering and design\n- Measure what ships and decide what to double down on\n\n## What we're looking for\n- 4+ years in product management, ideally consumer or marketplace\n- Comfortable with data: you can write a query or read a dashboard\n- A love of travel helps",
+      "employment_type": "full_time",
+      "workplace_type": "hybrid",
+      "experience_level": "senior",
+      "published_at": "2026-11-18T04:30:00Z",
+      "closes_at": null,
       "salary_min": null,
       "salary_max": null,
       "salary_currency": null,
       "salary_period": null,
       "department": {
-        "id": "42163f6c-a62f-5be9-87bc-1322ab4609dc",
-        "slug": "trip-design",
-        "name": "Trip Design & Sales"
+        "id": "d01bfa20-91b1-5dac-a2ef-a0e70fcec90b",
+        "slug": "product-management",
+        "name": "Product Management"
       },
       "locations": [
         {
-          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
-          "slug": "bengaluru",
-          "name": "Bengaluru",
-          "city": "Bengaluru",
-          "region": "Karnataka",
+          "id": "2b11bf43-09f7-50a0-86cf-f67da2b07dad",
+          "slug": "chennai",
+          "name": "Chennai HQ",
+          "city": "Chennai",
+          "region": "Tamil Nadu",
           "country": "India",
           "is_remote": false
         }
@@ -1231,16 +820,16 @@
       "questions": [
         {
           "key": "work_authorization",
-          "label": "Are you authorized to work in the country of this role?",
+          "label": "Are you authorised to work in India?",
           "field_type": "single_select",
           "options": [
             {
               "value": "authorized",
-              "label": "Yes, no sponsorship needed"
+              "label": "Yes"
             },
             {
               "value": "needs_sponsorship",
-              "label": "I will need visa sponsorship"
+              "label": "I will need a work visa"
             },
             {
               "value": "unsure",
@@ -1269,11 +858,15 @@
             },
             {
               "value": "referral",
-              "label": "Referral from a Voyara employee"
+              "label": "Referral from a Tripigo employee"
             },
             {
               "value": "job_board",
               "label": "Job board"
+            },
+            {
+              "value": "naukri",
+              "label": "Naukri"
             },
             {
               "value": "event",
@@ -1294,6 +887,574 @@
           "options": [],
           "is_required": false,
           "help_text": null
+        }
+      ]
+    },
+    {
+      "id": "a3d20f71-31a3-55fb-97fa-df19014c57a8",
+      "slug": "performance-marketing-lead",
+      "title": "Performance Marketing Lead",
+      "summary": "Turn wanderlust into bookings across every channel.",
+      "description_md": "## About the role\nYou will own paid acquisition across search, social and affiliates, with\na clear budget and a clear target for profitable bookings.\n\n## What we're looking for\n- 6+ years in performance marketing, ideally travel or e-commerce\n- Hands-on with ad platforms, attribution and experimentation",
+      "employment_type": "full_time",
+      "workplace_type": "hybrid",
+      "experience_level": "lead",
+      "published_at": "2026-11-15T04:30:00Z",
+      "closes_at": null,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "department": {
+        "id": "a107bf80-23cc-5a6d-9996-62cad03f513e",
+        "slug": "marketing",
+        "name": "Marketing"
+      },
+      "locations": [
+        {
+          "id": "62757879-2bda-5921-95f1-7929069872ee",
+          "slug": "pune",
+          "name": "Pune",
+          "city": "Pune",
+          "region": "Maharashtra",
+          "country": "India",
+          "is_remote": false
+        }
+      ],
+      "standard_fields": {
+        "phone": "optional",
+        "location": "required",
+        "linkedin_url": "optional",
+        "portfolio_url": "hidden",
+        "resume": "required",
+        "cover_letter": "optional"
+      },
+      "questions": [
+        {
+          "key": "work_authorization",
+          "label": "Are you authorised to work in India?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "authorized",
+              "label": "Yes"
+            },
+            {
+              "value": "needs_sponsorship",
+              "label": "I will need a work visa"
+            },
+            {
+              "value": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "is_required": true,
+          "help_text": null
+        },
+        {
+          "key": "notice_period_days",
+          "label": "What is your notice period, in days?",
+          "field_type": "number",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "heard_about_us",
+          "label": "How did you hear about us?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "linkedin",
+              "label": "LinkedIn"
+            },
+            {
+              "value": "referral",
+              "label": "Referral from a Tripigo employee"
+            },
+            {
+              "value": "job_board",
+              "label": "Job board"
+            },
+            {
+              "value": "naukri",
+              "label": "Naukri"
+            },
+            {
+              "value": "event",
+              "label": "Event or meetup"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "referrer_name",
+          "label": "If you were referred, who referred you?",
+          "field_type": "text",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        }
+      ]
+    },
+    {
+      "id": "6fa9de17-b1d7-5537-9247-0ce78102c470",
+      "slug": "catalog-specialist-hotels",
+      "title": "Catalog Specialist, Hotels",
+      "summary": "Make 40,000 properties bookable and beautiful.",
+      "description_md": "## About the role\nYou will keep our hotel catalog accurate and appealing: room types,\nphotos, amenities, policies and rates, so travellers book with confidence.\n\n## What we're looking for\n- 2+ years in hotel content, OTA catalog or travel operations\n- An eye for detail and comfort with spreadsheets",
+      "employment_type": "full_time",
+      "workplace_type": "onsite",
+      "experience_level": "mid",
+      "published_at": "2026-11-12T04:30:00Z",
+      "closes_at": null,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "department": {
+        "id": "ae9206dc-969c-58a4-ae94-e9b80aa00912",
+        "slug": "catalog",
+        "name": "Catalog"
+      },
+      "locations": [
+        {
+          "id": "2b11bf43-09f7-50a0-86cf-f67da2b07dad",
+          "slug": "chennai",
+          "name": "Chennai HQ",
+          "city": "Chennai",
+          "region": "Tamil Nadu",
+          "country": "India",
+          "is_remote": false
+        }
+      ],
+      "standard_fields": {
+        "phone": "optional",
+        "location": "required",
+        "linkedin_url": "optional",
+        "portfolio_url": "hidden",
+        "resume": "required",
+        "cover_letter": "optional"
+      },
+      "questions": [
+        {
+          "key": "work_authorization",
+          "label": "Are you authorised to work in India?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "authorized",
+              "label": "Yes"
+            },
+            {
+              "value": "needs_sponsorship",
+              "label": "I will need a work visa"
+            },
+            {
+              "value": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "is_required": true,
+          "help_text": null
+        },
+        {
+          "key": "notice_period_days",
+          "label": "What is your notice period, in days?",
+          "field_type": "number",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "heard_about_us",
+          "label": "How did you hear about us?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "linkedin",
+              "label": "LinkedIn"
+            },
+            {
+              "value": "referral",
+              "label": "Referral from a Tripigo employee"
+            },
+            {
+              "value": "job_board",
+              "label": "Job board"
+            },
+            {
+              "value": "naukri",
+              "label": "Naukri"
+            },
+            {
+              "value": "event",
+              "label": "Event or meetup"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "referrer_name",
+          "label": "If you were referred, who referred you?",
+          "field_type": "text",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        }
+      ]
+    },
+    {
+      "id": "3f70acab-5ea4-502b-b952-483623e2449a",
+      "slug": "senior-travel-consultant-europe",
+      "title": "Senior Travel Consultant, Europe",
+      "summary": "Design itineraries for honeymooners and families.",
+      "description_md": "## About the role\nYou will own the conversation with travellers planning Europe: understand\nwhat they want, design an itinerary that fits, and guide them to booking.\n\n## What we're looking for\n- 3+ years in international leisure travel sales or consulting\n- Deep knowledge of at least three European countries",
+      "employment_type": "full_time",
+      "workplace_type": "hybrid",
+      "experience_level": "senior",
+      "published_at": "2026-11-10T04:30:00Z",
+      "closes_at": null,
+      "salary_min": 600000.0,
+      "salary_max": 900000.0,
+      "salary_currency": "INR",
+      "salary_period": "year",
+      "department": {
+        "id": "3ec92cb7-bd55-54af-bee7-aa1f5db20e37",
+        "slug": "travel-design",
+        "name": "Travel Design"
+      },
+      "locations": [
+        {
+          "id": "2b11bf43-09f7-50a0-86cf-f67da2b07dad",
+          "slug": "chennai",
+          "name": "Chennai HQ",
+          "city": "Chennai",
+          "region": "Tamil Nadu",
+          "country": "India",
+          "is_remote": false
+        }
+      ],
+      "standard_fields": {
+        "phone": "optional",
+        "location": "required",
+        "linkedin_url": "optional",
+        "portfolio_url": "hidden",
+        "resume": "required",
+        "cover_letter": "optional"
+      },
+      "questions": [
+        {
+          "key": "work_authorization",
+          "label": "Are you authorised to work in India?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "authorized",
+              "label": "Yes"
+            },
+            {
+              "value": "needs_sponsorship",
+              "label": "I will need a work visa"
+            },
+            {
+              "value": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "is_required": true,
+          "help_text": null
+        },
+        {
+          "key": "notice_period_days",
+          "label": "What is your notice period, in days?",
+          "field_type": "number",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "heard_about_us",
+          "label": "How did you hear about us?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "linkedin",
+              "label": "LinkedIn"
+            },
+            {
+              "value": "referral",
+              "label": "Referral from a Tripigo employee"
+            },
+            {
+              "value": "job_board",
+              "label": "Job board"
+            },
+            {
+              "value": "naukri",
+              "label": "Naukri"
+            },
+            {
+              "value": "event",
+              "label": "Event or meetup"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "referrer_name",
+          "label": "If you were referred, who referred you?",
+          "field_type": "text",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        }
+      ]
+    },
+    {
+      "id": "9f0b3419-05ff-5134-9615-274d458e52a5",
+      "slug": "chief-of-staff-founder",
+      "title": "Chief of Staff to the Founder",
+      "summary": "Run the founder's office and our biggest bets.",
+      "description_md": "## About the role\nYou will work directly with the founder: running the operating cadence,\nleading special projects and making sure the company's biggest bets move.\n\n## What we're looking for\n- 5+ years in consulting, strategy or a founder's office\n- Clear writing and the judgement to work across every team",
+      "employment_type": "full_time",
+      "workplace_type": "onsite",
+      "experience_level": "senior",
+      "published_at": "2026-11-04T04:30:00Z",
+      "closes_at": null,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "department": {
+        "id": "04c5a0e8-a3bf-58b6-9f78-f306b08ab40e",
+        "slug": "founders-office",
+        "name": "Founder's Office"
+      },
+      "locations": [
+        {
+          "id": "2b11bf43-09f7-50a0-86cf-f67da2b07dad",
+          "slug": "chennai",
+          "name": "Chennai HQ",
+          "city": "Chennai",
+          "region": "Tamil Nadu",
+          "country": "India",
+          "is_remote": false
+        }
+      ],
+      "standard_fields": {
+        "phone": "optional",
+        "location": "required",
+        "linkedin_url": "optional",
+        "portfolio_url": "hidden",
+        "resume": "required",
+        "cover_letter": "optional"
+      },
+      "questions": [
+        {
+          "key": "work_authorization",
+          "label": "Are you authorised to work in India?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "authorized",
+              "label": "Yes"
+            },
+            {
+              "value": "needs_sponsorship",
+              "label": "I will need a work visa"
+            },
+            {
+              "value": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "is_required": true,
+          "help_text": null
+        },
+        {
+          "key": "notice_period_days",
+          "label": "What is your notice period, in days?",
+          "field_type": "number",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "heard_about_us",
+          "label": "How did you hear about us?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "linkedin",
+              "label": "LinkedIn"
+            },
+            {
+              "value": "referral",
+              "label": "Referral from a Tripigo employee"
+            },
+            {
+              "value": "job_board",
+              "label": "Job board"
+            },
+            {
+              "value": "naukri",
+              "label": "Naukri"
+            },
+            {
+              "value": "event",
+              "label": "Event or meetup"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "referrer_name",
+          "label": "If you were referred, who referred you?",
+          "field_type": "text",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        }
+      ]
+    },
+    {
+      "id": "1fb2fb76-5314-5192-89f2-6373b3ec082e",
+      "slug": "senior-backend-engineer-itinerary-platform",
+      "title": "Senior Backend Engineer, Itinerary Platform",
+      "summary": "Build the engine behind every personalised plan.",
+      "description_md": "## About the role\nThe Itinerary Platform searches, prices and assembles trips from flights,\nstays, transfers and activities. You will design and run the services\nbehind it.\n\n## What you'll do\n- Build reliable APIs for search, pricing and booking\n- Improve performance and cost across our data stores\n- Mentor engineers and review designs\n\n## What we're looking for\n- 5+ years building backend systems in production\n- Strong with SQL and at least one of TypeScript, Python, Go or Kotlin",
+      "employment_type": "full_time",
+      "workplace_type": "hybrid",
+      "experience_level": "senior",
+      "published_at": "2026-11-01T04:30:00Z",
+      "closes_at": null,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "department": {
+        "id": "ddb01e1a-25ae-5890-a65e-db7615d021dc",
+        "slug": "engineering",
+        "name": "Engineering"
+      },
+      "locations": [
+        {
+          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
+          "slug": "bengaluru",
+          "name": "Bengaluru",
+          "city": "Bengaluru",
+          "region": "Karnataka",
+          "country": "India",
+          "is_remote": false
+        }
+      ],
+      "standard_fields": {
+        "phone": "optional",
+        "location": "required",
+        "linkedin_url": "optional",
+        "portfolio_url": "optional",
+        "resume": "required",
+        "cover_letter": "hidden"
+      },
+      "questions": [
+        {
+          "key": "work_authorization",
+          "label": "Are you authorised to work in India?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "authorized",
+              "label": "Yes"
+            },
+            {
+              "value": "needs_sponsorship",
+              "label": "I will need a work visa"
+            },
+            {
+              "value": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "is_required": true,
+          "help_text": null
+        },
+        {
+          "key": "github_url",
+          "label": "GitHub or code sample link",
+          "field_type": "url",
+          "options": [],
+          "is_required": false,
+          "help_text": "Optional, but helpful. Public repos or a gist are both fine."
+        },
+        {
+          "key": "languages",
+          "label": "Which languages have you used in production?",
+          "field_type": "multi_select",
+          "options": [
+            {
+              "value": "typescript",
+              "label": "TypeScript"
+            },
+            {
+              "value": "python",
+              "label": "Python"
+            },
+            {
+              "value": "go",
+              "label": "Go"
+            },
+            {
+              "value": "kotlin",
+              "label": "Kotlin / Java"
+            },
+            {
+              "value": "sql",
+              "label": "SQL"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "expected_salary",
+          "label": "What is your expected annual CTC (INR)?",
+          "field_type": "number",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "proudest_work",
+          "label": "Tell us about a piece of work you are proud of.",
+          "field_type": "long_text",
+          "options": [],
+          "is_required": true,
+          "help_text": "A few paragraphs is perfect. Links welcome."
         }
       ]
     }

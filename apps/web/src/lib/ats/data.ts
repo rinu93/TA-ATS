@@ -11,9 +11,12 @@ import type {
   JobRow,
   JobStatus,
   JobSummary,
+  Kickoff,
   Option,
   Pipeline,
   RejectionReason,
+  RequisitionTat,
+  Signoff,
   Stage,
   StaffMember,
 } from "./types";
@@ -38,7 +41,7 @@ function one(value: unknown): Row | null {
   return (value as Row | null | undefined) ?? null;
 }
 
-const STAGE_COLUMNS = "id, pipeline_id, slug, name, category, position, color, sla_days";
+const STAGE_COLUMNS = "id, pipeline_id, slug, name, category, position, color, sla_days, interview_mode";
 
 // ---------------------------------------------------------------------------
 // Dashboard
@@ -285,6 +288,7 @@ export async function getBoard(jobId: string): Promise<Board | null> {
       .from("applications")
       .select(
         `id, candidate_id, status, source, applied_at, stage_entered_at, current_stage_id,
+         interview_mode, offer_step,
          candidate:candidates(first_name, last_name, email, location_text),
          reason:rejection_reasons(label),
          application_notes(count)`,
@@ -313,6 +317,8 @@ export async function getBoard(jobId: string): Promise<Board | null> {
         stage_entered_at: a.stage_entered_at as string,
         rejection_reason: (one(a.reason as Row | null)?.label as string) ?? null,
         notes: (one(a.application_notes as Row[] | null)?.count as number) ?? 0,
+        interview_mode: (a.interview_mode as BoardCard["interview_mode"]) ?? null,
+        offer_step: (a.offer_step as BoardCard["offer_step"]) ?? null,
       };
     }),
   };
@@ -523,4 +529,104 @@ export async function getSettings(): Promise<Settings> {
     staff: check(staff, "staff") as StaffMember[],
     stageUsage,
   };
+}
+
+// ---------------------------------------------------------------------------
+// Requisitions: Expected TAT, kick-off and hiring sign-off
+// ---------------------------------------------------------------------------
+export async function listRequisitions(): Promise<RequisitionTat[]> {
+  await getStaff();
+  const supabase = await db();
+  const [reqs, departments, people] = await Promise.all([
+    supabase.from("requisition_tat").select("*").order("opened_at", { ascending: true }),
+    supabase.from("departments").select("id, name"),
+    supabase.from("profiles").select("id, full_name"),
+  ]);
+  const deptName = new Map(
+    (check(departments, "departments") as Row[]).map((d) => [d.id as string, d.name as string]),
+  );
+  const personName = new Map(
+    (check(people, "staff") as Row[]).map((p) => [p.id as string, p.full_name as string]),
+  );
+  return (check(reqs, "requisitions") as Row[]).map((r) => ({
+    ...(r as unknown as RequisitionTat),
+    department: deptName.get(r.department_id as string) ?? null,
+    hiring_manager: personName.get(r.hiring_manager_id as string) ?? null,
+    recruiter: personName.get(r.recruiter_id as string) ?? null,
+  }));
+}
+
+export interface KickoffPage {
+  job: {
+    id: string;
+    title: string;
+    requisition_code: string | null;
+    status: JobStatus;
+    opened_at: string;
+    expected_tat_days: number | null;
+    target_close_date: string | null;
+    hiring_manager_id: string | null;
+  };
+  kickoff: Kickoff | null;
+  signoffs: Signoff[];
+  staff: (Option & { role: string })[];
+}
+
+export async function getKickoff(jobId: string): Promise<KickoffPage | null> {
+  await getStaff();
+  const supabase = await db();
+  const job = check(
+    await supabase
+      .from("jobs")
+      .select("id, title, requisition_code, status, opened_at, expected_tat_days, target_close_date, hiring_manager_id")
+      .eq("id", jobId)
+      .maybeSingle(),
+    "job",
+  ) as KickoffPage["job"] | null;
+  if (!job) return null;
+  const [kickoff, signoffs, staff] = await Promise.all([
+    supabase.from("requisition_kickoffs").select("*").eq("job_id", jobId).maybeSingle(),
+    supabase
+      .from("requisition_signoffs")
+      .select("*, approver:profiles!approver_id(full_name)")
+      .eq("job_id", jobId)
+      .order("position")
+      .order("created_at"),
+    supabase.from("profiles").select("id, name:full_name, role").eq("is_active", true).order("full_name"),
+  ]);
+  return {
+    job,
+    kickoff: check(kickoff, "kick-off") as Kickoff | null,
+    signoffs: (check(signoffs, "sign-offs") as Row[]).map((s) => ({
+      ...(s as unknown as Signoff),
+      approver: (one(s.approver as Row | null)?.full_name as string) ?? null,
+    })),
+    staff: check(staff, "staff") as KickoffPage["staff"],
+  };
+}
+
+/** Sign-offs waiting on the signed-in person. */
+export async function myPendingSignoffs(): Promise<
+  { id: string; label: string; job_id: string; job: string; requisition_code: string | null }[]
+> {
+  const staff = await getStaff();
+  const supabase = await db();
+  const rows = check(
+    await supabase
+      .from("requisition_signoffs")
+      .select("id, label, job_id, job:jobs(title, requisition_code)")
+      .eq("approver_id", staff.id)
+      .eq("status", "pending"),
+    "sign-offs",
+  ) as Row[];
+  return rows.map((r) => {
+    const job = one(r.job as Row | null);
+    return {
+      id: r.id as string,
+      label: r.label as string,
+      job_id: r.job_id as string,
+      job: (job?.title as string) ?? "",
+      requisition_code: (job?.requisition_code as string) ?? null,
+    };
+  });
 }

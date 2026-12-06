@@ -48,6 +48,9 @@ export interface JobInput {
   show_salary: boolean;
   headcount: number;
   closes_at: string | null;
+  /** Requisition open date (YYYY-MM-DD). Omitted: the database uses today. */
+  opened_at?: string;
+  expected_tat_days: number | null;
   pipeline_id: string | null;
   application_form_id: string | null;
   hiring_manager_id: string | null;
@@ -189,6 +192,30 @@ export function parseJobForm(
     }
   }
 
+  let opened_at: string | undefined;
+  const openedRaw = text(form, "opened_at");
+  if (openedRaw) {
+    const d = new Date(`${openedRaw}T00:00:00Z`);
+    if (Number.isNaN(d.getTime()) || !/^\d{4}-\d{2}-\d{2}$/.test(openedRaw)) {
+      errors.opened_at = "Enter a valid date";
+    } else if (d.getTime() > now.getTime() + 366 * 86_400_000) {
+      errors.opened_at = "The open date can't be more than a year ahead";
+    } else {
+      opened_at = openedRaw;
+    }
+  }
+
+  let expected_tat_days: number | null = null;
+  const tatRaw = text(form, "expected_tat_days");
+  if (tatRaw) {
+    const tat = Number(tatRaw);
+    if (!Number.isInteger(tat) || tat < 1 || tat > 365) {
+      errors.expected_tat_days = "Enter a whole number of days from 1 to 365";
+    } else {
+      expected_tat_days = tat;
+    }
+  }
+
   const value: JobInput = {
     title,
     slug,
@@ -207,6 +234,8 @@ export function parseJobForm(
     show_salary,
     headcount,
     closes_at,
+    ...(opened_at ? { opened_at } : {}),
+    expected_tat_days,
     pipeline_id: id(form, "pipeline_id", errors, "pipeline_id"),
     application_form_id: id(form, "application_form_id", errors, "application_form_id"),
     hiring_manager_id: id(form, "hiring_manager_id", errors, "hiring_manager_id"),

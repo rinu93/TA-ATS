@@ -212,6 +212,12 @@ export function JobForm({
             {staffOptions(options.staff)}
           </Select>
         </Field>
+        <Field label="Req open date" name="opened_at" error={e.opened_at} optional hint="Expected TAT is counted from this day. Defaults to today">
+          <input id="opened_at" name="opened_at" type="date" defaultValue={initial.opened_at?.slice(0, 10) ?? ""} className={inputClass} />
+        </Field>
+        <Field label="Expected TAT (days)" name="expected_tat_days" error={e.expected_tat_days} optional hint="Agreed at the kick-off: days from open date to offer accepted">
+          <input id="expected_tat_days" name="expected_tat_days" type="number" min={1} max={365} defaultValue={initial.expected_tat_days ?? ""} className={inputClass} />
+        </Field>
         <Field label="Closing date" name="closes_at" error={e.closes_at} optional hint="Hidden from the careers site after this day">
           <input id="closes_at" name="closes_at" type="date" defaultValue={initial.closes_at?.slice(0, 10) ?? ""} className={inputClass} />
         </Field>

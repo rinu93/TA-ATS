@@ -137,6 +137,7 @@ def pipeline_rows(c: ContentBundle) -> tuple[list[dict[str, Any]], list[dict[str
                     "position": _pos(i),
                     "color": s.color,
                     "sla_days": s.sla_days,
+                    "interview_mode": s.interview_mode,
                 }
             )
     return pipelines, stages
@@ -241,6 +242,8 @@ def job_rows(c: ContentBundle) -> tuple[list[dict[str, Any]], list[dict[str, Any
                     else None
                 ),
                 "custom_fields": j.custom_fields,
+                "opened_at": j.opened_at,
+                "expected_tat_days": j.expected_tat_days,
             }
         )
         links.extend(
@@ -372,6 +375,8 @@ def sql_literal(value: Any, column: str = "") -> str:
         return f"'{value}'"
     if isinstance(value, dt.datetime):
         return f"'{_jsonable(value)}'"
+    if isinstance(value, dt.date):
+        return f"'{value.isoformat()}'"
     if isinstance(value, str):
         return "'" + value.replace("'", "''") + "'"
     raise TypeError(f"cannot render {type(value).__name__} as SQL")

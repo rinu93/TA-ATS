@@ -12,7 +12,7 @@ from typing import Any
 
 import psycopg
 
-ROLES = ("admin", "recruiter", "hiring_manager", "interviewer")
+ROLES = ("admin", "recruiter", "hiring_manager", "interviewer", "sourcer", "scheduler")
 
 
 class AdminError(Exception):

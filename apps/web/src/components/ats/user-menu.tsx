@@ -1,4 +1,5 @@
-import { LogOut } from "lucide-react";
+import { LogOut, Palette } from "lucide-react";
+import Link from "next/link";
 
 import { signOut } from "@/lib/ats/actions";
 import { getStaff } from "@/lib/ats/auth";
@@ -15,7 +16,15 @@ export async function UserMenu() {
         <p className="truncate text-sm font-medium">{staff.full_name}</p>
         <p className="truncate text-xs text-muted">{ROLE_LABELS[staff.role]}</p>
       </div>
-      <form action={signOut} className="ml-auto">
+      <Link
+        href="/ats/appearance"
+        className="ml-auto rounded-lg p-2 text-muted hover:bg-raised hover:text-ink"
+        title="Theme"
+      >
+        <Palette aria-hidden className="size-4" />
+        <span className="sr-only">Choose your theme</span>
+      </Link>
+      <form action={signOut}>
         <button type="submit" className="rounded-lg p-2 text-muted hover:bg-raised hover:text-ink" title="Sign out">
           <LogOut aria-hidden className="size-4" />
           <span className="sr-only">Sign out</span>

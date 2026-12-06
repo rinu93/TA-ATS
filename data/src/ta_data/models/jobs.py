@@ -55,6 +55,9 @@ class Job(StrictModel):
     published_at: dt.datetime | None = None
     closes_at: dt.datetime | None = None
     pipeline: Slug | None = None
+    # Requisition: the day it opened and the agreed Expected TAT (days to close).
+    opened_at: dt.date | None = None
+    expected_tat_days: int | None = Field(default=None, gt=0, le=365)
     application_form: Slug | None = None
     custom_fields: dict[str, Any] = Field(default_factory=dict)
 

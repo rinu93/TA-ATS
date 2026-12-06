@@ -1,123 +1,107 @@
 # Careers site content. Edit, then run `uv run ta-data build` (from /data).
 #
-# Voyara is a FICTIONAL placeholder travel company used to demo the template for
-# travel / personalised-trip businesses. Replace everything here with the real
-# customer's name, copy, logo and imagery.
+# Tripigo content. Numbers in `stats`, the about text and the testimonials are
+# starting copy: check them against real figures before launch.
 
 company:
-  name: Voyara
-  legal_name: Voyara Journeys Pvt. Ltd.
-  tagline: Help millions of travellers take the trip they've always dreamed of.
+  name: Tripigo
+  legal_name: Tripigo
+  tagline: Make every trip easier to plan, and every traveller feel looked after.
   mission: >-
-    Every traveller is different, so every trip should be too. We design
+    Every traveller is different, so every trip should be too. We plan
     personalised holidays that feel made-to-measure, from the first idea to the
     flight home.
   website_url: https://example.com
   logo_url: /brand/logo.svg
+  hero_image_url: /photos/hero.webp
   about_md: |
-    Voyara designs personalised international holidays for travellers who want
-    more than a packaged tour. Our trip designers, destination experts and
-    engineers work together to turn "we'd love to see Iceland someday" into a
-    day-by-day itinerary, with flights, stays, transfers, activities and visas
-    handled in one place.
+    Tripigo is the easiest way to plan a trip. Every month our teams design
+    thousands of personalised journeys, from beach escapes to Himalayan treks,
+    with flights, stays, transfers and activities handled in one place.
 
-    Since our first trip in 2016 we have planned more than 250,000 holidays to
-    90+ countries. Our in-house platform lets travellers build and tweak an
-    itinerary in minutes, and our people make sure every trip feels personal,
-    from the first chat to a 2 a.m. call when a ferry gets cancelled.
-
-    We are a young, fast-moving team across India, the Middle East and Southeast
-    Asia, and we are hiring people who love travel as much as we do.
+    Product managers, engineers, developers, catalog specialists, sales,
+    marketing, finance and the founder's office all work on one thing: making
+    trips easier to plan. Our corporate office is in Chennai, with teams in
+    Bengaluru, Hyderabad, Mumbai and Pune.
   brand:
     mode: dark
     primary: "#ff8a3d"          # sunset orange
     primary_foreground: "#1a0d03"
-    accent: "#38bdf8"           # sky blue
-    background: "#0a1020"       # night sky
-    surface: "#121b2f"
-    text: "#eef2f8"
-    muted: "#a6b2c6"
-    border: "#243150"
+    accent: "#4fd1c5"           # sea teal
+    background: "#0b1c24"       # night sea
+    surface: "#10262f"
+    text: "#eef6f5"
+    muted: "#a3babd"
+    border: "#23404a"
     heading_font: serif
     hero_style: journey
   stats:
-    - { label: Trips designed, value: "250K+" }
-    - { label: Countries covered, value: "90+" }
-    - { label: Travel experts, value: "600+" }
+    - { label: Trips planned, value: "1.2M+" }
     - { label: Traveller rating, value: "4.8★" }
+    - { label: Teams hiring, value: "10" }
+    - { label: Hubs in India, value: "5" }
   social_links:
     - { network: linkedin, url: "https://www.linkedin.com/" }
     - { network: instagram, url: "https://www.instagram.com/" }
-    - { network: youtube, url: "https://www.youtube.com/" }
   site_config:
-    sections: [about, highlights, culture, process, perks, testimonials, locations, jobs]
-    hero_cta_label: Find your role
+    sections: [about, highlights, process, culture, perks, testimonials, locations, jobs]
+    hero_cta_label: See open roles
     jobs_heading: Open roles
-    culture_heading: How we travel together
-    locations_heading: Our basecamps
-    process_heading: Your journey to Voyara
+    culture_heading: How we work
+    locations_heading: Where we work
+    process_heading: Six stops to your first day
     privacy_notice_url: /privacy
     seo_description: >-
-      Join Voyara and help travellers take personalised trips around the world.
-      Explore open roles in trip design, engineering, product, marketing and
-      customer experience.
+      Join Tripigo and help travellers plan personalised trips. Open roles in
+      product, engineering, catalog, sales, marketing, finance and the founder's
+      office, across Chennai, Bengaluru, Hyderabad, Mumbai and Pune.
     equal_opportunity_statement: >-
-      Voyara is an equal opportunity employer. We welcome people of every
+      Tripigo is an equal opportunity employer. We welcome people of every
       background, identity and ability, and we do not discriminate on the basis
-      of race, religion, gender, sexual orientation, age, disability or any other
-      protected characteristic. Need an adjustment during the process? Just ask.
+      of race, religion, caste, gender, sexual orientation, age, disability or
+      any other protected characteristic. Need an adjustment during the process?
+      Just ask.
 
   highlights:
-    eyebrow: Where we send travellers
-    heading: Trips our teams design every day
+    eyebrow: Where our work takes you
+    heading: Trips our teams plan every day
     intro: >-
-      From first-time Europe itineraries to once-in-a-lifetime honeymoons, our
-      people know these places inside out.
+      From weekend getaways to once-in-a-lifetime honeymoons, our people know
+      these trips inside out.
     items:
-      - title: Switzerland
-        subtitle: "Scenic trains, alpine villages and glacier lakes"
-        tag: "Europe"
-      - title: Bali
-        subtitle: "Rice terraces, temples and slow beach days"
-        tag: "Southeast Asia"
-      - title: Iceland
-        subtitle: "Northern lights, waterfalls and road trips"
-        tag: "Nordics"
-      - title: Japan
-        subtitle: "Neon cities, onsens and cherry blossoms"
-        tag: "East Asia"
-      - title: Maldives
-        subtitle: "Overwater villas built for honeymoons"
-        tag: "Indian Ocean"
-      - title: Turkey
-        subtitle: "Bazaars, balloons over Cappadocia and coastlines"
-        tag: "Europe & Asia"
+      - { title: Beach escapes, subtitle: "Maldives, Bali and the Andamans", tag: "Most booked", image_url: /photos/beach.webp }
+      - { title: Mountain trails, subtitle: "Himachal, Ladakh and the Swiss Alps", tag: "Treks", image_url: /photos/mountains.webp }
+      - { title: Hotels and stays, subtitle: "40,000 properties, done right", tag: "Catalog", image_url: /photos/stays.webp }
+      - { title: City breaks, subtitle: "Dubai, Singapore and Tokyo", tag: "Short trips", image_url: /photos/city.webp }
+      - { title: Slow travel, subtitle: "Kerala backwaters and houseboats", tag: "India", image_url: /photos/backwaters.webp }
+      - { title: Bucket-list moments, subtitle: "Balloons over Cappadocia", tag: "Experiences", image_url: /photos/balloons.webp }
 
   hiring_process:
-    - title: Apply
+    - title: Applied
       duration: 5 min
       description: >-
-        Send us your resume and answer a few short questions. No cover letter
-        needed unless you want to write one.
-    - title: Intro call
-      duration: 30 min
+        Share your CV and a few answers. We acknowledge every application.
+    - title: TA Screening
+      duration: 30 min · virtual
       description: >-
-        A friendly chat with our talent team about you, the role and what you
-        are looking for next.
-    - title: Skills conversation
-      duration: 45–60 min
+        A relaxed call with our talent team about you, the role and what you
+        want next.
+    - title: HM Screening
+      duration: 45 min · virtual
       description: >-
-        Meet your future manager. For trip design roles this includes a short
-        itinerary exercise; for tech roles, a practical problem.
-    - title: Team round
-      duration: 1–2 hrs
+        Your hiring manager reviews your profile and says hello.
+    - title: TA Interview
+      duration: 60 min · face to face or virtual
       description: >-
-        Meet the people you would work with every day, and ask them anything.
+        A real exercise with the team, like a trip plan, case study or code.
+    - title: HM Interview
+      duration: 90 min · face to face or virtual
+      description: >-
+        A deeper conversation with your future manager and a teammate.
     - title: Offer
-      duration: within 48 hrs
+      duration: 3–5 days
       description: >-
-        We move fast. Expect a decision soon after your final round, and a
-        welcome trip plan for your first week.
+        Offer discussion, the details, approvals, then your offer letter.
 
 culture_values:
   - title: Traveller first
@@ -145,11 +129,11 @@ culture_values:
     description: >-
       We explore new places, new ideas and new ways of working, and we share
       what we learn.
-  - title: Win as a crew
+  - title: One crew
     icon: users
     description: >-
-      Trip designers, engineers, marketers and ops work as one crew. Credit is
-      shared, and so are the 2 a.m. rescues.
+      Product, engineering, catalog, sales, marketing and finance work as one
+      team. Credit is shared, and so are the late-night rescues.
 
 perks:
   - title: Annual travel allowance
@@ -163,36 +147,36 @@ perks:
   - title: Health insurance
     category: Health
     icon: shield
-    description: Comprehensive medical cover for you, your partner, children and parents.
+    description: Medical cover for you, your partner, children and parents.
   - title: Learning budget
     category: Growth
     icon: book
-    description: Courses, certifications and destination training, plus familiarisation trips for travel teams.
-  - title: Flexible work
+    description: Courses, certifications and destination training.
+  - title: Work from anywhere weeks
     category: Time off
     icon: sun
     description: Hybrid working for most roles, plus generous leave and a birthday day off.
   - title: ESOPs
     category: Money
     icon: chart
-    description: Stock options for long-term team members, so everyone shares in our journey.
+    description: Stock options for long-term team members, so everyone shares in the journey.
 
 testimonials:
-  - person_name: Ananya Iyer
-    person_role: Senior Trip Designer, Europe
+  - person_name: Meera
+    person_role: Travel Consultant
+    location: chennai
+    quote: >-
+      I planned my first Ladakh itinerary in week two. Six months later I was
+      riding it with the team.
+  - person_name: Arjun
+    person_role: Backend Engineer
     location: bengaluru
     quote: >-
-      Last month a couple messaged me from a Swiss train to say it was the best
-      day of their lives. That never gets old.
-  - person_name: Rahul Menon
-    person_role: Engineering Lead, Itinerary Platform
-    location: bengaluru
+      Engineering here means shipping something a traveller uses tomorrow
+      morning in Bali.
+  - person_name: Zara
+    person_role: On-Trip Support
+    location: chennai
     quote: >-
-      Our code decides what millions of holidays look like. The problems are
-      hard, the feedback is instant, and the team is brilliant.
-  - person_name: Sara Al Mansoori
-    person_role: Destination Specialist, Middle East
-    location: dubai
-    quote: >-
-      I joined for the travel perks and stayed for the people. Everyone here
-      genuinely wants each trip to be special.
+      At 3 a.m. a family's flight was cancelled. By 4 a.m. they were in a
+      beachfront room. That's the job.

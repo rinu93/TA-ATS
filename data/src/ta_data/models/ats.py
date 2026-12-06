@@ -49,6 +49,8 @@ class PipelineStage(StrictModel):
     category: StageCategory
     color: HexColor | None = None
     sla_days: int | None = Field(default=None, gt=0, le=365)
+    # How interviews at this stage usually happen: face to face, virtual, or either.
+    interview_mode: Literal["f2f", "virtual", "either"] | None = None
 
 
 class Pipeline(StrictModel):

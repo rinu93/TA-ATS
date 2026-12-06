@@ -30,6 +30,27 @@ describe("slugify", () => {
 });
 
 describe("parseJobForm", () => {
+  it("reads the req open date and Expected TAT", () => {
+    const r = parseJobForm(form({ ...base, opened_at: "2026-11-18", expected_tat_days: "45" }), NOW);
+    assert.ok(r.ok);
+    assert.equal(r.value.opened_at, "2026-11-18");
+    assert.equal(r.value.expected_tat_days, 45);
+  });
+
+  it("leaves the open date to the database when blank", () => {
+    const r = parseJobForm(form(base), NOW);
+    assert.ok(r.ok);
+    assert.equal("opened_at" in r.value, false);
+    assert.equal(r.value.expected_tat_days, null);
+  });
+
+  it("rejects a bad Expected TAT or open date", () => {
+    const r = parseJobForm(form({ ...base, opened_at: "18/11/2026", expected_tat_days: "0" }), NOW);
+    assert.ok(!r.ok);
+    assert.ok(r.errors.opened_at);
+    assert.ok(r.errors.expected_tat_days);
+  });
+
   it("accepts a minimal draft and derives the slug", () => {
     const r = parseJobForm(form(base), NOW);
     assert.ok(r.ok);

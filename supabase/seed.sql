@@ -7,19 +7,14 @@ begin;
 
 insert into public.company_profile (id, name, legal_name, tagline, about_md, mission, website_url, logo_url, hero_image_url, brand, stats, social_links, site_config, hiring_process, highlights)
 values
-  (true, 'Voyara', 'Voyara Journeys Pvt. Ltd.', 'Help millions of travellers take the trip they''ve always dreamed of.', 'Voyara designs personalised international holidays for travellers who want
-more than a packaged tour. Our trip designers, destination experts and
-engineers work together to turn "we''d love to see Iceland someday" into a
-day-by-day itinerary, with flights, stays, transfers, activities and visas
-handled in one place.
+  (true, 'Tripigo', 'Tripigo', 'Make every trip easier to plan, and every traveller feel looked after.', 'Tripigo is the easiest way to plan a trip. Every month our teams design
+thousands of personalised journeys, from beach escapes to Himalayan treks,
+with flights, stays, transfers and activities handled in one place.
 
-Since our first trip in 2016 we have planned more than 250,000 holidays to
-90+ countries. Our in-house platform lets travellers build and tweak an
-itinerary in minutes, and our people make sure every trip feels personal,
-from the first chat to a 2 a.m. call when a ferry gets cancelled.
-
-We are a young, fast-moving team across India, the Middle East and Southeast
-Asia, and we are hiring people who love travel as much as we do.', 'Every traveller is different, so every trip should be too. We design personalised holidays that feel made-to-measure, from the first idea to the flight home.', 'https://example.com', '/brand/logo.svg', null, '{"mode": "dark", "primary": "#ff8a3d", "primary_foreground": "#1a0d03", "accent": "#38bdf8", "background": "#0a1020", "surface": "#121b2f", "text": "#eef2f8", "muted": "#a6b2c6", "border": "#243150", "heading_font": "serif", "hero_style": "journey"}'::jsonb, '[{"label": "Trips designed", "value": "250K+"}, {"label": "Countries covered", "value": "90+"}, {"label": "Travel experts", "value": "600+"}, {"label": "Traveller rating", "value": "4.8★"}]'::jsonb, '[{"network": "linkedin", "url": "https://www.linkedin.com/"}, {"network": "instagram", "url": "https://www.instagram.com/"}, {"network": "youtube", "url": "https://www.youtube.com/"}]'::jsonb, '{"sections": ["about", "highlights", "culture", "process", "perks", "testimonials", "locations", "jobs"], "hero_cta_label": "Find your role", "jobs_heading": "Open roles", "culture_heading": "How we travel together", "process_heading": "Your journey to Voyara", "locations_heading": "Our basecamps", "privacy_notice_url": "/privacy", "seo_description": "Join Voyara and help travellers take personalised trips around the world. Explore open roles in trip design, engineering, product, marketing and customer experience.", "equal_opportunity_statement": "Voyara is an equal opportunity employer. We welcome people of every background, identity and ability, and we do not discriminate on the basis of race, religion, gender, sexual orientation, age, disability or any other protected characteristic. Need an adjustment during the process? Just ask."}'::jsonb, '[{"title": "Apply", "description": "Send us your resume and answer a few short questions. No cover letter needed unless you want to write one.", "duration": "5 min"}, {"title": "Intro call", "description": "A friendly chat with our talent team about you, the role and what you are looking for next.", "duration": "30 min"}, {"title": "Skills conversation", "description": "Meet your future manager. For trip design roles this includes a short itinerary exercise; for tech roles, a practical problem.", "duration": "45–60 min"}, {"title": "Team round", "description": "Meet the people you would work with every day, and ask them anything.", "duration": "1–2 hrs"}, {"title": "Offer", "description": "We move fast. Expect a decision soon after your final round, and a welcome trip plan for your first week.", "duration": "within 48 hrs"}]'::jsonb, '{"eyebrow": "Where we send travellers", "heading": "Trips our teams design every day", "intro": "From first-time Europe itineraries to once-in-a-lifetime honeymoons, our people know these places inside out.", "items": [{"title": "Switzerland", "subtitle": "Scenic trains, alpine villages and glacier lakes", "tag": "Europe", "image_url": null}, {"title": "Bali", "subtitle": "Rice terraces, temples and slow beach days", "tag": "Southeast Asia", "image_url": null}, {"title": "Iceland", "subtitle": "Northern lights, waterfalls and road trips", "tag": "Nordics", "image_url": null}, {"title": "Japan", "subtitle": "Neon cities, onsens and cherry blossoms", "tag": "East Asia", "image_url": null}, {"title": "Maldives", "subtitle": "Overwater villas built for honeymoons", "tag": "Indian Ocean", "image_url": null}, {"title": "Turkey", "subtitle": "Bazaars, balloons over Cappadocia and coastlines", "tag": "Europe & Asia", "image_url": null}]}'::jsonb)
+Product managers, engineers, developers, catalog specialists, sales,
+marketing, finance and the founder''s office all work on one thing: making
+trips easier to plan. Our corporate office is in Chennai, with teams in
+Bengaluru, Hyderabad, Mumbai and Pune.', 'Every traveller is different, so every trip should be too. We plan personalised holidays that feel made-to-measure, from the first idea to the flight home.', 'https://example.com', '/brand/logo.svg', '/photos/hero.webp', '{"mode": "dark", "primary": "#ff8a3d", "primary_foreground": "#1a0d03", "accent": "#4fd1c5", "background": "#0b1c24", "surface": "#10262f", "text": "#eef6f5", "muted": "#a3babd", "border": "#23404a", "heading_font": "serif", "hero_style": "journey"}'::jsonb, '[{"label": "Trips planned", "value": "1.2M+"}, {"label": "Traveller rating", "value": "4.8★"}, {"label": "Teams hiring", "value": "10"}, {"label": "Hubs in India", "value": "5"}]'::jsonb, '[{"network": "linkedin", "url": "https://www.linkedin.com/"}, {"network": "instagram", "url": "https://www.instagram.com/"}]'::jsonb, '{"sections": ["about", "highlights", "process", "culture", "perks", "testimonials", "locations", "jobs"], "hero_cta_label": "See open roles", "jobs_heading": "Open roles", "culture_heading": "How we work", "process_heading": "Six stops to your first day", "locations_heading": "Where we work", "privacy_notice_url": "/privacy", "seo_description": "Join Tripigo and help travellers plan personalised trips. Open roles in product, engineering, catalog, sales, marketing, finance and the founder''s office, across Chennai, Bengaluru, Hyderabad, Mumbai and Pune.", "equal_opportunity_statement": "Tripigo is an equal opportunity employer. We welcome people of every background, identity and ability, and we do not discriminate on the basis of race, religion, caste, gender, sexual orientation, age, disability or any other protected characteristic. Need an adjustment during the process? Just ask."}'::jsonb, '[{"title": "Applied", "description": "Share your CV and a few answers. We acknowledge every application.", "duration": "5 min"}, {"title": "TA Screening", "description": "A relaxed call with our talent team about you, the role and what you want next.", "duration": "30 min · virtual"}, {"title": "HM Screening", "description": "Your hiring manager reviews your profile and says hello.", "duration": "45 min · virtual"}, {"title": "TA Interview", "description": "A real exercise with the team, like a trip plan, case study or code.", "duration": "60 min · face to face or virtual"}, {"title": "HM Interview", "description": "A deeper conversation with your future manager and a teammate.", "duration": "90 min · face to face or virtual"}, {"title": "Offer", "description": "Offer discussion, the details, approvals, then your offer letter.", "duration": "3–5 days"}]'::jsonb, '{"eyebrow": "Where our work takes you", "heading": "Trips our teams plan every day", "intro": "From weekend getaways to once-in-a-lifetime honeymoons, our people know these trips inside out.", "items": [{"title": "Beach escapes", "subtitle": "Maldives, Bali and the Andamans", "tag": "Most booked", "image_url": "/photos/beach.webp"}, {"title": "Mountain trails", "subtitle": "Himachal, Ladakh and the Swiss Alps", "tag": "Treks", "image_url": "/photos/mountains.webp"}, {"title": "Hotels and stays", "subtitle": "40,000 properties, done right", "tag": "Catalog", "image_url": "/photos/stays.webp"}, {"title": "City breaks", "subtitle": "Dubai, Singapore and Tokyo", "tag": "Short trips", "image_url": "/photos/city.webp"}, {"title": "Slow travel", "subtitle": "Kerala backwaters and houseboats", "tag": "India", "image_url": "/photos/backwaters.webp"}, {"title": "Bucket-list moments", "subtitle": "Balloons over Cappadocia", "tag": "Experiences", "image_url": "/photos/balloons.webp"}]}'::jsonb)
 on conflict (id) do update set
     name = excluded.name,
     legal_name = excluded.legal_name,
@@ -43,7 +38,7 @@ values
   ('efb5a6b7-16f1-5f1c-ac90-07bb628d8ca2', 'Move fast, stay kind', 'Travel doesn''t wait, so neither do we. We ship quickly and solve problems in real time, without losing our warmth.', 'bolt', 30),
   ('7289984b-74ca-590a-a285-23d54b81fb4e', 'Own the journey', 'From the first enquiry to the flight home, we take responsibility for the whole experience, not just our part of it.', 'route', 40),
   ('8c3a2769-3e60-5ee5-9f2b-b72fdaff5731', 'Curious about the world', 'We explore new places, new ideas and new ways of working, and we share what we learn.', 'globe', 50),
-  ('e55a431e-d7a6-5e8f-90ca-33c0e092b43a', 'Win as a crew', 'Trip designers, engineers, marketers and ops work as one crew. Credit is shared, and so are the 2 a.m. rescues.', 'users', 60)
+  ('8e40f856-5a72-5791-b3ea-8eb885ffbfb3', 'One crew', 'Product, engineering, catalog, sales, marketing and finance work as one team. Credit is shared, and so are the late-night rescues.', 'users', 60)
 on conflict (id) do update set
     title = excluded.title,
     description = excluded.description,
@@ -54,10 +49,10 @@ insert into public.perks (id, title, description, category, icon, position)
 values
   ('8ee3a2db-6993-50bb-bac4-6e1c10b26aff', 'Annual travel allowance', 'A yearly allowance towards a trip of your choice, planned by your colleagues.', 'Travel', 'plane', 10),
   ('39b8c739-1e8b-5b1e-9622-988ba32214f3', 'Staff travel rates', 'Discounted holidays for you and your family across every destination we sell.', 'Travel', 'luggage', 20),
-  ('beac9222-852d-509a-91c1-fb3abd683136', 'Health insurance', 'Comprehensive medical cover for you, your partner, children and parents.', 'Health', 'shield', 30),
-  ('643c946f-b512-58a7-86e3-e4d0a72d5a31', 'Learning budget', 'Courses, certifications and destination training, plus familiarisation trips for travel teams.', 'Growth', 'book', 40),
-  ('97ec9384-1b4f-51b0-806a-179ca4bf1806', 'Flexible work', 'Hybrid working for most roles, plus generous leave and a birthday day off.', 'Time off', 'sun', 50),
-  ('3e4cb356-5d2f-5b2e-9cfe-b70149872ac1', 'ESOPs', 'Stock options for long-term team members, so everyone shares in our journey.', 'Money', 'chart', 60)
+  ('beac9222-852d-509a-91c1-fb3abd683136', 'Health insurance', 'Medical cover for you, your partner, children and parents.', 'Health', 'shield', 30),
+  ('643c946f-b512-58a7-86e3-e4d0a72d5a31', 'Learning budget', 'Courses, certifications and destination training.', 'Growth', 'book', 40),
+  ('61a94184-a6bf-5c1e-8b7e-5d2c374690b4', 'Work from anywhere weeks', 'Hybrid working for most roles, plus generous leave and a birthday day off.', 'Time off', 'sun', 50),
+  ('3e4cb356-5d2f-5b2e-9cfe-b70149872ac1', 'ESOPs', 'Stock options for long-term team members, so everyone shares in the journey.', 'Money', 'chart', 60)
 on conflict (id) do update set
     title = excluded.title,
     description = excluded.description,
@@ -67,13 +62,16 @@ on conflict (id) do update set
 
 insert into public.departments (id, slug, name, description, position)
 values
-  ('42163f6c-a62f-5be9-87bc-1322ab4609dc', 'trip-design', 'Trip Design & Sales', 'Travel consultants and destination experts who craft every itinerary.', 10),
-  ('b8864297-80ec-5d9c-8d24-f8ffe1e0e0d0', 'customer-experience', 'Customer Experience', 'On-trip support, around the clock and around the world.', 20),
-  ('90d73453-ffe9-559e-8c08-98d3224ca1e2', 'operations', 'Travel Operations', 'Bookings, visas, suppliers and everything that makes a trip run on time.', 30),
-  ('ddb01e1a-25ae-5890-a65e-db7615d021dc', 'engineering', 'Engineering', 'The itinerary platform, pricing engine and traveller apps.', 40),
-  ('55b94759-71c3-5545-a80c-190d717ee4a0', 'product-design', 'Product & Design', 'Product management, design and research.', 50),
-  ('a107bf80-23cc-5a6d-9996-62cad03f513e', 'marketing', 'Marketing', 'Brand, content, performance and partnerships.', 60),
-  ('b1dd4164-6e5f-5c23-b22b-aa22b7507289', 'people', 'People', 'Talent acquisition, people operations and culture.', 70)
+  ('d01bfa20-91b1-5dac-a2ef-a0e70fcec90b', 'product-management', 'Product Management', 'Chart the route for a million travellers.', 10),
+  ('ddb01e1a-25ae-5890-a65e-db7615d021dc', 'engineering', 'Engineering', 'The engine room: platform, data and AI.', 20),
+  ('d967fd75-3775-500d-9e33-0d34b43eb12d', 'developers', 'Developers', 'Web, iOS and Android, in every traveller''s pocket.', 30),
+  ('ae9206dc-969c-58a4-ae94-e9b80aa00912', 'catalog', 'Catalog', 'Every hotel, room, activity and fare, done right.', 40),
+  ('1a025d68-e4db-5879-b883-a235c31f3b79', 'sales', 'Sales', 'Corporate travel, partners and B2B deals.', 50),
+  ('a107bf80-23cc-5a6d-9996-62cad03f513e', 'marketing', 'Marketing', 'Brand, growth and content.', 60),
+  ('04c5a0e8-a3bf-58b6-9f78-f306b08ab40e', 'founders-office', 'Founder''s Office', 'Work with the founder on the bets that matter most.', 70),
+  ('59a10ea4-9965-524c-ac8a-8414e25311cc', 'finance', 'Finance', 'Fares, FX, forecasts and keeping us flying.', 80),
+  ('3ec92cb7-bd55-54af-bee7-aa1f5db20e37', 'travel-design', 'Travel Design', 'Craft the itineraries travellers rave about.', 90),
+  ('90d73453-ffe9-559e-8c08-98d3224ca1e2', 'operations', 'Operations', 'On-trip support, wherever travellers land.', 100)
 on conflict (id) do update set
     slug = excluded.slug,
     name = excluded.name,
@@ -82,10 +80,11 @@ on conflict (id) do update set
 
 insert into public.locations (id, slug, name, city, region, country, country_code, address, timezone, is_remote, is_headquarters, description, image_url, latitude, longitude, position)
 values
-  ('30596c99-ba25-5fb7-b88b-95ebdc320d56', 'bengaluru', 'Bengaluru', 'Bengaluru', 'Karnataka', 'India', 'IN', 'Koramangala, Bengaluru 560034', 'Asia/Kolkata', false, true, 'Our headquarters and biggest basecamp: trip design, engineering, product, marketing and our 24x7 on-trip support desk.', null, 12.9352, 77.6245, 10),
-  ('8f8f4132-2fc9-5133-a2a0-4a61a17b2d5d', 'dubai', 'Dubai', 'Dubai', null, 'United Arab Emirates', 'AE', 'Business Bay, Dubai', 'Asia/Dubai', false, false, 'Home to our Middle East travel experts and supplier partnerships team, serving travellers across the GCC.', null, 25.1857, 55.2727, 20),
-  ('81889f63-890c-5fcf-848c-72c7c63e08fa', 'singapore', 'Singapore', 'Singapore', null, 'Singapore', 'SG', 'Tanjong Pagar, Singapore', 'Asia/Singapore', false, false, 'Our Southeast Asia hub, close to the destinations and partners our travellers love most.', null, 1.2764, 103.8458, 30),
-  ('7ef5d7a8-278e-595a-a649-b0f635ea4c43', 'remote', 'Remote (India)', null, null, 'India', null, null, null, true, false, 'Selected roles are fully remote within India, with team meet-ups (and the occasional offsite somewhere beautiful) every quarter.', null, null, null, 40)
+  ('2b11bf43-09f7-50a0-86cf-f67da2b07dad', 'chennai', 'Chennai HQ', 'Chennai', 'Tamil Nadu', 'India', 'IN', 'Taramani, Chennai 600113', 'Asia/Kolkata', false, true, 'Our corporate office and biggest team: product, catalog, finance, the founder''s office and our on-trip support desk.', null, 12.9863, 80.2432, 10),
+  ('30596c99-ba25-5fb7-b88b-95ebdc320d56', 'bengaluru', 'Bengaluru', 'Bengaluru', 'Karnataka', 'India', 'IN', 'Koramangala, Bengaluru 560034', 'Asia/Kolkata', false, false, 'Home to most of engineering and the itinerary platform.', null, 12.9352, 77.6245, 20),
+  ('80c974f6-9a8a-5190-9e02-d397afe84e9f', 'hyderabad', 'Hyderabad', 'Hyderabad', 'Telangana', 'India', 'IN', 'HITEC City, Hyderabad 500081', 'Asia/Kolkata', false, false, 'Our app developers: Android, iOS and web.', null, 17.4435, 78.3772, 30),
+  ('dbf9696e-d59f-5eef-ba8f-a7965bff69b1', 'mumbai', 'Mumbai', 'Mumbai', 'Maharashtra', 'India', 'IN', 'Lower Parel, Mumbai 400013', 'Asia/Kolkata', false, false, 'Sales, corporate travel and partnerships.', null, 18.9986, 72.8302, 40),
+  ('62757879-2bda-5921-95f1-7929069872ee', 'pune', 'Pune', 'Pune', 'Maharashtra', 'India', 'IN', 'Baner, Pune 411045', 'Asia/Kolkata', false, false, 'Marketing, growth and content.', null, 18.559, 73.7868, 50)
 on conflict (id) do update set
     slug = excluded.slug,
     name = excluded.name,
@@ -105,9 +104,9 @@ on conflict (id) do update set
 
 insert into public.testimonials (id, person_name, person_role, quote, photo_url, location_id, position)
 values
-  ('6b1db999-0df2-571a-b4b5-1fb7ebc3ac12', 'Ananya Iyer', 'Senior Trip Designer, Europe', 'Last month a couple messaged me from a Swiss train to say it was the best day of their lives. That never gets old.', null, '30596c99-ba25-5fb7-b88b-95ebdc320d56', 10),
-  ('c2855a89-a2d2-5c6e-bdd6-4efb94b56cac', 'Rahul Menon', 'Engineering Lead, Itinerary Platform', 'Our code decides what millions of holidays look like. The problems are hard, the feedback is instant, and the team is brilliant.', null, '30596c99-ba25-5fb7-b88b-95ebdc320d56', 20),
-  ('77eff02b-76de-5962-9b58-bb65e59b9f1f', 'Sara Al Mansoori', 'Destination Specialist, Middle East', 'I joined for the travel perks and stayed for the people. Everyone here genuinely wants each trip to be special.', null, '8f8f4132-2fc9-5133-a2a0-4a61a17b2d5d', 30)
+  ('c07f435b-1ea9-526f-b691-2448899064f5', 'Meera', 'Travel Consultant', 'I planned my first Ladakh itinerary in week two. Six months later I was riding it with the team.', null, '2b11bf43-09f7-50a0-86cf-f67da2b07dad', 10),
+  ('5122713c-0de8-5b1b-95ae-6e0c9a4935b4', 'Arjun', 'Backend Engineer', 'Engineering here means shipping something a traveller uses tomorrow morning in Bali.', null, '30596c99-ba25-5fb7-b88b-95ebdc320d56', 20),
+  ('2e923128-7e24-5407-8013-5a5ead1c938d', 'Zara', 'On-Trip Support', 'At 3 a.m. a family''s flight was cancelled. By 4 a.m. they were in a beachfront room. That''s the job.', null, '2b11bf43-09f7-50a0-86cf-f67da2b07dad', 30)
 on conflict (id) do update set
     person_name = excluded.person_name,
     person_role = excluded.person_role,
@@ -118,35 +117,31 @@ on conflict (id) do update set
 
 insert into public.pipelines (id, slug, name, description, is_default)
 values
-  ('e0f089b1-f1b6-55db-bd2e-d63200ce4316', 'standard', 'Standard', 'Default process for most roles.', true),
-  ('54c652d1-48cc-5171-8ec2-4c61251522dd', 'engineering', 'Engineering', 'Adds a take-home or pairing exercise and a system design round.', false),
-  ('fc8c9659-bfd1-5640-8e9a-4072f1b58009', 'early-careers', 'Early careers', 'Internships and graduate programmes, with an assessment centre.', false)
+  ('e0f089b1-f1b6-55db-bd2e-d63200ce4316', 'standard', 'Standard', 'Applied, TA and HM screening, TA and HM interviews, then offer.', true),
+  ('b65e16aa-53b0-5a24-82a6-0c6cd273224b', 'leadership', 'Leadership', 'Standard stages plus a founder interview, for senior and founder''s office roles.', false)
 on conflict (id) do update set
     slug = excluded.slug,
     name = excluded.name,
     description = excluded.description,
     is_default = excluded.is_default;
 
-insert into public.pipeline_stages (id, pipeline_id, slug, name, category, position, color, sla_days)
+insert into public.pipeline_stages (id, pipeline_id, slug, name, category, position, color, sla_days, interview_mode)
 values
-  ('1aa88c50-3240-5558-8515-c2d44c52f7e4', 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', 'applied', 'Applied', 'applied', 10, '#64748b', 3),
-  ('8aefcc55-e59c-567d-a67e-0929b18af472', 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', 'recruiter-screen', 'Recruiter screen', 'screening', 20, '#0ea5e9', 5),
-  ('e8362798-3912-5061-b8b1-916bc3ed3e0e', 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', 'hm-interview', 'Hiring manager interview', 'interview', 30, '#6366f1', 7),
-  ('a5e8d852-2911-5638-8736-c5a954102134', 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', 'final-interview', 'Final interviews', 'interview', 40, '#8b5cf6', 10),
-  ('428a25d1-fb36-5bd1-8030-82ab563fb4d2', 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', 'offer', 'Offer', 'offer', 50, '#f59e0b', 7),
-  ('9e784ec0-642f-55a6-a77a-0038d99d1601', 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', 'hired', 'Hired', 'hired', 60, '#16a34a', null),
-  ('a5345427-9b7e-5597-a257-9a06c273cc48', '54c652d1-48cc-5171-8ec2-4c61251522dd', 'applied', 'Applied', 'applied', 10, '#64748b', 3),
-  ('7cc8886c-28b1-5d52-b654-ca3aece00ea3', '54c652d1-48cc-5171-8ec2-4c61251522dd', 'recruiter-screen', 'Recruiter screen', 'screening', 20, '#0ea5e9', 5),
-  ('82cba8ca-e3ab-5ed8-9649-0ca5f07e31c4', '54c652d1-48cc-5171-8ec2-4c61251522dd', 'technical-screen', 'Technical screen', 'interview', 30, '#6366f1', 7),
-  ('d8e15e1a-a26c-5d50-8c26-b276ac852601', '54c652d1-48cc-5171-8ec2-4c61251522dd', 'exercise', 'Pairing exercise', 'assessment', 40, '#14b8a6', 7),
-  ('eb13ed10-7e2c-5ed8-ac58-bd36eaf6a451', '54c652d1-48cc-5171-8ec2-4c61251522dd', 'onsite', 'Final loop', 'interview', 50, '#8b5cf6', 10),
-  ('02a6c50a-160f-5ed2-b12b-08291a2992c1', '54c652d1-48cc-5171-8ec2-4c61251522dd', 'offer', 'Offer', 'offer', 60, '#f59e0b', 7),
-  ('1e2a4bee-df10-51a0-b10e-41313ce376d5', '54c652d1-48cc-5171-8ec2-4c61251522dd', 'hired', 'Hired', 'hired', 70, '#16a34a', null),
-  ('74f97cf2-f6cc-5ee0-9ba7-a503a3a537a4', 'fc8c9659-bfd1-5640-8e9a-4072f1b58009', 'applied', 'Applied', 'applied', 10, '#64748b', 7),
-  ('db3e167d-3b45-53e3-a7c6-0eaa66375844', 'fc8c9659-bfd1-5640-8e9a-4072f1b58009', 'online-assessment', 'Online assessment', 'assessment', 20, '#14b8a6', 10),
-  ('190e912b-39c9-5375-abef-49738c12f1a3', 'fc8c9659-bfd1-5640-8e9a-4072f1b58009', 'assessment-centre', 'Assessment centre', 'interview', 30, '#8b5cf6', 14),
-  ('0160fb2d-27f2-57e0-8272-7d525e0c79cd', 'fc8c9659-bfd1-5640-8e9a-4072f1b58009', 'offer', 'Offer', 'offer', 40, '#f59e0b', 7),
-  ('74963c83-7b04-5fab-820f-b45b6f3bf89a', 'fc8c9659-bfd1-5640-8e9a-4072f1b58009', 'hired', 'Hired', 'hired', 50, '#16a34a', null)
+  ('1aa88c50-3240-5558-8515-c2d44c52f7e4', 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', 'applied', 'Applied', 'applied', 10, '#64748b', 3, null),
+  ('7d14553f-dffa-5068-93c5-aa990dfda944', 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', 'ta-screening', 'TA Screening', 'screening', 20, '#0ea5e9', 5, 'virtual'),
+  ('00603bd6-25ba-5a5f-84b5-c059a2aa8c0b', 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', 'hm-screening', 'HM Screening', 'screening', 30, '#38bdf8', 7, 'virtual'),
+  ('5811cf37-09e4-5232-a9cf-c88c62251ff2', 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', 'ta-interview', 'TA Interview', 'interview', 40, '#f59e0b', 8, 'either'),
+  ('e8362798-3912-5061-b8b1-916bc3ed3e0e', 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', 'hm-interview', 'HM Interview', 'interview', 50, '#f97316', 10, 'either'),
+  ('428a25d1-fb36-5bd1-8030-82ab563fb4d2', 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', 'offer', 'Offer', 'offer', 60, '#22c55e', 7, null),
+  ('63570679-47bc-5204-a6cb-cada2a3cac63', 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', 'joined', 'Joined', 'hired', 70, '#16a34a', null, null),
+  ('d83dc481-c783-5420-9685-d140051a6ede', 'b65e16aa-53b0-5a24-82a6-0c6cd273224b', 'applied', 'Applied', 'applied', 10, '#64748b', 3, null),
+  ('1a955bfe-3c63-57d8-b704-e761b9b73571', 'b65e16aa-53b0-5a24-82a6-0c6cd273224b', 'ta-screening', 'TA Screening', 'screening', 20, '#0ea5e9', 5, 'virtual'),
+  ('ed097263-4aca-5a9f-84f5-29951f624370', 'b65e16aa-53b0-5a24-82a6-0c6cd273224b', 'hm-screening', 'HM Screening', 'screening', 30, '#38bdf8', 7, 'virtual'),
+  ('027854ed-2437-572d-9bef-1aa8b9c70f4d', 'b65e16aa-53b0-5a24-82a6-0c6cd273224b', 'ta-interview', 'TA Interview', 'interview', 40, '#f59e0b', 8, 'either'),
+  ('b7a21f5a-dfd8-5ce1-b09f-9be493bb60bc', 'b65e16aa-53b0-5a24-82a6-0c6cd273224b', 'hm-interview', 'HM Interview', 'interview', 50, '#f97316', 10, 'either'),
+  ('0e941338-e649-504e-bd55-29a529bf5e3b', 'b65e16aa-53b0-5a24-82a6-0c6cd273224b', 'founder-interview', 'Founder Interview', 'interview', 60, '#a855f7', 7, 'f2f'),
+  ('92e35676-9991-5304-b561-026b8c589613', 'b65e16aa-53b0-5a24-82a6-0c6cd273224b', 'offer', 'Offer', 'offer', 70, '#22c55e', 7, null),
+  ('0ed781c3-da86-54de-8924-b390ee38285c', 'b65e16aa-53b0-5a24-82a6-0c6cd273224b', 'joined', 'Joined', 'hired', 80, '#16a34a', null, null)
 on conflict (id) do update set
     pipeline_id = excluded.pipeline_id,
     slug = excluded.slug,
@@ -154,16 +149,17 @@ on conflict (id) do update set
     category = excluded.category,
     position = excluded.position,
     color = excluded.color,
-    sla_days = excluded.sla_days;
+    sla_days = excluded.sla_days,
+    interview_mode = excluded.interview_mode;
 
 insert into public.custom_field_definitions (id, entity, key, label, field_type, options, is_required, help_text, position)
 values
-  ('3018d35c-a184-533b-863d-c527f2303cf4', 'candidate', 'work_authorization', 'Work authorization', 'single_select', '[{"value": "authorized", "label": "Authorized to work, no sponsorship needed"}, {"value": "needs_sponsorship", "label": "Will need visa sponsorship"}, {"value": "unsure", "label": "Not sure"}]'::jsonb, false, null, 10),
+  ('3018d35c-a184-533b-863d-c527f2303cf4', 'candidate', 'work_authorization', 'Work authorization', 'single_select', '[{"value": "authorized", "label": "Authorised to work in India"}, {"value": "needs_sponsorship", "label": "Will need a work visa"}, {"value": "unsure", "label": "Not sure"}]'::jsonb, false, null, 10),
   ('3660a7dd-b4fb-5b58-9072-1d5c04527fac', 'candidate', 'notice_period_days', 'Notice period (days)', 'number', '[]'::jsonb, false, null, 20),
   ('d169f90c-0637-5e40-b03b-b31612983d11', 'candidate', 'current_company', 'Current company', 'text', '[]'::jsonb, false, null, 30),
   ('f81c0d44-adc6-5a19-bb63-7e8d97032334', 'candidate', 'github_url', 'GitHub profile', 'url', '[]'::jsonb, false, null, 40),
-  ('aec42bee-7ca5-5433-bee8-07e4ae02e626', 'application', 'expected_salary', 'Expected salary', 'number', '[]'::jsonb, false, 'Annual, in the job''s currency.', 50),
-  ('02ffce27-eb48-501a-8175-e558280fb676', 'application', 'heard_about_us', 'Source (self-reported)', 'single_select', '[{"value": "linkedin", "label": "LinkedIn"}, {"value": "referral", "label": "Referral from a Voyara employee"}, {"value": "job_board", "label": "Job board"}, {"value": "event", "label": "Event or meetup"}, {"value": "other", "label": "Other"}]'::jsonb, false, null, 60),
+  ('aec42bee-7ca5-5433-bee8-07e4ae02e626', 'application', 'expected_salary', 'Expected salary', 'number', '[]'::jsonb, false, 'Annual CTC, in the job''s currency.', 50),
+  ('02ffce27-eb48-501a-8175-e558280fb676', 'application', 'heard_about_us', 'Source (self-reported)', 'single_select', '[{"value": "linkedin", "label": "LinkedIn"}, {"value": "referral", "label": "Referral from a Tripigo employee"}, {"value": "job_board", "label": "Job board"}, {"value": "naukri", "label": "Naukri"}, {"value": "event", "label": "Event or meetup"}, {"value": "other", "label": "Other"}]'::jsonb, false, null, 60),
   ('37cde774-c4ce-5503-97c0-dd6c13b1bd11', 'application', 'referrer_name', 'Referred by', 'text', '[]'::jsonb, false, null, 70),
   ('97eec7de-7aab-5ccf-974b-037cd78f5958', 'job', 'cost_center', 'Cost center', 'text', '[]'::jsonb, true, null, 80),
   ('e71a9f5d-c28a-5b5a-866b-a0163b97e850', 'job', 'hiring_priority', 'Hiring priority', 'single_select', '[{"value": "p1", "label": "P1 - critical"}, {"value": "p2", "label": "P2 - important"}, {"value": "p3", "label": "P3 - opportunistic"}]'::jsonb, false, null, 90),
@@ -195,14 +191,14 @@ delete from public.application_form_questions
 
 insert into public.application_form_questions (id, form_id, key, label, field_type, options, is_required, help_text, position, maps_to_field_id)
 values
-  ('692a5dbb-cf6d-5383-8dcc-6657b16fb524', '5190da29-9761-5b7b-889b-7cefbc01bea7', 'work_authorization', 'Are you authorized to work in the country of this role?', 'single_select', '[{"value": "authorized", "label": "Yes, no sponsorship needed"}, {"value": "needs_sponsorship", "label": "I will need visa sponsorship"}, {"value": "unsure", "label": "Not sure"}]'::jsonb, true, null, 10, '3018d35c-a184-533b-863d-c527f2303cf4'),
+  ('692a5dbb-cf6d-5383-8dcc-6657b16fb524', '5190da29-9761-5b7b-889b-7cefbc01bea7', 'work_authorization', 'Are you authorised to work in India?', 'single_select', '[{"value": "authorized", "label": "Yes"}, {"value": "needs_sponsorship", "label": "I will need a work visa"}, {"value": "unsure", "label": "Not sure"}]'::jsonb, true, null, 10, '3018d35c-a184-533b-863d-c527f2303cf4'),
   ('316b2e1a-3684-5605-b768-dab8232bcdaf', '5190da29-9761-5b7b-889b-7cefbc01bea7', 'notice_period_days', 'What is your notice period, in days?', 'number', '[]'::jsonb, false, null, 20, '3660a7dd-b4fb-5b58-9072-1d5c04527fac'),
-  ('4d498848-05d8-51ee-b714-d7ba6561e9e1', '5190da29-9761-5b7b-889b-7cefbc01bea7', 'heard_about_us', 'How did you hear about us?', 'single_select', '[{"value": "linkedin", "label": "LinkedIn"}, {"value": "referral", "label": "Referral from a Voyara employee"}, {"value": "job_board", "label": "Job board"}, {"value": "event", "label": "Event or meetup"}, {"value": "other", "label": "Other"}]'::jsonb, false, null, 30, '02ffce27-eb48-501a-8175-e558280fb676'),
+  ('4d498848-05d8-51ee-b714-d7ba6561e9e1', '5190da29-9761-5b7b-889b-7cefbc01bea7', 'heard_about_us', 'How did you hear about us?', 'single_select', '[{"value": "linkedin", "label": "LinkedIn"}, {"value": "referral", "label": "Referral from a Tripigo employee"}, {"value": "job_board", "label": "Job board"}, {"value": "naukri", "label": "Naukri"}, {"value": "event", "label": "Event or meetup"}, {"value": "other", "label": "Other"}]'::jsonb, false, null, 30, '02ffce27-eb48-501a-8175-e558280fb676'),
   ('aff8d779-8ed0-5b02-82dc-59cb1965d703', '5190da29-9761-5b7b-889b-7cefbc01bea7', 'referrer_name', 'If you were referred, who referred you?', 'text', '[]'::jsonb, false, null, 40, '37cde774-c4ce-5503-97c0-dd6c13b1bd11'),
-  ('d87efb7b-35a4-51b5-b37d-ecd450ffd633', '275b8600-82e8-571f-839e-198425c1501d', 'work_authorization', 'Are you authorized to work in the country of this role?', 'single_select', '[{"value": "authorized", "label": "Yes, no sponsorship needed"}, {"value": "needs_sponsorship", "label": "I will need visa sponsorship"}, {"value": "unsure", "label": "Not sure"}]'::jsonb, true, null, 10, '3018d35c-a184-533b-863d-c527f2303cf4'),
+  ('d87efb7b-35a4-51b5-b37d-ecd450ffd633', '275b8600-82e8-571f-839e-198425c1501d', 'work_authorization', 'Are you authorised to work in India?', 'single_select', '[{"value": "authorized", "label": "Yes"}, {"value": "needs_sponsorship", "label": "I will need a work visa"}, {"value": "unsure", "label": "Not sure"}]'::jsonb, true, null, 10, '3018d35c-a184-533b-863d-c527f2303cf4'),
   ('f10811dc-3f61-57b5-a683-d9ff845b80cd', '275b8600-82e8-571f-839e-198425c1501d', 'github_url', 'GitHub or code sample link', 'url', '[]'::jsonb, false, 'Optional, but helpful. Public repos or a gist are both fine.', 20, 'f81c0d44-adc6-5a19-bb63-7e8d97032334'),
   ('e3f4c0bf-c124-5132-8061-d8a58ac3671c', '275b8600-82e8-571f-839e-198425c1501d', 'languages', 'Which languages have you used in production?', 'multi_select', '[{"value": "typescript", "label": "TypeScript"}, {"value": "python", "label": "Python"}, {"value": "go", "label": "Go"}, {"value": "kotlin", "label": "Kotlin / Java"}, {"value": "sql", "label": "SQL"}, {"value": "other", "label": "Other"}]'::jsonb, false, null, 30, null),
-  ('29437620-1c9b-5853-b11e-64c6e6334d9c', '275b8600-82e8-571f-839e-198425c1501d', 'expected_salary', 'What are your salary expectations (annual)?', 'number', '[]'::jsonb, false, null, 40, 'aec42bee-7ca5-5433-bee8-07e4ae02e626'),
+  ('29437620-1c9b-5853-b11e-64c6e6334d9c', '275b8600-82e8-571f-839e-198425c1501d', 'expected_salary', 'What is your expected annual CTC (INR)?', 'number', '[]'::jsonb, false, null, 40, 'aec42bee-7ca5-5433-bee8-07e4ae02e626'),
   ('e7da6913-4a31-5f53-97f5-b053316a4f9b', '275b8600-82e8-571f-839e-198425c1501d', 'proudest_work', 'Tell us about a piece of work you are proud of.', 'long_text', '[]'::jsonb, true, 'A few paragraphs is perfect. Links welcome.', 50, null)
 on conflict (id) do update set
     form_id = excluded.form_id,
@@ -232,127 +228,89 @@ on conflict (id) do update set
     rejected_by = excluded.rejected_by,
     position = excluded.position;
 
-insert into public.jobs (id, slug, requisition_code, title, department_id, employment_type, workplace_type, experience_level, summary, description_md, salary_min, salary_max, salary_currency, salary_period, show_salary, status, headcount, published_at, closes_at, pipeline_id, application_form_id, custom_fields)
+insert into public.jobs (id, slug, requisition_code, title, department_id, employment_type, workplace_type, experience_level, summary, description_md, salary_min, salary_max, salary_currency, salary_period, show_salary, status, headcount, published_at, closes_at, pipeline_id, application_form_id, custom_fields, opened_at, expected_tat_days)
 values
-  ('3f70acab-5ea4-502b-b952-483623e2449a', 'senior-travel-consultant-europe', 'TD-0142', 'Senior Travel Consultant, Europe', '42163f6c-a62f-5be9-87bc-1322ab4609dc', 'full_time', 'onsite', 'senior', 'Turn travellers'' Europe daydreams into personalised, day-by-day itineraries, and guide them from first call to booking.', '## About the role
-You will own the conversation with travellers planning trips to Europe:
-understanding what they want, designing an itinerary that fits, and
-guiding them confidently to booking. You will be the expert they trust.
+  ('a5896ee0-e53c-5e4b-a44a-67d7fdce988e', 'product-manager-trip-planner', 'REQ-0142', 'Product Manager, Trip Planner', 'd01bfa20-91b1-5dac-a2ef-a0e70fcec90b', 'full_time', 'hybrid', 'senior', 'Shape how a million travellers plan their trips.', '## About the role
+You will own the Trip Planner: the place where a traveller turns an idea
+into a day-by-day plan. You will work with engineering, design, catalog
+and sales to decide what we build next and why.
 
 ## What you''ll do
-- Consult with travellers by phone, chat and video to understand their trip
-- Design and refine personalised itineraries on our trip-builder platform
-- Advise on routes, stays, experiences, visas and budgets
-- Convert enquiries into bookings and hit monthly targets
-- Share destination knowledge with the wider trip design team
+- Talk to travellers every week and turn what you learn into a roadmap
+- Write clear specs and make trade-offs with engineering and design
+- Measure what ships and decide what to double down on
+
+## What we''re looking for
+- 4+ years in product management, ideally consumer or marketplace
+- Comfortable with data: you can write a query or read a dashboard
+- A love of travel helps', 2800000.0, 3600000.0, 'INR', 'year', false, 'open', 1, '2026-11-18T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-PM", "hiring_priority": "p1", "backfill": false}'::jsonb, '2026-11-18', 45),
+  ('1fb2fb76-5314-5192-89f2-6373b3ec082e', 'senior-backend-engineer-itinerary-platform', 'REQ-0131', 'Senior Backend Engineer, Itinerary Platform', 'ddb01e1a-25ae-5890-a65e-db7615d021dc', 'full_time', 'hybrid', 'senior', 'Build the engine behind every personalised plan.', '## About the role
+The Itinerary Platform searches, prices and assembles trips from flights,
+stays, transfers and activities. You will design and run the services
+behind it.
+
+## What you''ll do
+- Build reliable APIs for search, pricing and booking
+- Improve performance and cost across our data stores
+- Mentor engineers and review designs
+
+## What we''re looking for
+- 5+ years building backend systems in production
+- Strong with SQL and at least one of TypeScript, Python, Go or Kotlin', 3000000.0, 4200000.0, 'INR', 'year', false, 'open', 1, '2026-11-01T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', '275b8600-82e8-571f-839e-198425c1501d', '{"cost_center": "CC-ENG", "hiring_priority": "p1"}'::jsonb, '2026-11-01', 30),
+  ('c6caa0e1-3059-53f3-b6e4-9466443ddd75', 'android-developer-kotlin', 'REQ-0147', 'Android Developer (Kotlin)', 'd967fd75-3775-500d-9e33-0d34b43eb12d', 'full_time', 'hybrid', 'mid', 'Ship the app travellers open at the airport.', '## About the role
+Our Android app is how most travellers check their trip on the go. You
+will build features end to end, from boarding passes to live support chat.
+
+## What we''re looking for
+- 3+ years of Android development with Kotlin and Jetpack Compose
+- Care for performance on low-end devices and patchy networks', null, null, null, null, false, 'open', 1, '2026-11-25T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', '275b8600-82e8-571f-839e-198425c1501d', '{"cost_center": "CC-APP", "hiring_priority": "p2"}'::jsonb, '2026-11-25', 40),
+  ('6fa9de17-b1d7-5537-9247-0ce78102c470', 'catalog-specialist-hotels', 'REQ-0136', 'Catalog Specialist, Hotels', 'ae9206dc-969c-58a4-ae94-e9b80aa00912', 'full_time', 'onsite', 'mid', 'Make 40,000 properties bookable and beautiful.', '## About the role
+You will keep our hotel catalog accurate and appealing: room types,
+photos, amenities, policies and rates, so travellers book with confidence.
+
+## What we''re looking for
+- 2+ years in hotel content, OTA catalog or travel operations
+- An eye for detail and comfort with spreadsheets', null, null, null, null, false, 'open', 1, '2026-11-12T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-CAT", "hiring_priority": "p2"}'::jsonb, '2026-11-12', 30),
+  ('2c8fd335-a0d4-5ded-bd55-c8ecf3aed4c4', 'sales-manager-corporate-travel', 'REQ-0144', 'Sales Manager, Corporate Travel', '1a025d68-e4db-5879-b883-a235c31f3b79', 'full_time', 'hybrid', 'senior', 'Win and grow India''s fastest-moving companies.', '## About the role
+You will bring companies onto Tripigo for their team travel, offsites and
+incentive trips, and grow those accounts year after year.
+
+## What we''re looking for
+- 5+ years in B2B sales, ideally corporate travel or SaaS
+- A strong network across Mumbai''s mid-size and large companies', null, null, null, null, false, 'open', 1, '2026-11-20T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-SALES", "hiring_priority": "p1"}'::jsonb, '2026-11-20', 45),
+  ('a3d20f71-31a3-55fb-97fa-df19014c57a8', 'performance-marketing-lead', 'REQ-0139', 'Performance Marketing Lead', 'a107bf80-23cc-5a6d-9996-62cad03f513e', 'full_time', 'hybrid', 'lead', 'Turn wanderlust into bookings across every channel.', '## About the role
+You will own paid acquisition across search, social and affiliates, with
+a clear budget and a clear target for profitable bookings.
+
+## What we''re looking for
+- 6+ years in performance marketing, ideally travel or e-commerce
+- Hands-on with ad platforms, attribution and experimentation', null, null, null, null, false, 'open', 1, '2026-11-15T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-MKT", "hiring_priority": "p2"}'::jsonb, '2026-11-15', 40),
+  ('9f0b3419-05ff-5134-9615-274d458e52a5', 'chief-of-staff-founder', 'REQ-0129', 'Chief of Staff to the Founder', '04c5a0e8-a3bf-58b6-9f78-f306b08ab40e', 'full_time', 'onsite', 'senior', 'Run the founder''s office and our biggest bets.', '## About the role
+You will work directly with the founder: running the operating cadence,
+leading special projects and making sure the company''s biggest bets move.
+
+## What we''re looking for
+- 5+ years in consulting, strategy or a founder''s office
+- Clear writing and the judgement to work across every team', null, null, null, null, false, 'open', 1, '2026-11-04T04:30:00Z', null, 'b65e16aa-53b0-5a24-82a6-0c6cd273224b', null, '{"cost_center": "CC-FO", "hiring_priority": "p1"}'::jsonb, '2026-11-04', 30),
+  ('a63dc669-45cf-5e33-8e70-6ce5a0752eeb', 'finance-analyst-fpa', 'REQ-0150', 'Finance Analyst, FP&A', '59a10ea4-9965-524c-ac8a-8414e25311cc', 'full_time', 'hybrid', 'mid', 'Forecasts, fares and FX for a growing travel business.', '## About the role
+You will build the forecasts and reports the leadership team runs the
+business on, from bookings and margins to FX exposure.
+
+## What we''re looking for
+- 2+ years in FP&A, ideally after a CA, CFA or MBA
+- Excellent with spreadsheets and comfortable with SQL', null, null, null, null, false, 'open', 1, '2026-12-04T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-FIN", "hiring_priority": "p3"}'::jsonb, '2026-12-04', 40),
+  ('3f70acab-5ea4-502b-b952-483623e2449a', 'senior-travel-consultant-europe', 'REQ-0118', 'Senior Travel Consultant, Europe', '3ec92cb7-bd55-54af-bee7-aa1f5db20e37', 'full_time', 'hybrid', 'senior', 'Design itineraries for honeymooners and families.', '## About the role
+You will own the conversation with travellers planning Europe: understand
+what they want, design an itinerary that fits, and guide them to booking.
 
 ## What we''re looking for
 - 3+ years in international leisure travel sales or consulting
-- Deep knowledge of at least three European countries
-- Excellent spoken and written English; another language is a plus
-- A genuine love of travel and of helping people', 600000.0, 900000.0, 'INR', 'year', true, 'open', 1, '2026-11-28T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-TD-EU", "hiring_priority": "p1", "backfill": false}'::jsonb),
-  ('08507028-b0ac-5011-9976-e99f3e515131', 'destination-specialist-southeast-asia', 'TD-0151', 'Destination Specialist, Southeast Asia', '42163f6c-a62f-5be9-87bc-1322ab4609dc', 'full_time', 'hybrid', 'mid', 'Be our go-to expert for Bali, Thailand, Vietnam and beyond, shaping the experiences we offer and the itineraries we design.', '## About the role
-You will curate the best of Southeast Asia for our travellers: discovering
-stays and experiences, keeping our destination content sharp, and helping
-trip designers build itineraries that feel truly local.
-
-## What you''ll do
-- Research and recommend hotels, experiences and routes across the region
-- Work with local partners on quality and pricing
-- Train trip designers and review complex itineraries
-- Visit destinations to keep our knowledge first-hand
-
-## What we''re looking for
-- 2+ years in travel product, destination management or tour operations
-- Lived or travelled extensively in Southeast Asia
-- Strong relationship-building and negotiation skills', null, null, null, null, false, 'open', 1, '2026-12-02T03:00:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-TD-SEA", "hiring_priority": "p2"}'::jsonb),
-  ('32d68ec0-8123-5437-b8df-fa5dd4ed4465', 'backend-engineer-itinerary-platform', 'ENG-0311', 'Backend Engineer, Itinerary Platform', 'ddb01e1a-25ae-5890-a65e-db7615d021dc', 'full_time', 'hybrid', 'senior', 'Build the engine that assembles flights, stays, transfers and activities into millions of personalised itineraries, in real time.', '## About the role
-The Itinerary Platform team owns the services that search, price and
-assemble trips: supplier integrations, our pricing engine and the APIs
-behind the trip builder. You will design new capabilities and make the
-existing ones faster and more reliable.
-
-## What you''ll do
-- Build backend services in TypeScript and Python on Postgres and Kafka
-- Integrate flight, hotel and activity suppliers at scale
-- Improve search and pricing latency on critical traveller journeys
-- Own reliability for what you ship, including on-call
-
-## What we''re looking for
-- 4+ years building production backend systems
-- Strong data modelling and SQL skills
-- Experience with third-party integrations and caching
-- Travel-tech experience is a bonus, not a requirement', 2800000.0, 4200000.0, 'INR', 'year', true, 'open', 1, '2026-11-20T04:30:00Z', null, '54c652d1-48cc-5171-8ec2-4c61251522dd', '275b8600-82e8-571f-839e-198425c1501d', '{"cost_center": "CC-ENG-PLAT", "hiring_priority": "p1", "backfill": false}'::jsonb),
-  ('4b8cf03d-65cd-5074-93ea-b5a3352ce5f0', 'product-designer-trip-builder', 'DES-0042', 'Product Designer, Trip Builder', '55b94759-71c3-5545-a80c-190d717ee4a0', 'full_time', 'remote', 'mid', 'Design the experience travellers use to build and customise their dream trip, on web and mobile.', '## About the role
-Our trip builder is where a vague idea becomes a real holiday. You will
-own its experience end to end, from research with travellers to polished,
-accessible interfaces used by millions.
-
-## What you''ll do
-- Run research with travellers and trip designers
-- Prototype, test and iterate quickly
-- Deliver high-quality UI in our design system
-- Partner closely with engineers through build and launch
-
-## What we''re looking for
-- 3+ years of product design in consumer or marketplace products
-- A portfolio showing end-to-end work
-- Strong interaction design and visual craft', 1800000.0, 2600000.0, 'INR', 'year', true, 'open', 1, '2026-11-25T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-PD", "hiring_priority": "p2"}'::jsonb),
-  ('a59e6a1e-eb31-5b4c-892a-926207744042', 'performance-marketing-manager', 'MKT-0077', 'Performance Marketing Manager', 'a107bf80-23cc-5a6d-9996-62cad03f513e', 'full_time', 'hybrid', 'senior', 'Own paid acquisition across search, social and meta-search, and find the travellers who''ll love what we do.', '## About the role
-You will lead our paid acquisition channels across India and the GCC,
-owning budgets, experiments and growth targets.
-
-## What you''ll do
-- Plan and run campaigns across Google, Meta and travel meta-search
-- Own CAC, ROAS and funnel conversion for your channels
-- Run disciplined experiments on creative, audiences and landing pages
-- Partner with analytics on attribution and forecasting
-
-## What we''re looking for
-- 5+ years in performance marketing, ideally in travel or e-commerce
-- Hands-on with ad platforms and analytics tools
-- Strong commercial judgement and comfort with numbers', 2000000.0, 3000000.0, 'INR', 'year', false, 'open', 1, '2026-12-01T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-MKT", "hiring_priority": "p1"}'::jsonb),
-  ('cd95f8eb-1cfb-5954-bbfc-859cbb337c31', 'on-trip-support-associate', 'CX-0210', 'On-Trip Support Associate (24x7)', 'b8864297-80ec-5d9c-8d24-f8ffe1e0e0d0', 'full_time', 'onsite', 'entry', 'Be the calm voice travellers reach when plans change mid-trip, and solve it before it spoils their holiday.', '## About the role
-Our on-trip support desk looks after travellers while they''re away:
-rebooking missed transfers, finding a new hotel at midnight, or simply
-answering "what time is my pickup?". Rotational shifts, including nights.
-
-## What you''ll do
-- Resolve traveller issues by phone, chat and WhatsApp
-- Coordinate with hotels, transfer partners and airlines in real time
-- Escalate and follow through until every issue is closed
-- Keep travellers informed and reassured
-
-## What we''re looking for
-- Excellent communication in English; Hindi or a regional language is a plus
-- Calm under pressure, with strong problem-solving instincts
-- Comfortable with rotational shifts
-- Freshers welcome', null, null, null, null, false, 'open', 8, '2026-11-30T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-CX", "hiring_priority": "p2"}'::jsonb),
-  ('861887d6-d891-553c-9d25-2d265121a554', 'visa-operations-executive', 'OPS-0058', 'Visa Operations Executive', '90d73453-ffe9-559e-8c08-98d3224ca1e2', 'full_time', 'onsite', 'mid', 'Guide travellers through visa applications for 40+ countries, accurately and on time.', '## About the role
-You will help travellers get the right visa, the first time: checking
-documents, preparing applications and tracking them through to approval.
-
-## What you''ll do
-- Advise travellers on visa requirements and timelines
-- Review documents and prepare applications for Schengen, UK, US and more
-- Coordinate with embassies, VFS and partner agents
-- Keep our visa knowledge base current
-
-## What we''re looking for
-- 2+ years of visa processing experience
-- Strong attention to detail and organisation
-- Clear, reassuring communication', null, null, null, null, false, 'open', 1, '2026-11-18T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-OPS", "hiring_priority": "p3"}'::jsonb),
-  ('39aabc76-583c-51cd-ae2c-eb57220b0b1c', 'travel-design-intern-2027', 'TD-INT-27', 'Travel Design Intern (Summer 2027)', '42163f6c-a62f-5be9-87bc-1322ab4609dc', 'internship', 'onsite', 'entry', 'A paid, 10-week internship learning to design real trips for real travellers, with a mentor and a shot at a full-time offer.', '## About the programme
-Interns join the trip design team for 10 weeks, learn our destinations and
-tools, and design itineraries for real travellers with a mentor''s support.
-
-## What we''re looking for
-- Graduating in 2027 or 2028, any discipline
-- Curious about the world and great with people
-- Clear communication and a love of planning', null, null, null, null, false, 'open', 10, '2026-11-01T04:30:00Z', '2027-02-28T18:29:00Z', 'fc8c9659-bfd1-5640-8e9a-4072f1b58009', null, '{"cost_center": "CC-TD-EC", "hiring_priority": "p3"}'::jsonb),
-  ('d41be540-9fa3-52cc-a8a3-e5d5ab47f687', 'head-of-supply-partnerships', 'OPS-0060', 'Head of Supply Partnerships', '90d73453-ffe9-559e-8c08-98d3224ca1e2', 'full_time', 'hybrid', 'executive', null, 'Draft - pending headcount approval.', null, null, null, null, false, 'draft', 1, null, null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-OPS-SUP", "hiring_priority": "p1"}'::jsonb),
-  ('98e669f4-c117-5542-abf3-c18ee731dabb', 'content-writer-destinations', 'MKT-0061', 'Content Writer, Destinations', 'a107bf80-23cc-5a6d-9996-62cad03f513e', 'contract', 'remote', 'mid', null, 'Write destination guides and itinerary inspiration for our website and app.
-This role has been filled.', null, null, null, null, false, 'closed', 1, '2026-09-01T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-MKT-CNT", "hiring_priority": "p2"}'::jsonb)
+- Deep knowledge of at least three European countries', 600000.0, 900000.0, 'INR', 'year', true, 'open', 1, '2026-11-10T04:30:00Z', null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-TD", "hiring_priority": "p1"}'::jsonb, '2026-11-10', 35),
+  ('4de1906d-063a-500b-a66d-b839ba615fb3', 'product-manager-payments', 'REQ-0152', 'Product Manager, Payments', 'd01bfa20-91b1-5dac-a2ef-a0e70fcec90b', 'full_time', 'hybrid', 'senior', 'Make paying for a trip simple, safe and flexible.', '## About the role
+You will own checkout, EMIs, refunds and payment partners. This req is
+waiting for its hiring sign-off before it goes live.', null, null, null, null, false, 'draft', 1, null, null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-PM", "hiring_priority": "p2"}'::jsonb, '2026-12-03', 45),
+  ('98e669f4-c117-5542-abf3-c18ee731dabb', 'content-writer-destinations', 'REQ-0102', 'Content Writer, Destinations', 'a107bf80-23cc-5a6d-9996-62cad03f513e', 'full_time', 'remote', 'mid', 'Write the destination guides travellers save for later.', '## About the role
+Write and edit destination guides, itineraries and emails.', null, null, null, null, false, 'closed', 1, null, null, 'e0f089b1-f1b6-55db-bd2e-d63200ce4316', null, '{"cost_center": "CC-MKT"}'::jsonb, '2026-09-15', 30)
 on conflict (id) do update set
     slug = excluded.slug,
     requisition_code = excluded.requisition_code,
@@ -374,25 +332,25 @@ on conflict (id) do update set
     closes_at = excluded.closes_at,
     pipeline_id = excluded.pipeline_id,
     application_form_id = excluded.application_form_id,
-    custom_fields = excluded.custom_fields;
+    custom_fields = excluded.custom_fields,
+    opened_at = excluded.opened_at,
+    expected_tat_days = excluded.expected_tat_days;
 
-delete from public.job_locations where job_id in ('3f70acab-5ea4-502b-b952-483623e2449a', '08507028-b0ac-5011-9976-e99f3e515131', '32d68ec0-8123-5437-b8df-fa5dd4ed4465', '4b8cf03d-65cd-5074-93ea-b5a3352ce5f0', 'a59e6a1e-eb31-5b4c-892a-926207744042', 'cd95f8eb-1cfb-5954-bbfc-859cbb337c31', '861887d6-d891-553c-9d25-2d265121a554', '39aabc76-583c-51cd-ae2c-eb57220b0b1c', 'd41be540-9fa3-52cc-a8a3-e5d5ab47f687', '98e669f4-c117-5542-abf3-c18ee731dabb');
+delete from public.job_locations where job_id in ('a5896ee0-e53c-5e4b-a44a-67d7fdce988e', '1fb2fb76-5314-5192-89f2-6373b3ec082e', 'c6caa0e1-3059-53f3-b6e4-9466443ddd75', '6fa9de17-b1d7-5537-9247-0ce78102c470', '2c8fd335-a0d4-5ded-bd55-c8ecf3aed4c4', 'a3d20f71-31a3-55fb-97fa-df19014c57a8', '9f0b3419-05ff-5134-9615-274d458e52a5', 'a63dc669-45cf-5e33-8e70-6ce5a0752eeb', '3f70acab-5ea4-502b-b952-483623e2449a', '4de1906d-063a-500b-a66d-b839ba615fb3', '98e669f4-c117-5542-abf3-c18ee731dabb');
 
 insert into public.job_locations (job_id, location_id)
 values
-  ('3f70acab-5ea4-502b-b952-483623e2449a', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
-  ('08507028-b0ac-5011-9976-e99f3e515131', '81889f63-890c-5fcf-848c-72c7c63e08fa'),
-  ('32d68ec0-8123-5437-b8df-fa5dd4ed4465', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
-  ('32d68ec0-8123-5437-b8df-fa5dd4ed4465', '7ef5d7a8-278e-595a-a649-b0f635ea4c43'),
-  ('4b8cf03d-65cd-5074-93ea-b5a3352ce5f0', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
-  ('4b8cf03d-65cd-5074-93ea-b5a3352ce5f0', '7ef5d7a8-278e-595a-a649-b0f635ea4c43'),
-  ('a59e6a1e-eb31-5b4c-892a-926207744042', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
-  ('a59e6a1e-eb31-5b4c-892a-926207744042', '8f8f4132-2fc9-5133-a2a0-4a61a17b2d5d'),
-  ('cd95f8eb-1cfb-5954-bbfc-859cbb337c31', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
-  ('861887d6-d891-553c-9d25-2d265121a554', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
-  ('39aabc76-583c-51cd-ae2c-eb57220b0b1c', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
-  ('d41be540-9fa3-52cc-a8a3-e5d5ab47f687', '8f8f4132-2fc9-5133-a2a0-4a61a17b2d5d'),
-  ('98e669f4-c117-5542-abf3-c18ee731dabb', '7ef5d7a8-278e-595a-a649-b0f635ea4c43')
+  ('a5896ee0-e53c-5e4b-a44a-67d7fdce988e', '2b11bf43-09f7-50a0-86cf-f67da2b07dad'),
+  ('1fb2fb76-5314-5192-89f2-6373b3ec082e', '30596c99-ba25-5fb7-b88b-95ebdc320d56'),
+  ('c6caa0e1-3059-53f3-b6e4-9466443ddd75', '80c974f6-9a8a-5190-9e02-d397afe84e9f'),
+  ('6fa9de17-b1d7-5537-9247-0ce78102c470', '2b11bf43-09f7-50a0-86cf-f67da2b07dad'),
+  ('2c8fd335-a0d4-5ded-bd55-c8ecf3aed4c4', 'dbf9696e-d59f-5eef-ba8f-a7965bff69b1'),
+  ('a3d20f71-31a3-55fb-97fa-df19014c57a8', '62757879-2bda-5921-95f1-7929069872ee'),
+  ('9f0b3419-05ff-5134-9615-274d458e52a5', '2b11bf43-09f7-50a0-86cf-f67da2b07dad'),
+  ('a63dc669-45cf-5e33-8e70-6ce5a0752eeb', '2b11bf43-09f7-50a0-86cf-f67da2b07dad'),
+  ('3f70acab-5ea4-502b-b952-483623e2449a', '2b11bf43-09f7-50a0-86cf-f67da2b07dad'),
+  ('4de1906d-063a-500b-a66d-b839ba615fb3', '2b11bf43-09f7-50a0-86cf-f67da2b07dad'),
+  ('98e669f4-c117-5542-abf3-c18ee731dabb', '62757879-2bda-5921-95f1-7929069872ee')
 on conflict (job_id, location_id) do nothing;
 
 commit;

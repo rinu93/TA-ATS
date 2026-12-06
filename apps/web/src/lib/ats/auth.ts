@@ -5,7 +5,7 @@ import { cache } from "react";
 
 import { createServerSupabase } from "@/lib/supabase/server";
 
-import type { Staff, StaffRole } from "./types";
+import { DEFAULT_THEME, isTheme, type Staff, type StaffRole } from "./types";
 
 /**
  * The Data Access Layer's entry point: the signed-in staff member, checked
@@ -21,7 +21,7 @@ export const getStaff = cache(async (): Promise<Staff> => {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, email, full_name, job_title, role, is_active")
+    .select("id, email, full_name, job_title, role, is_active, theme")
     .eq("id", auth.user.id)
     .maybeSingle();
   if (!profile || !profile.is_active) redirect("/ats/login?error=no-access");
@@ -32,6 +32,7 @@ export const getStaff = cache(async (): Promise<Staff> => {
     full_name: profile.full_name,
     job_title: profile.job_title,
     role: profile.role,
+    theme: isTheme(profile.theme) ? profile.theme : DEFAULT_THEME,
   } as Staff;
 });
 

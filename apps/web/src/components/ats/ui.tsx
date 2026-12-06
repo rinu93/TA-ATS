@@ -61,7 +61,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <section className={cx("rounded-xl border border-line bg-surface", className)}>
+    <section className={cx("glass rounded-2xl", className)}>
       {title && (
         <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
           <h2 className="text-sm font-semibold">{title}</h2>

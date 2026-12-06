@@ -16,6 +16,7 @@ import os
 import sys
 from pathlib import Path
 
+from .admin import ROLES
 from .content import DEFAULT_CONTENT_DIR, ContentBundle, ContentError, load_content
 from .export import build_seed_sql, fixtures_json
 
@@ -167,9 +168,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     g = sub.add_parser("grant-role", help="give an existing Supabase Auth user an ATS role")
     g.add_argument("--email", required=True)
-    g.add_argument(
-        "--role", required=True, choices=("admin", "recruiter", "hiring_manager", "interviewer")
-    )
+    g.add_argument("--role", required=True, choices=ROLES)
     g.add_argument("--name", help="full name (defaults to one derived from the email)")
     g.add_argument("--database-url", help="defaults to $DATABASE_URL")
     g.set_defaults(func=cmd_grant_role)

@@ -5,6 +5,7 @@ Run with:  TA_TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/po
 
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 import uuid
 from collections.abc import Iterator
@@ -126,7 +127,7 @@ def test_fixtures_match_careers_view(conn: psycopg.Connection[Any], content: Con
 # ---------------------------------------------------------------------------
 def test_anon_reads_content_but_not_internal_tables(conn: psycopg.Connection[Any]) -> None:
     as_anon(conn)
-    assert conn.execute("select count(*) from public.locations").fetchone() == (4,)
+    assert conn.execute("select count(*) from public.locations").fetchone() == (5,)
     assert conn.execute("select count(*) from public.careers_jobs").fetchone()[0] > 0  # type: ignore[index]
     # RLS: no anon policy on jobs/candidates -> zero rows, never an internal column leak.
     assert conn.execute("select count(*) from public.jobs").fetchone() == (0,)
@@ -169,7 +170,7 @@ def test_anon_cannot_insert_candidates_directly(conn: psycopg.Connection[Any]) -
 def test_draft_and_closed_jobs_are_hidden(conn: psycopg.Connection[Any]) -> None:
     as_anon(conn)
     slugs = {r[0] for r in conn.execute("select slug from public.careers_jobs").fetchall()}
-    assert "head-of-supply-partnerships" not in slugs
+    assert "product-manager-payments" not in slugs
     assert "content-writer-destinations" not in slugs
 
 
@@ -206,8 +207,7 @@ def test_submit_uses_job_pipeline(conn: psycopg.Connection[Any]) -> None:
     as_anon(conn)
     app_id = submit(
         conn,
-        job="backend-engineer-itinerary-platform",
-        answers={"work_authorization": "authorized", "proudest_work": "Built a pipeline."},
+        job="chief-of-staff-founder",
     )
     conn.execute("reset role")
     pipeline = conn.execute(
@@ -215,7 +215,7 @@ def test_submit_uses_job_pipeline(conn: psycopg.Connection[Any]) -> None:
            join pipelines p on p.id = s.pipeline_id where a.id = %s""",
         (app_id,),
     ).fetchone()
-    assert pipeline == ("engineering",)
+    assert pipeline == ("leadership",)
 
 
 def test_duplicate_application_rejected(conn: psycopg.Connection[Any]) -> None:
@@ -247,7 +247,7 @@ def test_existing_candidate_data_is_not_overwritten(conn: psycopg.Connection[Any
     )
     submit(
         conn,
-        job="performance-marketing-manager",
+        job="performance-marketing-lead",
         candidate={
             "first_name": "Mallory",
             "last_name": "Evil",
@@ -336,7 +336,7 @@ def test_recruiter_moves_stage_and_history_is_recorded(conn: psycopg.Connection[
     app_id = submit(conn)
     conn.execute("reset role")
     recruiter = as_staff(conn, "recruiter")
-    screen = stable_id("pipeline_stage", "standard", "recruiter-screen")
+    screen = stable_id("pipeline_stage", "standard", "ta-screening")
     conn.execute("update applications set current_stage_id = %s where id = %s", (screen, app_id))
     events = conn.execute(
         """select to_stage_id, moved_by from application_stage_events
@@ -350,7 +350,7 @@ def test_stage_must_belong_to_job_pipeline(conn: psycopg.Connection[Any]) -> Non
     as_anon(conn)
     app_id = submit(conn)  # standard pipeline
     conn.execute("reset role")
-    wrong = stable_id("pipeline_stage", "engineering", "exercise")
+    wrong = stable_id("pipeline_stage", "leadership", "founder-interview")
     with pytest.raises(psycopg.errors.CheckViolation):
         conn.execute("update applications set current_stage_id = %s where id = %s", (wrong, app_id))
 
@@ -402,21 +402,21 @@ def test_move_records_note_on_history(conn: psycopg.Connection[Any]) -> None:
     app_id, recruiter = _new_recruiter_app(conn)
     conn.execute(
         "select move_application(%s, %s, null, %s)",
-        (app_id, _stage("recruiter-screen"), "  Strong destination knowledge "),
+        (app_id, _stage("ta-screening"), "  Strong destination knowledge "),
     )
-    assert _app_state(conn, app_id) == ("recruiter-screen", "active", None)
+    assert _app_state(conn, app_id) == ("ta-screening", "active", None)
     last = conn.execute(
         """select to_stage_id, moved_by, note, status::text from application_stage_events
             where application_id = %s order by created_at desc limit 1""",
         (app_id,),
     ).fetchone()
-    assert last == (_stage("recruiter-screen"), recruiter, "Strong destination knowledge", "active")
+    assert last == (_stage("ta-screening"), recruiter, "Strong destination knowledge", "active")
 
 
 def test_hired_stage_sets_status_and_moving_back_reactivates(conn: psycopg.Connection[Any]) -> None:
     app_id, _ = _new_recruiter_app(conn)
-    conn.execute("select move_application(%s, %s)", (app_id, _stage("hired")))
-    assert _app_state(conn, app_id) == ("hired", "hired", None)
+    conn.execute("select move_application(%s, %s)", (app_id, _stage("joined")))
+    assert _app_state(conn, app_id) == ("joined", "hired", None)
     conn.execute("select move_application(%s, %s)", (app_id, _stage("offer")))
     assert _app_state(conn, app_id) == ("offer", "active", None)
 
@@ -491,7 +491,7 @@ def test_notes_are_authored_by_caller(conn: psycopg.Connection[Any]) -> None:
 
 
 def test_admin_swaps_stage_positions(conn: psycopg.Connection[Any]) -> None:
-    a, b = _stage("hm-interview"), _stage("final-interview")
+    a, b = _stage("hm-interview"), _stage("offer")
     as_staff(conn, "admin")
     conn.execute("select swap_stage_positions(%s, %s)", (a, b))
     pos = dict(
@@ -502,9 +502,157 @@ def test_admin_swaps_stage_positions(conn: psycopg.Connection[Any]) -> None:
     assert pos[a] > pos[b]
     conn.execute("savepoint s")
     with pytest.raises(psycopg.errors.InvalidParameterValue):
-        conn.execute("select swap_stage_positions(%s, %s)", (a, _stage("exercise", "engineering")))
+        conn.execute(
+            "select swap_stage_positions(%s, %s)", (a, _stage("founder-interview", "leadership"))
+        )
     conn.execute("rollback to savepoint s")
     conn.execute("reset role")
     as_staff(conn, "recruiter")
     with pytest.raises(psycopg.errors.InsufficientPrivilege):
         conn.execute("select swap_stage_positions(%s, %s)", (a, b))
+
+
+# ---------------------------------------------------------------------------
+# Requisitions: Expected TAT, sign-off, interview mode, offer steps, themes
+# ---------------------------------------------------------------------------
+def _job(slug: str) -> uuid.UUID:
+    return stable_id("job", slug)
+
+
+def _tat(conn: psycopg.Connection[Any], job_id: uuid.UUID) -> str:
+    row = conn.execute(
+        "select tat_status from requisition_tat where job_id = %s", (job_id,)
+    ).fetchone()
+    assert row is not None
+    return str(row[0])
+
+
+def test_staff_choose_their_own_theme(conn: psycopg.Connection[Any]) -> None:
+    uid = as_staff(conn, "interviewer")
+    conn.execute("update profiles set theme = 'light-ocean' where id = %s", (uid,))
+    assert conn.execute("select theme from profiles where id = %s", (uid,)).fetchone() == (
+        "light-ocean",
+    )
+    with pytest.raises(psycopg.errors.CheckViolation):
+        conn.execute("update profiles set theme = 'neon' where id = %s", (uid,))
+
+
+def test_new_roles_exist(conn: psycopg.Connection[Any]) -> None:
+    as_staff(conn, "sourcer")
+    conn.execute("reset role")
+    as_staff(conn, "scheduler")
+    assert conn.execute("select public.is_staff()").fetchone() == (True,)
+
+
+def test_interview_mode_follows_stage_and_can_be_changed(conn: psycopg.Connection[Any]) -> None:
+    app_id, _ = _new_recruiter_app(conn)
+    conn.execute("select move_application(%s, %s)", (app_id, _stage("ta-screening")))
+    mode = "select interview_mode, offer_step from applications where id = %s"
+    assert conn.execute(mode, (app_id,)).fetchone() == ("virtual", None)
+    conn.execute("select move_application(%s, %s)", (app_id, _stage("hm-interview")))
+    assert conn.execute(mode, (app_id,)).fetchone() == (None, None)  # either: not decided
+    conn.execute("reset role")
+    as_staff(conn, "scheduler")
+    conn.execute("select set_application_details(%s, 'f2f')", (app_id,))
+    assert conn.execute(mode, (app_id,)).fetchone() == ("f2f", None)
+    conn.execute("savepoint s")
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        conn.execute("select set_application_details(%s, null, 'details')", (app_id,))
+    conn.execute("rollback to savepoint s")
+    conn.execute("reset role")
+    as_staff(conn, "interviewer")
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        conn.execute("select set_application_details(%s, 'virtual')", (app_id,))
+
+
+def test_offer_steps(conn: psycopg.Connection[Any]) -> None:
+    app_id, _ = _new_recruiter_app(conn)
+    step = "select offer_step from applications where id = %s"
+    conn.execute("savepoint s")
+    with pytest.raises(psycopg.errors.InvalidParameterValue, match="offer stage"):
+        conn.execute("select set_application_details(%s, null, 'details')", (app_id,))
+    conn.execute("rollback to savepoint s")
+    conn.execute("select move_application(%s, %s)", (app_id, _stage("offer")))
+    assert conn.execute(step, (app_id,)).fetchone() == ("discussion",)
+    conn.execute("select set_application_details(%s, null, 'approvals')", (app_id,))
+    assert conn.execute(step, (app_id,)).fetchone() == ("approvals",)
+    conn.execute("select move_application(%s, %s)", (app_id, _stage("hm-interview")))
+    assert conn.execute(step, (app_id,)).fetchone() == (None,)
+
+
+def test_signoff_gates_opening_a_requisition(conn: psycopg.Connection[Any]) -> None:
+    job = _job("product-manager-payments")  # draft
+    approver = as_staff(conn, "hiring_manager")
+    conn.execute("reset role")
+    as_staff(conn, "recruiter")
+    (signoff,) = conn.execute(
+        """insert into requisition_signoffs (job_id, label, approver_id)
+           values (%s, 'Hiring manager', %s) returning id""",
+        (job, approver),
+    ).fetchone()  # type: ignore[misc]
+    assert _tat(conn, job) == "awaiting_signoff"
+    conn.execute("savepoint s")
+    with pytest.raises(psycopg.errors.CheckViolation, match="sign-off"):
+        conn.execute("update jobs set status = 'open' where id = %s", (job,))
+    conn.execute("rollback to savepoint s")
+
+    # Another hiring manager can't decide it; the named approver can.
+    conn.execute("reset role")
+    as_staff(conn, "hiring_manager")
+    conn.execute("savepoint s")
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        conn.execute("select decide_signoff(%s, true)", (signoff,))
+    conn.execute("rollback to savepoint s")
+    conn.execute("reset role")
+    conn.execute("set local role authenticated")
+    conn.execute("select set_config('request.jwt.claim.sub', %s, true)", (str(approver),))
+    conn.execute("select decide_signoff(%s, true, '  Budget confirmed ')", (signoff,))
+    assert conn.execute(
+        "select status, comment, decided_by from requisition_signoffs where id = %s", (signoff,)
+    ).fetchone() == ("approved", "Budget confirmed", approver)
+
+    conn.execute("reset role")
+    as_staff(conn, "recruiter")
+    conn.execute("update jobs set status = 'open' where id = %s", (job,))
+    assert _tat(conn, job) in ("on_track", "at_risk", "delayed")
+
+
+def test_requisition_tat_statuses(conn: psycopg.Connection[Any]) -> None:
+    job = _job("finance-analyst-fpa")
+    as_staff(conn, "recruiter")
+    sql = "update jobs set opened_at = current_date - %s, expected_tat_days = %s where id = %s"
+    conn.execute(sql, (5, 40, job))
+    assert _tat(conn, job) == "on_track"
+    conn.execute(sql, (35, 40, job))
+    assert _tat(conn, job) == "at_risk"
+    conn.execute(sql, (45, 40, job))
+    assert _tat(conn, job) == "delayed"
+    assert conn.execute(
+        "select days_elapsed, days_past_target from requisition_tat where job_id = %s", (job,)
+    ).fetchone() == (45, 5)
+    conn.execute("update jobs set expected_tat_days = null where id = %s", (job,))
+    assert _tat(conn, job) == "no_target"
+    conn.execute(sql, (10, 40, job))
+    conn.execute("update jobs set status = 'closed' where id = %s", (job,))
+    assert _tat(conn, job) == "met"
+    assert _tat(conn, _job("content-writer-destinations")) == "missed"
+
+
+def test_requisition_tables_are_staff_only(conn: psycopg.Connection[Any]) -> None:
+    as_anon(conn)
+    for sql in (
+        "select count(*) from requisition_kickoffs",
+        "select count(*) from requisition_signoffs",
+        "select count(*) from requisition_tat",
+    ):
+        conn.execute("savepoint s")
+        with contextlib.suppress(psycopg.errors.InsufficientPrivilege):
+            assert conn.execute(sql).fetchone() == (0,)
+        conn.execute("rollback to savepoint s")
+    conn.execute("reset role")
+    as_staff(conn, "hiring_manager")
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        conn.execute(
+            "insert into requisition_kickoffs (job_id) values (%s)",
+            (_job("finance-analyst-fpa"),),
+        )

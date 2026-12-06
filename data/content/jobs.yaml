@@ -1,286 +1,265 @@
 # Seed jobs. Once the ATS is live, jobs are created and edited in the ATS UI.
-# These exist so the careers site has realistic data from day one.
+# These exist so the careers site and the requisition views have realistic data
+# from day one. `opened_at` + `expected_tat_days` drive the TAT status.
 
 jobs:
-  - slug: senior-travel-consultant-europe
-    requisition_code: TD-0142
-    title: Senior Travel Consultant, Europe
-    department: trip-design
-    locations: [bengaluru]
+  - slug: product-manager-trip-planner
+    requisition_code: REQ-0142
+    title: Product Manager, Trip Planner
+    department: product-management
+    locations: [chennai]
     employment_type: full_time
-    workplace_type: onsite
+    workplace_type: hybrid
     experience_level: senior
     status: open
-    published_at: 2026-11-28T04:30:00Z
-    custom_fields: { cost_center: CC-TD-EU, hiring_priority: p1, backfill: false }
-    salary: { min: 600000, max: 900000, currency: INR, period: year, show: true }
-    summary: >-
-      Turn travellers' Europe daydreams into personalised, day-by-day itineraries,
-      and guide them from first call to booking.
+    published_at: 2026-11-18T04:30:00Z
+    opened_at: 2026-11-18
+    expected_tat_days: 45
+    custom_fields: { cost_center: CC-PM, hiring_priority: p1, backfill: false }
+    salary: { min: 2800000, max: 3600000, currency: INR, period: year, show: false }
+    summary: Shape how a million travellers plan their trips.
     description_md: |
       ## About the role
-      You will own the conversation with travellers planning trips to Europe:
-      understanding what they want, designing an itinerary that fits, and
-      guiding them confidently to booking. You will be the expert they trust.
+      You will own the Trip Planner: the place where a traveller turns an idea
+      into a day-by-day plan. You will work with engineering, design, catalog
+      and sales to decide what we build next and why.
 
       ## What you'll do
-      - Consult with travellers by phone, chat and video to understand their trip
-      - Design and refine personalised itineraries on our trip-builder platform
-      - Advise on routes, stays, experiences, visas and budgets
-      - Convert enquiries into bookings and hit monthly targets
-      - Share destination knowledge with the wider trip design team
+      - Talk to travellers every week and turn what you learn into a roadmap
+      - Write clear specs and make trade-offs with engineering and design
+      - Measure what ships and decide what to double down on
 
       ## What we're looking for
-      - 3+ years in international leisure travel sales or consulting
-      - Deep knowledge of at least three European countries
-      - Excellent spoken and written English; another language is a plus
-      - A genuine love of travel and of helping people
+      - 4+ years in product management, ideally consumer or marketplace
+      - Comfortable with data: you can write a query or read a dashboard
+      - A love of travel helps
 
-  - slug: destination-specialist-southeast-asia
-    requisition_code: TD-0151
-    title: Destination Specialist, Southeast Asia
-    department: trip-design
-    locations: [singapore]
+  - slug: senior-backend-engineer-itinerary-platform
+    requisition_code: REQ-0131
+    title: Senior Backend Engineer, Itinerary Platform
+    department: engineering
+    locations: [bengaluru]
+    employment_type: full_time
+    workplace_type: hybrid
+    experience_level: senior
+    status: open
+    published_at: 2026-11-01T04:30:00Z
+    opened_at: 2026-11-01
+    expected_tat_days: 30
+    application_form: engineering
+    custom_fields: { cost_center: CC-ENG, hiring_priority: p1 }
+    salary: { min: 3000000, max: 4200000, currency: INR, period: year }
+    summary: Build the engine behind every personalised plan.
+    description_md: |
+      ## About the role
+      The Itinerary Platform searches, prices and assembles trips from flights,
+      stays, transfers and activities. You will design and run the services
+      behind it.
+
+      ## What you'll do
+      - Build reliable APIs for search, pricing and booking
+      - Improve performance and cost across our data stores
+      - Mentor engineers and review designs
+
+      ## What we're looking for
+      - 5+ years building backend systems in production
+      - Strong with SQL and at least one of TypeScript, Python, Go or Kotlin
+
+  - slug: android-developer-kotlin
+    requisition_code: REQ-0147
+    title: Android Developer (Kotlin)
+    department: developers
+    locations: [hyderabad]
     employment_type: full_time
     workplace_type: hybrid
     experience_level: mid
     status: open
-    published_at: 2026-12-02T03:00:00Z
-    custom_fields: { cost_center: CC-TD-SEA, hiring_priority: p2 }
-    summary: >-
-      Be our go-to expert for Bali, Thailand, Vietnam and beyond, shaping the
-      experiences we offer and the itineraries we design.
+    published_at: 2026-11-25T04:30:00Z
+    opened_at: 2026-11-25
+    expected_tat_days: 40
+    application_form: engineering
+    custom_fields: { cost_center: CC-APP, hiring_priority: p2 }
+    summary: Ship the app travellers open at the airport.
     description_md: |
       ## About the role
-      You will curate the best of Southeast Asia for our travellers: discovering
-      stays and experiences, keeping our destination content sharp, and helping
-      trip designers build itineraries that feel truly local.
-
-      ## What you'll do
-      - Research and recommend hotels, experiences and routes across the region
-      - Work with local partners on quality and pricing
-      - Train trip designers and review complex itineraries
-      - Visit destinations to keep our knowledge first-hand
+      Our Android app is how most travellers check their trip on the go. You
+      will build features end to end, from boarding passes to live support chat.
 
       ## What we're looking for
-      - 2+ years in travel product, destination management or tour operations
-      - Lived or travelled extensively in Southeast Asia
-      - Strong relationship-building and negotiation skills
+      - 3+ years of Android development with Kotlin and Jetpack Compose
+      - Care for performance on low-end devices and patchy networks
 
-  - slug: backend-engineer-itinerary-platform
-    requisition_code: ENG-0311
-    title: Backend Engineer, Itinerary Platform
-    department: engineering
-    locations: [bengaluru, remote]
+  - slug: catalog-specialist-hotels
+    requisition_code: REQ-0136
+    title: Catalog Specialist, Hotels
+    department: catalog
+    locations: [chennai]
+    employment_type: full_time
+    workplace_type: onsite
+    experience_level: mid
+    status: open
+    published_at: 2026-11-12T04:30:00Z
+    opened_at: 2026-11-12
+    expected_tat_days: 30
+    custom_fields: { cost_center: CC-CAT, hiring_priority: p2 }
+    summary: Make 40,000 properties bookable and beautiful.
+    description_md: |
+      ## About the role
+      You will keep our hotel catalog accurate and appealing: room types,
+      photos, amenities, policies and rates, so travellers book with confidence.
+
+      ## What we're looking for
+      - 2+ years in hotel content, OTA catalog or travel operations
+      - An eye for detail and comfort with spreadsheets
+
+  - slug: sales-manager-corporate-travel
+    requisition_code: REQ-0144
+    title: Sales Manager, Corporate Travel
+    department: sales
+    locations: [mumbai]
     employment_type: full_time
     workplace_type: hybrid
     experience_level: senior
     status: open
     published_at: 2026-11-20T04:30:00Z
-    pipeline: engineering
-    application_form: engineering
-    custom_fields: { cost_center: CC-ENG-PLAT, hiring_priority: p1, backfill: false }
-    salary: { min: 2800000, max: 4200000, currency: INR, period: year, show: true }
-    summary: >-
-      Build the engine that assembles flights, stays, transfers and activities
-      into millions of personalised itineraries, in real time.
+    opened_at: 2026-11-20
+    expected_tat_days: 45
+    custom_fields: { cost_center: CC-SALES, hiring_priority: p1 }
+    summary: Win and grow India's fastest-moving companies.
     description_md: |
       ## About the role
-      The Itinerary Platform team owns the services that search, price and
-      assemble trips: supplier integrations, our pricing engine and the APIs
-      behind the trip builder. You will design new capabilities and make the
-      existing ones faster and more reliable.
-
-      ## What you'll do
-      - Build backend services in TypeScript and Python on Postgres and Kafka
-      - Integrate flight, hotel and activity suppliers at scale
-      - Improve search and pricing latency on critical traveller journeys
-      - Own reliability for what you ship, including on-call
+      You will bring companies onto Tripigo for their team travel, offsites and
+      incentive trips, and grow those accounts year after year.
 
       ## What we're looking for
-      - 4+ years building production backend systems
-      - Strong data modelling and SQL skills
-      - Experience with third-party integrations and caching
-      - Travel-tech experience is a bonus, not a requirement
+      - 5+ years in B2B sales, ideally corporate travel or SaaS
+      - A strong network across Mumbai's mid-size and large companies
 
-  - slug: product-designer-trip-builder
-    requisition_code: DES-0042
-    title: Product Designer, Trip Builder
-    department: product-design
-    locations: [bengaluru, remote]
+  - slug: performance-marketing-lead
+    requisition_code: REQ-0139
+    title: Performance Marketing Lead
+    department: marketing
+    locations: [pune]
     employment_type: full_time
-    workplace_type: remote
+    workplace_type: hybrid
+    experience_level: lead
+    status: open
+    published_at: 2026-11-15T04:30:00Z
+    opened_at: 2026-11-15
+    expected_tat_days: 40
+    custom_fields: { cost_center: CC-MKT, hiring_priority: p2 }
+    summary: Turn wanderlust into bookings across every channel.
+    description_md: |
+      ## About the role
+      You will own paid acquisition across search, social and affiliates, with
+      a clear budget and a clear target for profitable bookings.
+
+      ## What we're looking for
+      - 6+ years in performance marketing, ideally travel or e-commerce
+      - Hands-on with ad platforms, attribution and experimentation
+
+  - slug: chief-of-staff-founder
+    requisition_code: REQ-0129
+    title: Chief of Staff to the Founder
+    department: founders-office
+    locations: [chennai]
+    employment_type: full_time
+    workplace_type: onsite
+    experience_level: senior
+    status: open
+    published_at: 2026-11-04T04:30:00Z
+    opened_at: 2026-11-04
+    expected_tat_days: 30
+    pipeline: leadership
+    custom_fields: { cost_center: CC-FO, hiring_priority: p1 }
+    summary: Run the founder's office and our biggest bets.
+    description_md: |
+      ## About the role
+      You will work directly with the founder: running the operating cadence,
+      leading special projects and making sure the company's biggest bets move.
+
+      ## What we're looking for
+      - 5+ years in consulting, strategy or a founder's office
+      - Clear writing and the judgement to work across every team
+
+  - slug: finance-analyst-fpa
+    requisition_code: REQ-0150
+    title: "Finance Analyst, FP&A"
+    department: finance
+    locations: [chennai]
+    employment_type: full_time
+    workplace_type: hybrid
     experience_level: mid
     status: open
-    published_at: 2026-11-25T04:30:00Z
-    custom_fields: { cost_center: CC-PD, hiring_priority: p2 }
-    salary: { min: 1800000, max: 2600000, currency: INR, period: year, show: true }
-    summary: >-
-      Design the experience travellers use to build and customise their dream
-      trip, on web and mobile.
+    published_at: 2026-12-04T04:30:00Z
+    opened_at: 2026-12-04
+    expected_tat_days: 40
+    custom_fields: { cost_center: CC-FIN, hiring_priority: p3 }
+    summary: Forecasts, fares and FX for a growing travel business.
     description_md: |
       ## About the role
-      Our trip builder is where a vague idea becomes a real holiday. You will
-      own its experience end to end, from research with travellers to polished,
-      accessible interfaces used by millions.
-
-      ## What you'll do
-      - Run research with travellers and trip designers
-      - Prototype, test and iterate quickly
-      - Deliver high-quality UI in our design system
-      - Partner closely with engineers through build and launch
+      You will build the forecasts and reports the leadership team runs the
+      business on, from bookings and margins to FX exposure.
 
       ## What we're looking for
-      - 3+ years of product design in consumer or marketplace products
-      - A portfolio showing end-to-end work
-      - Strong interaction design and visual craft
+      - 2+ years in FP&A, ideally after a CA, CFA or MBA
+      - Excellent with spreadsheets and comfortable with SQL
 
-  - slug: performance-marketing-manager
-    requisition_code: MKT-0077
-    title: Performance Marketing Manager
-    department: marketing
-    locations: [bengaluru, dubai]
+  - slug: senior-travel-consultant-europe
+    requisition_code: REQ-0118
+    title: Senior Travel Consultant, Europe
+    department: travel-design
+    locations: [chennai]
     employment_type: full_time
     workplace_type: hybrid
     experience_level: senior
     status: open
-    published_at: 2026-12-01T04:30:00Z
-    custom_fields: { cost_center: CC-MKT, hiring_priority: p1 }
-    salary: { min: 2000000, max: 3000000, currency: INR, period: year, show: false }
-    summary: >-
-      Own paid acquisition across search, social and meta-search, and find the
-      travellers who'll love what we do.
+    published_at: 2026-11-10T04:30:00Z
+    opened_at: 2026-11-10
+    expected_tat_days: 35
+    custom_fields: { cost_center: CC-TD, hiring_priority: p1 }
+    salary: { min: 600000, max: 900000, currency: INR, period: year, show: true }
+    summary: Design itineraries for honeymooners and families.
     description_md: |
       ## About the role
-      You will lead our paid acquisition channels across India and the GCC,
-      owning budgets, experiments and growth targets.
-
-      ## What you'll do
-      - Plan and run campaigns across Google, Meta and travel meta-search
-      - Own CAC, ROAS and funnel conversion for your channels
-      - Run disciplined experiments on creative, audiences and landing pages
-      - Partner with analytics on attribution and forecasting
+      You will own the conversation with travellers planning Europe: understand
+      what they want, design an itinerary that fits, and guide them to booking.
 
       ## What we're looking for
-      - 5+ years in performance marketing, ideally in travel or e-commerce
-      - Hands-on with ad platforms and analytics tools
-      - Strong commercial judgement and comfort with numbers
+      - 3+ years in international leisure travel sales or consulting
+      - Deep knowledge of at least three European countries
 
-  - slug: on-trip-support-associate
-    requisition_code: CX-0210
-    title: On-Trip Support Associate (24x7)
-    department: customer-experience
-    locations: [bengaluru]
-    employment_type: full_time
-    workplace_type: onsite
-    experience_level: entry
-    status: open
-    headcount: 8
-    published_at: 2026-11-30T04:30:00Z
-    custom_fields: { cost_center: CC-CX, hiring_priority: p2 }
-    summary: >-
-      Be the calm voice travellers reach when plans change mid-trip, and solve it
-      before it spoils their holiday.
-    description_md: |
-      ## About the role
-      Our on-trip support desk looks after travellers while they're away:
-      rebooking missed transfers, finding a new hotel at midnight, or simply
-      answering "what time is my pickup?". Rotational shifts, including nights.
-
-      ## What you'll do
-      - Resolve traveller issues by phone, chat and WhatsApp
-      - Coordinate with hotels, transfer partners and airlines in real time
-      - Escalate and follow through until every issue is closed
-      - Keep travellers informed and reassured
-
-      ## What we're looking for
-      - Excellent communication in English; Hindi or a regional language is a plus
-      - Calm under pressure, with strong problem-solving instincts
-      - Comfortable with rotational shifts
-      - Freshers welcome
-
-  - slug: visa-operations-executive
-    requisition_code: OPS-0058
-    title: Visa Operations Executive
-    department: operations
-    locations: [bengaluru]
-    employment_type: full_time
-    workplace_type: onsite
-    experience_level: mid
-    status: open
-    published_at: 2026-11-18T04:30:00Z
-    custom_fields: { cost_center: CC-OPS, hiring_priority: p3 }
-    summary: >-
-      Guide travellers through visa applications for 40+ countries, accurately
-      and on time.
-    description_md: |
-      ## About the role
-      You will help travellers get the right visa, the first time: checking
-      documents, preparing applications and tracking them through to approval.
-
-      ## What you'll do
-      - Advise travellers on visa requirements and timelines
-      - Review documents and prepare applications for Schengen, UK, US and more
-      - Coordinate with embassies, VFS and partner agents
-      - Keep our visa knowledge base current
-
-      ## What we're looking for
-      - 2+ years of visa processing experience
-      - Strong attention to detail and organisation
-      - Clear, reassuring communication
-
-  - slug: travel-design-intern-2027
-    requisition_code: TD-INT-27
-    title: Travel Design Intern (Summer 2027)
-    department: trip-design
-    locations: [bengaluru]
-    employment_type: internship
-    workplace_type: onsite
-    experience_level: entry
-    status: open
-    headcount: 10
-    published_at: 2026-11-01T04:30:00Z
-    closes_at: 2027-02-28T18:29:00Z
-    pipeline: early-careers
-    custom_fields: { cost_center: CC-TD-EC, hiring_priority: p3 }
-    summary: >-
-      A paid, 10-week internship learning to design real trips for real
-      travellers, with a mentor and a shot at a full-time offer.
-    description_md: |
-      ## About the programme
-      Interns join the trip design team for 10 weeks, learn our destinations and
-      tools, and design itineraries for real travellers with a mentor's support.
-
-      ## What we're looking for
-      - Graduating in 2027 or 2028, any discipline
-      - Curious about the world and great with people
-      - Clear communication and a love of planning
-
-  # Not shown on the careers site: still being approved.
-  - slug: head-of-supply-partnerships
-    requisition_code: OPS-0060
-    title: Head of Supply Partnerships
-    department: operations
-    locations: [dubai]
+  - slug: product-manager-payments
+    requisition_code: REQ-0152
+    title: Product Manager, Payments
+    department: product-management
+    locations: [chennai]
     employment_type: full_time
     workplace_type: hybrid
-    experience_level: executive
+    experience_level: senior
     status: draft
-    custom_fields: { cost_center: CC-OPS-SUP, hiring_priority: p1 }
-    description_md: Draft - pending headcount approval.
+    opened_at: 2026-12-03
+    expected_tat_days: 45
+    custom_fields: { cost_center: CC-PM, hiring_priority: p2 }
+    summary: Make paying for a trip simple, safe and flexible.
+    description_md: |
+      ## About the role
+      You will own checkout, EMIs, refunds and payment partners. This req is
+      waiting for its hiring sign-off before it goes live.
 
-  # Not shown on the careers site: filled.
   - slug: content-writer-destinations
-    requisition_code: MKT-0061
+    requisition_code: REQ-0102
     title: Content Writer, Destinations
     department: marketing
-    locations: [remote]
-    employment_type: contract
+    locations: [pune]
+    employment_type: full_time
     workplace_type: remote
     experience_level: mid
     status: closed
-    published_at: 2026-09-01T04:30:00Z
-    custom_fields: { cost_center: CC-MKT-CNT, hiring_priority: p2 }
+    opened_at: 2026-09-15
+    expected_tat_days: 30
+    custom_fields: { cost_center: CC-MKT }
+    summary: Write the destination guides travellers save for later.
     description_md: |
-      Write destination guides and itinerary inspiration for our website and app.
-      This role has been filled.
+      ## About the role
+      Write and edit destination guides, itineraries and emails.
