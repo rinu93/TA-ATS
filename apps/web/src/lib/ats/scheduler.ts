@@ -1,6 +1,6 @@
 import "server-only";
 
-import { addDays, weekStart, zonedParts, zonedToInstant, type SuggestedSlot } from "@/lib/scheduling/time";
+import { addDays, upcomingWorkWeek, weekStart, zonedParts, zonedToInstant, type SuggestedSlot } from "@/lib/scheduling/time";
 
 import { db, getStaff } from "./auth";
 import {
@@ -193,6 +193,8 @@ export interface SchedulerHome {
   queue: QueueRow[];
   conflicts: ConflictView[];
   load: { profile_id: string; name: string; count: number }[];
+  /** The week the load covers: this week, or next week once this one's working days are over. */
+  loadWeek: { monday: string; next: boolean };
   weeklyCap: number;
   mine: Interview[];
   stats: {
@@ -218,6 +220,9 @@ export async function getSchedulerHome(day: string | null): Promise<SchedulerHom
   const monday = weekStart(today);
   const weekFrom = zonedToInstant(monday, "00:00", tz)!;
   const weekTo = zonedToInstant(addDays(monday, 7), "00:00", tz)!;
+  const loadWeek = upcomingWorkWeek(today, setup.settings.work_days);
+  const loadFrom = zonedToInstant(loadWeek.monday, "00:00", tz)!;
+  const loadTo = zonedToInstant(addDays(loadWeek.monday, 7), "00:00", tz)!;
   const now = new Date().toISOString();
   const monthAgo = new Date(Date.now() - 30 * 86_400_000).toISOString();
   const fortnight = new Date(Date.now() + 14 * 86_400_000).toISOString();
@@ -234,10 +239,10 @@ export async function getSchedulerHome(day: string | null): Promise<SchedulerHom
     supabase.from("interview_conflicts").select("*").order("starts_at").limit(50),
     supabase
       .from("interviews")
-      .select("id, booked_by_candidate, panel:interview_panelists(profile_id, person:profiles(full_name))")
+      .select("id, starts_at, booked_by_candidate, panel:interview_panelists(profile_id, person:profiles(full_name))")
       .in("status", ["scheduled", "completed"])
       .gte("starts_at", weekFrom)
-      .lt("starts_at", weekTo),
+      .lt("starts_at", loadTo),
     supabase.from("interviews").select("status").in("status", ["completed", "no_show"]).gte("starts_at", monthAgo).lt("starts_at", now),
     supabase
       .from("interview_panelists")
@@ -252,11 +257,15 @@ export async function getSchedulerHome(day: string | null): Promise<SchedulerHom
   const outcomes = check(outcomeRes, "outcomes") as Row[];
   const myIds = (check(mineRes, "my interviews") as Row[]).map((r) => r.interview_id as string);
 
-  // Interviewer load this week.
+  // Self-booked counts this calendar week; interviewer load covers the
+  // upcoming work week, so on a weekend it shows next week's panels.
+  const at = (w: Row) => new Date(w.starts_at as string).getTime();
+  const inRange = (w: Row, from: string, to: string) => at(w) >= Date.parse(from) && at(w) < Date.parse(to);
   const load = new Map<string, { profile_id: string; name: string; count: number }>();
   let selfBooked = 0;
   for (const w of weekRows) {
-    if (w.booked_by_candidate) selfBooked += 1;
+    if (w.booked_by_candidate && inRange(w, weekFrom, weekTo)) selfBooked += 1;
+    if (!inRange(w, loadFrom, loadTo)) continue;
     for (const p of (w.panel as Row[]) ?? []) {
       const id = p.profile_id as string;
       const name = (one(p.person)?.full_name as string) ?? "Former staff";
@@ -340,6 +349,7 @@ export async function getSchedulerHome(day: string | null): Promise<SchedulerHom
     queue,
     conflicts,
     load: [...load.values()].sort((a, b) => b.count - a.count).slice(0, 8),
+    loadWeek,
     weeklyCap: setup.settings.max_per_interviewer_per_day * setup.settings.work_days.length,
     mine: (check(mineFull, "my interviews") as Row[]).map(toInterview),
     stats: {
@@ -551,5 +561,70 @@ export async function listTimeAway(): Promise<{ mine: TimeAway[]; team: TimeAway
     mine: all.filter((t) => t.profile_id === staff.id),
     team: all.filter((t) => t.profile_id !== staff.id),
     staff: (check(people, "staff") as Row[]).map((p) => ({ id: p.id as string, name: p.full_name as string })),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// An interviewer's own home: their panels, what to wrap up, their time away
+// ---------------------------------------------------------------------------
+export interface MyInterviews {
+  timeZone: string;
+  today: string;
+  /** Scheduled and not yet over, or waiting for the candidate to pick a time, next 2 weeks. */
+  upcoming: Interview[];
+  /** Over but still marked scheduled: the panel should mark them completed. */
+  toWrapUp: Interview[];
+  completedLast30: number;
+  away: TimeAway[];
+}
+
+export async function getMyInterviews(): Promise<MyInterviews> {
+  const staff = await getStaff();
+  const supabase = await db();
+  const setup = await getSchedulingSetup();
+  const tz = setup.settings.timezone;
+  const now = Date.now();
+  const monthAgo = new Date(now - 30 * 86_400_000).toISOString();
+  const fortnight = new Date(now + 14 * 86_400_000).toISOString();
+
+  const [panelRes, awayRes] = await Promise.all([
+    supabase.from("interview_panelists").select("interview_id").eq("profile_id", staff.id),
+    supabase
+      .from("staff_time_away")
+      .select("id, profile_id, starts_at, ends_at, reason")
+      .eq("profile_id", staff.id)
+      .gte("ends_at", new Date(now).toISOString())
+      .order("starts_at")
+      .limit(20),
+  ]);
+  const ids = (check(panelRes, "your panels") as Row[]).map((r) => r.interview_id as string);
+  const rows = ids.length
+    ? (check(
+        await supabase
+          .from("interviews")
+          .select(INTERVIEW_SELECT)
+          .in("id", ids.slice(0, 500))
+          .in("status", ["scheduled", "completed", "awaiting_candidate"])
+          .or(`starts_at.is.null,and(starts_at.gte.${monthAgo},starts_at.lt.${fortnight})`)
+          .order("starts_at", { nullsFirst: false }),
+        "your interviews",
+      ) as Row[])
+    : [];
+  const all = rows.map(toInterview);
+  const over = (i: Interview) => Boolean(i.ends_at) && Date.parse(i.ends_at!) < now;
+  return {
+    timeZone: tz,
+    today: zonedParts(new Date(now), tz).date,
+    upcoming: all.filter((i) => i.status === "awaiting_candidate" || (i.status === "scheduled" && !over(i))),
+    toWrapUp: all.filter((i) => i.status === "scheduled" && over(i)),
+    completedLast30: all.filter((i) => i.status === "completed").length,
+    away: (check(awayRes, "your time away") as Row[]).map((r) => ({
+      id: r.id as string,
+      profile_id: r.profile_id as string,
+      person: staff.full_name,
+      starts_at: r.starts_at as string,
+      ends_at: r.ends_at as string,
+      reason: (r.reason as string) ?? null,
+    })),
   };
 }

@@ -89,6 +89,17 @@ export function weekStart(date: string): string {
   return addDays(date, 1 - isoWeekdayOf(date));
 }
 
+/**
+ * The Monday of the week a "this week" summary should cover: this week while
+ * any of its working days are left, otherwise next week. On a Sunday with
+ * Monday to Friday working days, that is tomorrow's week.
+ */
+export function upcomingWorkWeek(today: string, workDays: number[]): { monday: string; next: boolean } {
+  const monday = weekStart(today);
+  const weekday = isoWeekdayOf(today);
+  return workDays.some((d) => d >= weekday) ? { monday, next: false } : { monday: addDays(monday, 7), next: true };
+}
+
 export function timeToMinutes(time: string): number {
   const [h, m] = time.split(":").map(Number);
   return (h ?? 0) * 60 + (m ?? 0);

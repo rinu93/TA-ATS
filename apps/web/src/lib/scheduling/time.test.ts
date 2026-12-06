@@ -8,6 +8,7 @@ import {
   isoWeekdayOf,
   rangeLabel,
   slotLabel,
+  upcomingWorkWeek,
   weekStart,
   zonedParts,
   zonedToInstant,
@@ -84,4 +85,12 @@ test("calendar file is valid, escaped and folded", () => {
   for (const line of ics.split("\r\n")) assert.ok(new TextEncoder().encode(line).length <= 75, line);
   assert.ok(ics.includes("\r\n "), "long description is folded");
   assert.match(buildIcs({ uid: "x", start: "2026-12-08T09:30:00Z", end: "2026-12-08T11:00:00Z", summary: "x", status: "CANCELLED" }), /METHOD:CANCEL/);
+});
+
+test("upcoming work week: skips a week whose working days are over", () => {
+  const weekdays = [1, 2, 3, 4, 5];
+  assert.deepEqual(upcomingWorkWeek("2026-12-04", weekdays), { monday: "2026-11-30", next: false }); // Friday
+  assert.deepEqual(upcomingWorkWeek("2026-12-05", weekdays), { monday: "2026-12-07", next: true }); // Saturday
+  assert.deepEqual(upcomingWorkWeek("2026-12-06", weekdays), { monday: "2026-12-07", next: true }); // Sunday
+  assert.deepEqual(upcomingWorkWeek("2026-12-05", [1, 2, 3, 4, 5, 6]), { monday: "2026-11-30", next: false });
 });
