@@ -93,3 +93,40 @@ body {
     animation: none !important;
   }
 }
+
+/*
+ * ATS theme. The ATS is a generic product, so it ignores the careers brand and
+ * uses one neutral dark palette for every customer.
+ */
+.ats {
+  --brand: #7c93ff;
+  --brand-foreground: #0b0d12;
+  --accent: #38bdf8;
+  --paper: #0b0d12;
+  --surface: #13161e;
+  --ink: #e7e9ef;
+  --muted: #9aa2b1;
+  --line: #262b38;
+  --danger: #fca5a5;
+  --success: #86efac;
+  --warning: #fcd34d;
+  --heading-font: var(--font-geist-sans);
+  color-scheme: dark;
+  background: var(--paper);
+  color: var(--ink);
+}
+.ats .bg-raised {
+  background-color: color-mix(in oklab, var(--surface) 70%, var(--line));
+}
+.ats .text-success {
+  color: var(--success);
+}
+.ats .text-warning {
+  color: var(--warning);
+}
+.ats .bg-success-soft {
+  background-color: color-mix(in oklab, var(--success) 14%, var(--surface));
+}
+.ats .bg-warning-soft {
+  background-color: color-mix(in oklab, var(--warning) 14%, var(--surface));
+}

@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Fraunces, Geist } from "next/font/google";
 import type { CSSProperties } from "react";
 
-import { SiteFooter } from "@/components/careers/site-footer";
-import { SiteHeader } from "@/components/careers/site-header";
 import { getCompany } from "@/lib/careers/data";
 import { siteUrl } from "@/lib/site";
 
@@ -59,11 +57,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <SiteHeader company={company} />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter company={company} />
+        {children}
       </body>
     </html>
   );

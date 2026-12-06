@@ -4,6 +4,9 @@ ta-data validate                 # check data/content/*.yaml
 ta-data build                    # validate + write web fixtures + supabase/seed.sql
 ta-data build --check            # fail if generated files are out of date (CI)
 ta-data seed --database-url ...  # apply seed directly to a Postgres database
+ta-data grant-role --email a@b.co --role admin   # give an existing auth user ATS access
+ta-data revoke --email a@b.co    # deactivate a staff member
+ta-data demo-data [--remove]     # load (or remove) demo candidates; never in production
 """
 
 from __future__ import annotations
@@ -85,6 +88,64 @@ def cmd_seed(args: argparse.Namespace) -> int:
     return 0
 
 
+def _db_url(args: argparse.Namespace) -> str | None:
+    url = args.database_url or os.environ.get("DATABASE_URL")
+    if not url:
+        print("Pass --database-url or set DATABASE_URL", file=sys.stderr)
+    return url
+
+
+def cmd_grant_role(args: argparse.Namespace) -> int:
+    import psycopg
+
+    from .admin import AdminError, grant_role
+
+    url = _db_url(args)
+    if not url:
+        return 2
+    with psycopg.connect(url) as conn:
+        try:
+            outcome = grant_role(conn, args.email, args.role, args.name)
+        except AdminError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+    print(f"{outcome}: {args.email} is now {args.role}")
+    return 0
+
+
+def cmd_revoke(args: argparse.Namespace) -> int:
+    import psycopg
+
+    from .admin import revoke_access
+
+    url = _db_url(args)
+    if not url:
+        return 2
+    with psycopg.connect(url) as conn:
+        if not revoke_access(conn, args.email):
+            print(f"No staff profile for {args.email}", file=sys.stderr)
+            return 1
+    print(f"deactivated: {args.email}")
+    return 0
+
+
+def cmd_demo_data(args: argparse.Namespace) -> int:
+    import psycopg
+
+    from .demo import load_demo_data, remove_demo_data
+
+    url = _db_url(args)
+    if not url:
+        return 2
+    with psycopg.connect(url) as conn:
+        if args.remove:
+            print(f"removed {remove_demo_data(conn)} demo candidates")
+            return 0
+        counts = load_demo_data(conn, per_job=args.per_job)
+    print(", ".join(f"{v} {k}" for k, v in counts.items()))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ta-data", description=__doc__.split("\n")[0])
     parser.add_argument(
@@ -103,6 +164,26 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("seed", help="apply content to a Postgres database")
     s.add_argument("--database-url", help="defaults to $DATABASE_URL")
     s.set_defaults(func=cmd_seed)
+
+    g = sub.add_parser("grant-role", help="give an existing Supabase Auth user an ATS role")
+    g.add_argument("--email", required=True)
+    g.add_argument(
+        "--role", required=True, choices=("admin", "recruiter", "hiring_manager", "interviewer")
+    )
+    g.add_argument("--name", help="full name (defaults to one derived from the email)")
+    g.add_argument("--database-url", help="defaults to $DATABASE_URL")
+    g.set_defaults(func=cmd_grant_role)
+
+    r = sub.add_parser("revoke", help="deactivate a staff member")
+    r.add_argument("--email", required=True)
+    r.add_argument("--database-url", help="defaults to $DATABASE_URL")
+    r.set_defaults(func=cmd_revoke)
+
+    d = sub.add_parser("demo-data", help="load demo candidates (never in production)")
+    d.add_argument("--remove", action="store_true", help="remove demo candidates instead")
+    d.add_argument("--per-job", type=int, default=9)
+    d.add_argument("--database-url", help="defaults to $DATABASE_URL")
+    d.set_defaults(func=cmd_demo_data)
     return parser
 
 

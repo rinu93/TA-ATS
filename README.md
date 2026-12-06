@@ -5,7 +5,7 @@ An end-to-end Talent Acquisition suite for a single company:
 | Module | Status |
 | --- | --- |
 | **Careers site**: About, Culture, Locations, Jobs, job pages, apply form | ✅ Milestone 1 |
-| **ATS**: configurable pipelines, custom fields, application forms, rejection reasons | 🟡 Data model, security and intake done; recruiter UI next |
+| **ATS**: staff sign-in, jobs, pipeline boards, candidate profiles, notes, settings | ✅ Milestone 2 |
 | **Engagement**: interview scheduling, interviewer feedback | ⏳ Planned |
 | **Offer**: offer creation, approvals, letters, acceptance | ⏳ Planned |
 
@@ -13,7 +13,7 @@ An end-to-end Talent Acquisition suite for a single company:
 
 | Layer | Tech | Where |
 | --- | --- | --- |
-| Web (careers site, later ATS UI) | Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4 | [`apps/web`](apps/web) |
+| Web (careers site and ATS) | Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4 | [`apps/web`](apps/web) |
 | Database, auth, file storage | Supabase (Postgres 17, RLS, Storage) | [`supabase`](supabase) |
 | Data engineering, modelling, validation | Python 3.12, Pydantic 2, psycopg 3, uv | [`data`](data) |
 | Hosting | Vercel (web) + Supabase (data) | — |
@@ -21,9 +21,12 @@ An end-to-end Talent Acquisition suite for a single company:
 ```
 .
 ├── apps/web/                  Next.js app
-│   ├── src/app/               Routes: /, /about, /culture, /locations, /jobs, /jobs/[slug]
-│   ├── src/components/careers Careers-site template components
+│   ├── src/app/(careers)/     Careers site: /, /about, /culture, /locations, /jobs, /jobs/[slug]
+│   ├── src/app/ats/           ATS: /ats (dashboard), jobs, pipeline boards, candidates, settings
+│   ├── src/proxy.ts           Session refresh + sign-in redirect for /ats
+│   ├── src/components/        careers/ (themeable template), ats/ (generic ATS UI)
 │   ├── src/lib/careers/       Data access, apply server action, validation, formatting
+│   ├── src/lib/ats/           Auth (data access layer), reads, server actions, job form validation
 │   └── src/data/careers-fixtures.json   GENERATED demo data (ta-data build)
 ├── data/                      Python package `ta-data`
 │   ├── content/*.yaml         Company content + ATS configuration (source of truth for seeding)
@@ -64,13 +67,33 @@ uv run pytest                  # unit tests (DB tests skip without a database)
 TA_TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres uv run pytest
 ```
 
-**With Supabase:**
+**With Supabase (needed for the ATS):**
 
 ```bash
 npx supabase start                 # local stack (Docker); or link a cloud project
 npx supabase db reset              # applies migrations + supabase/seed.sql
 cp apps/web/.env.example apps/web/.env.local   # fill in URL + publishable/anon key
 ```
+
+**First ATS user.** Create the account in Supabase Auth (Studio → Authentication → Add
+user, or the dashboard for a cloud project), then give it a role:
+
+```bash
+cd data
+export DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres   # local stack
+uv run ta-data grant-role --email you@company.com --role admin --name "Your Name"
+uv run ta-data demo-data          # optional: 9 demo candidates per open job (never in production)
+```
+
+Sign in at `/ats/login`. Admins manage everyone else's roles in Settings → Team; new
+people still need a Supabase Auth account first. Turn off public sign-ups in Supabase
+Auth: an account without a profile can't see anything, but there's no reason to allow it.
+
+| Role | Can |
+| --- | --- |
+| Admin | Everything: settings, team, careers content |
+| Recruiter | Create, edit and publish jobs; move, reject and reopen candidates |
+| Hiring manager, Interviewer | See jobs and candidates; add notes |
 
 ## Customising the careers site
 
@@ -112,6 +135,18 @@ Company-specific hiring choices are **data**, not code:
   resume, cover letter) as required / optional / hidden, and add custom questions.
   Answers can map directly into custom fields.
 - **Rejection reasons**, split by who initiated the rejection (company or candidate).
+- **Stage SLAs**: days a candidate should wait in each stage; the dashboard and board
+  flag anyone waiting longer.
+
+Admins change all of this in **ATS → Settings**. `data/content/ats.yaml` is the starting
+configuration that `ta-data build` seeds into a new database.
+
+## ATS screens
+
+| | |
+| --- | --- |
+| ![Dashboard](docs/screenshots/ats-dashboard.png) | ![Pipeline board](docs/screenshots/ats-pipeline.png) |
+| ![Candidate](docs/screenshots/ats-candidate.png) | ![Settings](docs/screenshots/ats-settings-forms.png) |
 
 ## Security model
 
@@ -122,7 +157,10 @@ Company-specific hiring choices are **data**, not code:
 - Anonymous visitors can write only through `submit_application()`, which re-validates
   everything against the job's form, never overwrites an existing candidate's data, and
   only accepts resumes uploaded to the private `resumes` bucket.
-- The web app uses the publishable (anon) key only.
+- The web app uses the publishable (anon) key only. Staff act through their own Supabase
+  session, so the database applies their role to every read and write.
+- ATS stage changes and rejections go through `move_application`, `reject_application`
+  and `reopen_application`, which enforce the workflow rules in the database.
 
 ## CI
 

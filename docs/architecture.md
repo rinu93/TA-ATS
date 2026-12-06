@@ -4,7 +4,7 @@
 
 1. **One company, one database.** No tenant columns. Roles and RLS govern access.
 2. **Configuration is data.** Pipelines, stages, fields, forms and reasons live in tables.
-   They're seeded from `data/content/ats.yaml` and will be editable in the ATS settings UI.
+   They're seeded from `data/content/ats.yaml` and admins edit them in ATS settings.
 3. **The database is the final authority.** Rules that protect data integrity (stage belongs
    to the job's pipeline, application validation, role checks) are enforced in Postgres,
    so they hold for the web app, scripts and future integrations alike.
@@ -30,7 +30,43 @@ data/content/*.yaml ──ta-data validate──▶ ContentBundle (Pydantic)
 Visitor ─▶ Next.js (cached reads, tag "careers") ─▶ Supabase: careers_jobs view + content tables
 Apply   ─▶ server action ─▶ Storage upload (resumes/applications/<uuid>/file)
                           └▶ rpc submit_application() ─▶ candidates + applications + stage event
+
+Staff   ─▶ proxy.ts (refresh session, redirect signed-out) ─▶ /ats pages
+           └▶ lib/ats/auth.ts getStaff(): Supabase Auth user + active profile, else sign-in
+           └▶ lib/ats/data.ts reads as that user (RLS), at request time, inside <Suspense>
+           └▶ lib/ats/actions.ts: role check ─▶ rpc move/reject/reopen_application or table
+              writes (RLS) ─▶ updateTag("careers") when the public site changes
 ```
+
+## ATS
+
+- **Auth.** Supabase Auth (email and password) with cookie sessions via `@supabase/ssr`.
+  An auth account alone grants nothing: access needs an active row in `profiles`, created
+  with `ta-data grant-role` (first admin) or managed by admins in Settings → Team. Users
+  can't change their own role (RLS). The web app still only holds the publishable key.
+- **Three layers of checks.** `proxy.ts` is the fast, optimistic redirect. Every page and
+  server action calls `getStaff()` / `requireRole()`. Postgres enforces RLS and the
+  workflow rules, so a bug in the UI can't bypass them.
+- **Workflow (migration 0500).** `move_application`, `reject_application` and
+  `reopen_application` hold the rules: only admins and recruiters change applications, a
+  rejection needs an active reason, a rejected application must be reopened before it
+  moves. Rejection is a *status*, so the application keeps the stage where it left the
+  process (useful for funnel reports). A stage with category `hired` sets the status to
+  hired. Every stage or status change is written to `application_stage_events` by
+  trigger, with who did it, the reason and an optional note.
+- **Notes** (`application_notes`): any staff member can add; only the author or an admin
+  can delete; never edited.
+- **Theme.** The ATS uses one neutral dark theme (`.ats` in `globals.css`) and ignores the
+  customer's careers branding, so it stays generic across customers.
+
+| Route | Who | What |
+| --- | --- | --- |
+| `/ats/login` | everyone | Sign in |
+| `/ats` | staff | Counts, candidates past their stage SLA, recent activity |
+| `/ats/jobs`, `/ats/jobs/new`, `/ats/jobs/[id]/edit` | staff read, admin/recruiter write | Jobs list, create, edit, open/close (publishes to the careers site at once) |
+| `/ats/jobs/[id]` | staff read, admin/recruiter write | Pipeline board: drag and drop or card menu, reject with reason, reopen |
+| `/ats/candidates`, `/ats/candidates/[id]` | staff | Search; profile with answers, custom fields, resume (signed URL, 10 min), history, notes |
+| `/ats/settings` | staff read, admin write | Pipelines and stages (rename, colour, SLA, add, reorder, delete), custom fields, application form fields, rejection reasons, team roles |
 
 ## Schema overview
 
@@ -47,13 +83,15 @@ Apply   ─▶ server action ─▶ Storage upload (resumes/applications/<uuid>/
 The careers site uses Next.js Cache Components. Every read in `src/lib/careers/data.ts`
 is `"use cache"` and tagged `careers`, with a lifetime of minutes for jobs and hours for
 content. Pages prerender as static shells. When the ATS changes a job or content, it
-calls `revalidateTag("careers")` so the public site updates immediately.
+calls `updateTag("careers")` so the public site updates immediately. ATS pages are
+per-user and never cached on the server; they stream behind `<Suspense>` inside a
+prerendered shell (navigation and layout).
 
 ## Roadmap
 
-- **ATS (next):** Supabase Auth sign-in for staff; jobs CRUD with publishing; a pipeline
-  kanban per job; a candidate profile with timeline, notes and resume viewer;
-  rejecting with reasons; settings UI for pipelines, fields and forms.
+- **ATS, next steps:** inviting staff from the UI (needs a server-side admin key or an
+  Edge Function), editing form questions in the UI, bulk actions on the board, candidate
+  tags and search on custom fields, adding candidates by hand, email to candidates.
 - **Engagement:** interview plans per stage, scheduling with Google/Microsoft calendars,
   scorecards and structured feedback, candidate emails.
 - **Offer:** offer templates, an approval chain, document generation, e-signature,

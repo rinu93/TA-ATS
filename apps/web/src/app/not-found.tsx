@@ -1,8 +1,25 @@
 import Link from "next/link";
 
 import { Container } from "@/components/careers/primitives";
+import { SiteFooter } from "@/components/careers/site-footer";
+import { SiteHeader } from "@/components/careers/site-header";
+import { getCompany } from "@/lib/careers/data";
 
-export default function NotFound() {
+// Unknown URLs render outside the (careers) layout, so bring its chrome here.
+export default async function NotFound() {
+  const company = await getCompany();
+  return (
+    <>
+      <SiteHeader company={company} />
+      <main id="main" className="flex-1">
+        <NotFoundBody />
+      </main>
+      <SiteFooter company={company} />
+    </>
+  );
+}
+
+export function NotFoundBody() {
   return (
     <Container className="py-28 text-center">
       <p className="text-sm font-semibold tracking-wide text-brand-strong uppercase">404</p>

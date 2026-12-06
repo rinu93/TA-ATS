@@ -6,6 +6,10 @@ Read `README.md` and `docs/architecture.md` first.
   so read `apps/web/AGENTS.md` and the docs in `apps/web/node_modules/next/dist/docs/`
   before writing Next.js code. Data reads go in `"use cache"` functions; request-time data
   (`params`, `searchParams`) is read inside `<Suspense>`.
+- **ATS** (`apps/web/src/app/ats`, `src/lib/ats`): pages read per-user data at request
+  time, so wrap data components in `<Suspense>`; never `"use cache"` ATS reads. Every
+  server action starts with `getStaff()` or `requireRole()`; workflow rules live in SQL
+  (migration 0500), not only in TypeScript.
 - **Python** (`data`): run commands with `uv run` from `data/`. `ruff check`,
   `ruff format` and `pytest` must pass.
 - **Content changes** (`data/content/*.yaml`): run `uv run ta-data build` and commit the

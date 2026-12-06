@@ -1,5 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
+import { supabaseEnv } from "./env";
+
 /**
  * Supabase client for the public careers site. Uses the anon / publishable
  * key only: everything it can do is governed by RLS and the careers_jobs
@@ -7,11 +9,9 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  * configured, in which case the site runs on generated fixtures (demo mode).
  */
 export function getPublicSupabase(): SupabaseClient | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key =
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return null;
-  return createClient(url, key, {
+  const env = supabaseEnv();
+  if (!env) return null;
+  return createClient(env.url, env.key, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
 }

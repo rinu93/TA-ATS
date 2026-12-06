@@ -367,3 +367,144 @@ def test_only_admins_edit_site_content(conn: psycopg.Connection[Any]) -> None:
     conn.execute("reset role")
     as_staff(conn, "admin")
     assert conn.execute("update company_profile set tagline = 'x'").rowcount == 1
+
+
+# ---------------------------------------------------------------------------
+# ATS workflow (migration 0500): move, reject, reopen, hire, notes
+# ---------------------------------------------------------------------------
+def _stage(slug: str, pipeline: str = "standard") -> uuid.UUID:
+    return stable_id("pipeline_stage", pipeline, slug)
+
+
+def _reason(slug: str) -> uuid.UUID:
+    return stable_id("rejection_reason", slug)
+
+
+def _app_state(conn: psycopg.Connection[Any], app_id: uuid.UUID) -> tuple[Any, ...]:
+    row = conn.execute(
+        """select s.slug, a.status::text, a.rejection_reason_id
+             from applications a join pipeline_stages s on s.id = a.current_stage_id
+            where a.id = %s""",
+        (app_id,),
+    ).fetchone()
+    assert row is not None
+    return tuple(row)
+
+
+def _new_recruiter_app(conn: psycopg.Connection[Any]) -> tuple[uuid.UUID, uuid.UUID]:
+    as_anon(conn)
+    app_id = submit(conn)
+    conn.execute("reset role")
+    return app_id, as_staff(conn, "recruiter")
+
+
+def test_move_records_note_on_history(conn: psycopg.Connection[Any]) -> None:
+    app_id, recruiter = _new_recruiter_app(conn)
+    conn.execute(
+        "select move_application(%s, %s, null, %s)",
+        (app_id, _stage("recruiter-screen"), "  Strong destination knowledge "),
+    )
+    assert _app_state(conn, app_id) == ("recruiter-screen", "active", None)
+    last = conn.execute(
+        """select to_stage_id, moved_by, note, status::text from application_stage_events
+            where application_id = %s order by created_at desc limit 1""",
+        (app_id,),
+    ).fetchone()
+    assert last == (_stage("recruiter-screen"), recruiter, "Strong destination knowledge", "active")
+
+
+def test_hired_stage_sets_status_and_moving_back_reactivates(conn: psycopg.Connection[Any]) -> None:
+    app_id, _ = _new_recruiter_app(conn)
+    conn.execute("select move_application(%s, %s)", (app_id, _stage("hired")))
+    assert _app_state(conn, app_id) == ("hired", "hired", None)
+    conn.execute("select move_application(%s, %s)", (app_id, _stage("offer")))
+    assert _app_state(conn, app_id) == ("offer", "active", None)
+
+
+def test_reject_needs_reason_and_keeps_stage(conn: psycopg.Connection[Any]) -> None:
+    app_id, _ = _new_recruiter_app(conn)
+    conn.execute("select move_application(%s, %s)", (app_id, _stage("hm-interview")))
+    conn.execute("savepoint s")
+    with pytest.raises(psycopg.errors.InvalidParameterValue, match="rejection reason"):
+        conn.execute("select reject_application(%s, null)", (app_id,))
+    conn.execute("rollback to savepoint s")
+    conn.execute(
+        "select reject_application(%s, %s, %s)",
+        (app_id, _reason("skills-mismatch"), "Needs more supplier experience"),
+    )
+    assert _app_state(conn, app_id) == ("hm-interview", "rejected", _reason("skills-mismatch"))
+    last = conn.execute(
+        """select status::text, rejection_reason_id, note from application_stage_events
+            where application_id = %s order by created_at desc limit 1""",
+        (app_id,),
+    ).fetchone()
+    assert last == ("rejected", _reason("skills-mismatch"), "Needs more supplier experience")
+
+
+def test_rejected_application_must_be_reopened_before_moving(conn: psycopg.Connection[Any]) -> None:
+    app_id, _ = _new_recruiter_app(conn)
+    conn.execute("select reject_application(%s, %s)", (app_id, _reason("unresponsive")))
+    conn.execute("savepoint s")
+    with pytest.raises(psycopg.errors.InvalidParameterValue, match="Reopen"):
+        conn.execute("select move_application(%s, %s)", (app_id, _stage("offer")))
+    conn.execute("rollback to savepoint s")
+    conn.execute("select reopen_application(%s)", (app_id,))
+    assert _app_state(conn, app_id) == ("applied", "active", None)
+
+
+def test_only_recruiters_and_admins_run_workflow(conn: psycopg.Connection[Any]) -> None:
+    as_anon(conn)
+    app_id = submit(conn)
+    conn.execute("reset role")
+    as_staff(conn, "hiring_manager")
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        conn.execute("select move_application(%s, %s)", (app_id, _stage("offer")))
+
+
+def test_anon_cannot_call_workflow(conn: psycopg.Connection[Any]) -> None:
+    as_anon(conn)
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        conn.execute("select move_application(%s, %s)", (uuid.uuid4(), uuid.uuid4()))
+
+
+def test_notes_are_authored_by_caller(conn: psycopg.Connection[Any]) -> None:
+    as_anon(conn)
+    app_id = submit(conn)
+    conn.execute("reset role")
+    interviewer = as_staff(conn, "interviewer")
+    conn.execute(
+        "insert into application_notes (application_id, body) values (%s, 'Great call')", (app_id,)
+    )
+    assert conn.execute("select author_id from application_notes").fetchone() == (interviewer,)
+    conn.execute("savepoint s")
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        conn.execute(
+            "insert into application_notes (application_id, author_id, body) values (%s, %s, 'x')",
+            (app_id, uuid.uuid4()),
+        )
+    conn.execute("rollback to savepoint s")
+    # Another interviewer can read but not delete it.
+    conn.execute("reset role")
+    as_staff(conn, "interviewer")
+    assert conn.execute("select count(*) from application_notes").fetchone() == (1,)
+    assert conn.execute("delete from application_notes").rowcount == 0
+
+
+def test_admin_swaps_stage_positions(conn: psycopg.Connection[Any]) -> None:
+    a, b = _stage("hm-interview"), _stage("final-interview")
+    as_staff(conn, "admin")
+    conn.execute("select swap_stage_positions(%s, %s)", (a, b))
+    pos = dict(
+        conn.execute(
+            "select id, position from pipeline_stages where id in (%s, %s)", (a, b)
+        ).fetchall()
+    )
+    assert pos[a] > pos[b]
+    conn.execute("savepoint s")
+    with pytest.raises(psycopg.errors.InvalidParameterValue):
+        conn.execute("select swap_stage_positions(%s, %s)", (a, _stage("exercise", "engineering")))
+    conn.execute("rollback to savepoint s")
+    conn.execute("reset role")
+    as_staff(conn, "recruiter")
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        conn.execute("select swap_stage_positions(%s, %s)", (a, b))
