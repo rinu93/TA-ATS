@@ -1,0 +1,332 @@
+import { ArrowRight, Building2, Globe, MapPin, Quote } from "lucide-react";
+import Link from "next/link";
+
+import type {
+  CareersJob,
+  CompanyProfile,
+  CultureValue,
+  Location,
+  Perk,
+  Testimonial,
+} from "@/lib/careers/types";
+
+import { JobList } from "./jobs";
+import { Container, ContentIcon, Markdown, Section } from "./primitives";
+
+export function Hero({ company, openRoles }: { company: CompanyProfile; openRoles: number }) {
+  return (
+    <section className="relative overflow-hidden border-b border-line">
+      {/* Decorative brand shapes */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-32 -right-24 size-[28rem] rounded-full bg-accent opacity-20 blur-3xl" />
+        <div className="absolute -bottom-40 left-1/3 size-[32rem] rounded-full bg-brand opacity-15 blur-3xl" />
+      </div>
+      <Container className="relative grid gap-12 py-20 sm:py-28 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3 py-1 text-sm font-medium text-muted">
+            <span className="size-2 rounded-full bg-brand" />
+            {openRoles} open {openRoles === 1 ? "role" : "roles"} at {company.name}
+          </p>
+          <h1 className="font-heading mt-6 text-4xl leading-[1.08] font-semibold sm:text-6xl">
+            {company.tagline ?? `Build your career at ${company.name}`}
+          </h1>
+          {company.mission ? (
+            <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl">{company.mission}</p>
+          ) : null}
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link
+              href="/jobs"
+              className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-brand-foreground shadow-sm transition hover:opacity-90"
+            >
+              {company.site_config.hero_cta_label}
+              <ArrowRight aria-hidden className="size-4" />
+            </Link>
+            <Link
+              href="/culture"
+              className="inline-flex items-center rounded-full border border-line bg-white px-6 py-3 font-semibold transition hover:border-ink/30"
+            >
+              Life at {company.name}
+            </Link>
+          </div>
+        </div>
+        {company.hero_image_url ? (
+          // eslint-disable-next-line @next/next/no-img-element -- content-managed image on any host
+          <img
+            src={company.hero_image_url}
+            alt=""
+            className="aspect-[4/5] w-full rounded-3xl object-cover shadow-xl"
+          />
+        ) : company.stats.length ? (
+          <dl className="grid grid-cols-2 gap-4">
+            {company.stats.slice(0, 4).map((s, i) => (
+              <div
+                key={s.label}
+                className={`rounded-2xl p-6 shadow-sm ${
+                  i % 3 === 0 ? "bg-brand text-brand-foreground" : "border border-line bg-white"
+                }`}
+              >
+                <dt className={`text-sm ${i % 3 === 0 ? "opacity-80" : "text-muted"}`}>{s.label}</dt>
+                <dd className="font-heading mt-2 text-4xl font-semibold">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+      </Container>
+    </section>
+  );
+}
+
+export function AboutSection({ company, full = false }: { company: CompanyProfile; full?: boolean }) {
+  const paragraphs = company.about_md.split(/\n\s*\n/);
+  const body = full ? company.about_md : paragraphs[0];
+  return (
+    <Section
+      id="about"
+      eyebrow={`About ${company.name}`}
+      title={full ? "Our story" : "Who we are"}
+      action={
+        full ? null : (
+          <Link href="/about" className="inline-flex items-center gap-1 font-semibold text-brand-strong">
+            More about us <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        )
+      }
+    >
+      <div className={full ? "grid gap-10 lg:grid-cols-[2fr_1fr]" : "max-w-3xl"}>
+        <Markdown className="text-lg">{body}</Markdown>
+        {full && company.mission ? (
+          <aside className="rounded-2xl bg-accent-soft p-8">
+            <p className="text-sm font-semibold tracking-wide uppercase">Our mission</p>
+            <p className="font-heading mt-3 text-2xl leading-snug">{company.mission}</p>
+          </aside>
+        ) : null}
+      </div>
+    </Section>
+  );
+}
+
+export function StatsBand({ company }: { company: CompanyProfile }) {
+  if (!company.stats.length) return null;
+  return (
+    <section aria-label="Company at a glance" className="bg-brand text-brand-foreground">
+      <Container className="py-12">
+        <dl className="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
+          {company.stats.map((s) => (
+            <div key={s.label}>
+              <dd className="font-heading text-4xl font-semibold sm:text-5xl">{s.value}</dd>
+              <dt className="mt-2 text-sm opacity-80">{s.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </Container>
+    </section>
+  );
+}
+
+export function CultureGrid({
+  values,
+  heading,
+  linkToPage = false,
+}: {
+  values: CultureValue[];
+  heading: string;
+  linkToPage?: boolean;
+}) {
+  if (!values.length) return null;
+  return (
+    <Section
+      id="culture"
+      eyebrow="Culture"
+      title={heading}
+      intro="The principles we hire for, work by and hold each other to."
+      action={
+        linkToPage ? (
+          <Link href="/culture" className="inline-flex items-center gap-1 font-semibold text-brand-strong">
+            Our culture <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        ) : null
+      }
+    >
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {values.map((v) => (
+          <li key={v.id} className="rounded-2xl border border-line bg-white p-7 shadow-xs">
+            <span className="inline-flex size-11 items-center justify-center rounded-xl bg-brand-soft text-brand-strong">
+              <ContentIcon name={v.icon} className="size-5" />
+            </span>
+            <h3 className="mt-5 text-lg font-semibold">{v.title}</h3>
+            <p className="mt-2 text-muted">{v.description}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+export function PerksGrid({ perks }: { perks: Perk[] }) {
+  if (!perks.length) return null;
+  return (
+    <Section
+      id="perks"
+      eyebrow="Benefits"
+      title="Looking after you"
+      intro="Support for your health, your growth and your life outside work."
+      className="bg-white/60"
+    >
+      <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {perks.map((p) => (
+          <li key={p.id} className="flex gap-4">
+            <span className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft">
+              <ContentIcon name={p.icon} className="size-5" />
+            </span>
+            <div>
+              {p.category ? (
+                <p className="text-xs font-semibold tracking-wide text-muted uppercase">{p.category}</p>
+              ) : null}
+              <h3 className="font-semibold">{p.title}</h3>
+              <p className="mt-1 text-sm text-muted">{p.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+export function Testimonials({
+  testimonials,
+  locations,
+}: {
+  testimonials: Testimonial[];
+  locations: Location[];
+}) {
+  if (!testimonials.length) return null;
+  const byId = new Map(locations.map((l) => [l.id, l]));
+  return (
+    <Section id="testimonials" eyebrow="In their words" title="Hear from the team">
+      <ul className="grid gap-6 lg:grid-cols-3">
+        {testimonials.map((t) => {
+          const loc = t.location_id ? byId.get(t.location_id) : undefined;
+          return (
+            <li key={t.id}>
+              <figure className="flex h-full flex-col rounded-2xl bg-brand-soft p-8">
+                <Quote aria-hidden className="size-7 text-brand" />
+                <blockquote className="font-heading mt-4 flex-1 text-xl leading-snug">
+                  “{t.quote}”
+                </blockquote>
+                <figcaption className="mt-6 flex items-center gap-3">
+                  {t.photo_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- content-managed image
+                    <img src={t.photo_url} alt="" className="size-11 rounded-full object-cover" />
+                  ) : (
+                    <span
+                      aria-hidden
+                      className="inline-flex size-11 items-center justify-center rounded-full bg-brand font-semibold text-brand-foreground"
+                    >
+                      {t.person_name
+                        .split(" ")
+                        .map((w) => w[0])
+                        .slice(0, 2)
+                        .join("")}
+                    </span>
+                  )}
+                  <span>
+                    <span className="block font-semibold">{t.person_name}</span>
+                    <span className="block text-sm text-muted">
+                      {t.person_role}
+                      {loc ? ` · ${loc.name}` : ""}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
+  );
+}
+
+export function LocationsGrid({
+  locations,
+  jobs,
+  heading,
+  linkToPage = false,
+}: {
+  locations: Location[];
+  jobs: CareersJob[];
+  heading: string;
+  linkToPage?: boolean;
+}) {
+  if (!locations.length) return null;
+  const counts = new Map<string, number>();
+  for (const job of jobs) for (const l of job.locations) counts.set(l.id, (counts.get(l.id) ?? 0) + 1);
+
+  return (
+    <Section
+      id="locations"
+      eyebrow="Locations"
+      title={heading}
+      intro="Hubs where teams come together, and remote roles for when distance shouldn't matter."
+      action={
+        linkToPage ? (
+          <Link href="/locations" className="inline-flex items-center gap-1 font-semibold text-brand-strong">
+            All locations <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        ) : null
+      }
+    >
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {locations.map((loc) => {
+          const n = counts.get(loc.id) ?? 0;
+          return (
+            <li key={loc.id} className="flex flex-col rounded-2xl border border-line bg-white p-6">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex size-10 items-center justify-center rounded-xl bg-brand-soft text-brand-strong">
+                  {loc.is_remote ? (
+                    <Globe aria-hidden className="size-5" />
+                  ) : loc.is_headquarters ? (
+                    <Building2 aria-hidden className="size-5" />
+                  ) : (
+                    <MapPin aria-hidden className="size-5" />
+                  )}
+                </span>
+                {loc.is_headquarters ? (
+                  <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold">HQ</span>
+                ) : null}
+              </div>
+              <h3 className="mt-4 text-lg font-semibold">{loc.name}</h3>
+              <p className="text-sm text-muted">
+                {loc.is_remote ? "Work from anywhere we hire" : [loc.region, loc.country].filter(Boolean).join(", ")}
+              </p>
+              {loc.description ? <p className="mt-3 flex-1 text-sm text-muted">{loc.description}</p> : null}
+              <Link
+                href={`/jobs?location=${loc.slug}`}
+                className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-strong"
+              >
+                {n === 0 ? "No open roles right now" : `${n} open ${n === 1 ? "role" : "roles"}`}
+                {n > 0 ? <ArrowRight aria-hidden className="size-4" /> : null}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
+  );
+}
+
+export function JobsPreview({ jobs, heading }: { jobs: CareersJob[]; heading: string }) {
+  return (
+    <Section
+      id="jobs"
+      eyebrow="Join us"
+      title={heading}
+      action={
+        <Link href="/jobs" className="inline-flex items-center gap-1 font-semibold text-brand-strong">
+          View all {jobs.length} roles <ArrowRight aria-hidden className="size-4" />
+        </Link>
+      }
+    >
+      <JobList jobs={jobs.slice(0, 5)} />
+    </Section>
+  );
+}

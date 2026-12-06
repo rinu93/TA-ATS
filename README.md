@@ -1,1 +1,122 @@
-# TA-ATS
+# TA Suite
+
+An end-to-end Talent Acquisition suite for a single company:
+
+| Module | Status |
+| --- | --- |
+| **Careers site**: About, Culture, Locations, Jobs, job pages, apply form | ✅ Milestone 1 |
+| **ATS**: configurable pipelines, custom fields, application forms, rejection reasons | 🟡 Data model, security and intake done; recruiter UI next |
+| **Engagement**: interview scheduling, interviewer feedback | ⏳ Planned |
+| **Offer**: offer creation, approvals, letters, acceptance | ⏳ Planned |
+
+## Stack
+
+| Layer | Tech | Where |
+| --- | --- | --- |
+| Web (careers site, later ATS UI) | Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4 | [`apps/web`](apps/web) |
+| Database, auth, file storage | Supabase (Postgres 17, RLS, Storage) | [`supabase`](supabase) |
+| Data engineering, modelling, validation | Python 3.12, Pydantic 2, psycopg 3, uv | [`data`](data) |
+| Hosting | Vercel (web) + Supabase (data) | — |
+
+```
+.
+├── apps/web/                  Next.js app
+│   ├── src/app/               Routes: /, /about, /culture, /locations, /jobs, /jobs/[slug]
+│   ├── src/components/careers Careers-site template components
+│   ├── src/lib/careers/       Data access, apply server action, validation, formatting
+│   └── src/data/careers-fixtures.json   GENERATED demo data (ta-data build)
+├── data/                      Python package `ta-data`
+│   ├── content/*.yaml         Company content + ATS configuration (source of truth for seeding)
+│   ├── src/ta_data/models/    Pydantic models mirroring the database
+│   ├── src/ta_data/validation Field validation (mirrored in SQL and TypeScript)
+│   └── tests/                 Unit + database integration tests
+├── supabase/
+│   ├── migrations/            Schema, RLS, careers view, application intake
+│   ├── seed.sql               GENERATED from data/content (ta-data build)
+│   └── tests/local_bootstrap.sql   Supabase stand-in for plain Postgres (CI/tests only)
+├── shared/validation-cases.json    Test cases every validator must agree on
+└── docs/architecture.md
+```
+
+## Quick start
+
+**Careers site, no database (demo mode):**
+
+```bash
+cd apps/web
+npm install
+npm run dev            # http://localhost:3000
+```
+
+With no Supabase variables set, the site reads `src/data/careers-fixtures.json` and the
+apply form validates for real but doesn't store anything.
+
+**Python data layer:**
+
+```bash
+cd data
+uv sync
+uv run ta-data validate        # check data/content/*.yaml
+uv run ta-data build           # regenerate supabase/seed.sql + web fixtures
+uv run pytest                  # unit tests (DB tests skip without a database)
+
+# Full suite incl. migrations, RLS and application intake, against any Postgres:
+TA_TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres uv run pytest
+```
+
+**With Supabase:**
+
+```bash
+npx supabase start                 # local stack (Docker); or link a cloud project
+npx supabase db reset              # applies migrations + supabase/seed.sql
+cp apps/web/.env.example apps/web/.env.local   # fill in URL + publishable/anon key
+```
+
+## Customising the careers site
+
+All company content lives in [`data/content`](data/content). Lumora is a placeholder
+company, so replace it with yours:
+
+| File | Controls |
+| --- | --- |
+| `company.yaml` | Name, tagline, about text, mission, **brand colours and heading font**, stats, social links, **section order and visibility**, headings, privacy URL, EEO statement, culture values, benefits, testimonials |
+| `locations.yaml` | Offices / remote, HQ, timezone, coordinates |
+| `departments.yaml` | Teams used to group and filter jobs |
+| `jobs.yaml` | Seed jobs (later managed in the ATS) |
+| `ats.yaml` | Pipelines and stages, custom fields, application forms, rejection reasons |
+
+Then run `uv run ta-data validate && uv run ta-data build`. The validator catches typos,
+broken references (for example a job pointing at a location that doesn't exist), invalid
+timezones, bad pipeline shapes and more, and names the file and item for each problem.
+
+## How the ATS is customizable
+
+Company-specific hiring choices are **data**, not code:
+
+- **Pipelines**: any number, each with its own ordered stages (name, colour, SLA days).
+  Every stage has a fixed *category* (`applied`, `screening`, `interview`, `assessment`,
+  `offer`, `hired`, `rejected`) so reporting and automation work across pipelines.
+  Jobs choose a pipeline or use the default one.
+- **Custom fields** on candidates, applications and jobs, with 11 field types (text, number,
+  date, boolean, single/multi select, URL, email, phone, …).
+- **Application forms**: toggle standard fields (phone, location, LinkedIn, portfolio,
+  resume, cover letter) as required / optional / hidden, and add custom questions.
+  Answers can map directly into custom fields.
+- **Rejection reasons**, split by who initiated the rejection (company or candidate).
+
+## Security model
+
+- Row Level Security on every table. Roles are `admin`, `recruiter`, `hiring_manager`
+  and `interviewer` (see `supabase/migrations/…_security_and_views.sql`).
+- The public site never reads the `jobs` table. It reads the `careers_jobs` view, which
+  exposes open jobs only, public columns only, and salary only when `show_salary` is set.
+- Anonymous visitors can write only through `submit_application()`, which re-validates
+  everything against the job's form, never overwrites an existing candidate's data, and
+  only accepts resumes uploaded to the private `resumes` bucket.
+- The web app uses the publishable (anon) key only.
+
+## CI
+
+`.github/workflows/ci.yml` runs ruff, content validation, a check that the generated seed
+is up to date, the Python and database test suite (on Postgres 16), and the web app's
+lint, tests and build.

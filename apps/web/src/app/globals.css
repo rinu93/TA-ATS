@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/*
+ * Theme. Brand colours come from company_profile.brand and are injected as
+ * CSS variables on <body> by the root layout, so re-branding the careers site
+ * is a content change, not a code change.
+ */
+:root {
+  --brand: #0f5f5c;
+  --brand-foreground: #ffffff;
+  --accent: #f2a541;
+  --paper: #fbfaf7;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #e7e5e4;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-accent: var(--accent);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.font-heading {
+  /* --heading-font is set per brand on <body>, so resolve it here, not in :root. */
+  font-family: var(--heading-font, var(--font-geist-sans)), ui-serif, Georgia, serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+/* Brand tint helpers (colour-mix keeps them correct for any brand colour). */
+.bg-brand-soft {
+  background-color: color-mix(in oklab, var(--brand) 8%, var(--paper));
+}
+.bg-accent-soft {
+  background-color: color-mix(in oklab, var(--accent) 18%, var(--paper));
+}
+.text-brand-strong {
+  color: color-mix(in oklab, var(--brand) 85%, black);
+}
+.ring-brand-soft {
+  --tw-ring-color: color-mix(in oklab, var(--brand) 30%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

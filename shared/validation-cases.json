@@ -1,0 +1,204 @@
+{
+  "_comment": "Shared validation cases. Run by data/tests (Python + SQL) and apps/web (TypeScript). Keep all three validators in agreement.",
+  "options": [
+    {
+      "value": "a",
+      "label": "A"
+    },
+    {
+      "value": "b",
+      "label": "B"
+    }
+  ],
+  "cases": [
+    {
+      "field_type": "text",
+      "required": false,
+      "expect_error": false,
+      "value": null
+    },
+    {
+      "field_type": "text",
+      "required": true,
+      "expect_error": true,
+      "value": null
+    },
+    {
+      "field_type": "text",
+      "required": true,
+      "expect_error": true,
+      "value": "   "
+    },
+    {
+      "field_type": "text",
+      "required": true,
+      "expect_error": false,
+      "value": "hello"
+    },
+    {
+      "field_type": "text",
+      "required": false,
+      "expect_error": true,
+      "value_repeat": {
+        "char": "x",
+        "count": 501
+      }
+    },
+    {
+      "field_type": "text",
+      "required": false,
+      "expect_error": true,
+      "value": 5
+    },
+    {
+      "field_type": "long_text",
+      "required": false,
+      "expect_error": false,
+      "value_repeat": {
+        "char": "x",
+        "count": 5000
+      }
+    },
+    {
+      "field_type": "long_text",
+      "required": false,
+      "expect_error": true,
+      "value_repeat": {
+        "char": "x",
+        "count": 10001
+      }
+    },
+    {
+      "field_type": "number",
+      "required": true,
+      "expect_error": false,
+      "value": 30
+    },
+    {
+      "field_type": "number",
+      "required": false,
+      "expect_error": false,
+      "value": 12.5
+    },
+    {
+      "field_type": "number",
+      "required": false,
+      "expect_error": true,
+      "value": "30"
+    },
+    {
+      "field_type": "number",
+      "required": false,
+      "expect_error": true,
+      "value": true
+    },
+    {
+      "field_type": "boolean",
+      "required": true,
+      "expect_error": false,
+      "value": false
+    },
+    {
+      "field_type": "boolean",
+      "required": false,
+      "expect_error": true,
+      "value": "yes"
+    },
+    {
+      "field_type": "single_select",
+      "required": true,
+      "expect_error": false,
+      "value": "a"
+    },
+    {
+      "field_type": "single_select",
+      "required": true,
+      "expect_error": true,
+      "value": "z"
+    },
+    {
+      "field_type": "multi_select",
+      "required": true,
+      "expect_error": false,
+      "value": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "field_type": "multi_select",
+      "required": true,
+      "expect_error": true,
+      "value": []
+    },
+    {
+      "field_type": "multi_select",
+      "required": false,
+      "expect_error": true,
+      "value": [
+        "a",
+        "z"
+      ]
+    },
+    {
+      "field_type": "multi_select",
+      "required": false,
+      "expect_error": true,
+      "value": "a"
+    },
+    {
+      "field_type": "date",
+      "required": false,
+      "expect_error": false,
+      "value": "2026-12-06"
+    },
+    {
+      "field_type": "date",
+      "required": false,
+      "expect_error": true,
+      "value": "2026-02-30"
+    },
+    {
+      "field_type": "date",
+      "required": false,
+      "expect_error": true,
+      "value": "06/12/2026"
+    },
+    {
+      "field_type": "email",
+      "required": false,
+      "expect_error": false,
+      "value": "a@b.co"
+    },
+    {
+      "field_type": "email",
+      "required": false,
+      "expect_error": true,
+      "value": "not-an-email"
+    },
+    {
+      "field_type": "url",
+      "required": false,
+      "expect_error": false,
+      "value": "https://example.com/x"
+    },
+    {
+      "field_type": "url",
+      "required": false,
+      "expect_error": true,
+      "value": "example.com"
+    },
+    {
+      "field_type": "phone",
+      "required": false,
+      "expect_error": false,
+      "value": "+44 20 7946 0958"
+    },
+    {
+      "field_type": "phone",
+      "required": false,
+      "expect_error": true,
+      "value": "call me"
+    }
+  ]
+}

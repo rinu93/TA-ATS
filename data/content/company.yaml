@@ -1,0 +1,128 @@
+# Careers site content. Edit, then run `uv run ta-data build` (from /data).
+# Lumora is a placeholder company - replace everything here with your own.
+
+company:
+  name: Lumora
+  legal_name: Lumora Technologies Ltd.
+  tagline: Build the tools that help clinicians spend more time with patients.
+  mission: >-
+    We make healthcare operations calm, fast and humane, so care teams can focus
+    on care.
+  website_url: https://example.com
+  logo_url: /brand/logo.svg
+  about_md: |
+    Lumora builds scheduling, staffing and patient-flow software used by more
+    than 600 hospitals and clinics. Our products quietly remove hours of
+    admin work from every shift, so nurses and doctors can spend that time with
+    patients instead.
+
+    We are a team of engineers, designers, clinicians and operators spread
+    across three hubs and a dozen time zones. We care about craft, we write
+    things down, and we measure ourselves by the outcomes of the people who
+    rely on our software.
+  brand:
+    primary: "#0f5f5c"
+    primary_foreground: "#ffffff"
+    accent: "#f2a541"
+    heading_font: serif
+  stats:
+    - { label: People, value: "420+" }
+    - { label: Countries, value: "14" }
+    - { label: Hospitals served, value: "600+" }
+    - { label: Glassdoor rating, value: "4.7" }
+  social_links:
+    - { network: linkedin, url: "https://www.linkedin.com/" }
+    - { network: github, url: "https://github.com/" }
+  site_config:
+    sections: [about, stats, culture, perks, testimonials, locations, jobs]
+    hero_cta_label: See open roles
+    jobs_heading: Open roles
+    culture_heading: How we work
+    locations_heading: Where we work
+    privacy_notice_url: /privacy
+    seo_description: >-
+      Join Lumora and build calm, fast software for healthcare teams. Explore
+      open roles across engineering, product, data, sales and more.
+    equal_opportunity_statement: >-
+      Lumora is an equal opportunity employer. We welcome applicants of every
+      background and do not discriminate on the basis of race, religion, colour,
+      national origin, gender, sexual orientation, age, marital status, veteran
+      status or disability status. Need an adjustment during the process? Tell
+      us, and we will make it happen.
+
+culture_values:
+  - title: Patients first, always
+    icon: heart
+    description: >-
+      Every decision starts with the person in the hospital bed. When trade-offs
+      get hard, we ask what is best for patient care, and go from there.
+  - title: Write it down
+    icon: pen
+    description: >-
+      We are remote-friendly by design. Decisions, plans and context live in
+      writing, so anyone can catch up, contribute and disagree, in any time zone.
+  - title: Calm urgency
+    icon: bolt
+    description: >-
+      We move quickly on what matters and refuse to manufacture panic. Sustainable
+      pace beats heroics, every time.
+  - title: Own the outcome
+    icon: target
+    description: >-
+      Shipping is the start, not the finish. We follow our work into the world
+      and stay with it until it actually helps.
+  - title: Grow each other
+    icon: sprout
+    description: >-
+      Mentorship is part of everyone's job. We share what we know, give direct
+      and kind feedback, and celebrate each other's progress.
+  - title: Leave it better
+    icon: leaf
+    description: >-
+      Code, processes, teams: we leave everything a little better than we found it.
+
+perks:
+  - title: Comprehensive health cover
+    category: Health
+    icon: shield
+    description: Medical, dental and vision for you and your dependants, 100% employer-paid.
+  - title: Flexible hours, real time off
+    category: Time off
+    icon: sun
+    description: 28 days of paid leave plus local holidays, and a company-wide winter shutdown.
+  - title: Learning budget
+    category: Growth
+    icon: book
+    description: An annual budget for courses, books and conferences, plus dedicated learning days.
+  - title: Equity for everyone
+    category: Money
+    icon: chart
+    description: Every permanent employee receives stock options, because we all build the company.
+  - title: Parental leave
+    category: Family
+    icon: baby
+    description: 26 weeks fully paid for every parent, however your family grows.
+  - title: Home office setup
+    category: Remote
+    icon: home
+    description: A one-off setup budget and a monthly stipend for internet and co-working.
+
+testimonials:
+  - person_name: Priya Raman
+    person_role: Staff Engineer, Platform
+    location: bengaluru
+    quote: >-
+      I have never worked somewhere that writes things down this well. I joined
+      from another time zone and was shipping in my second week.
+  - person_name: Tom Okafor
+    person_role: Product Designer
+    location: london
+    quote: >-
+      We sit in on real hospital shifts. Watching a charge nurse use something I
+      designed is the best feedback loop I have ever had.
+  - person_name: Maria Gonzalez
+    person_role: Customer Success Lead
+    location: austin
+    quote: >-
+      People here are genuinely kind and genuinely ambitious. Turns out you
+      don't have to pick one.

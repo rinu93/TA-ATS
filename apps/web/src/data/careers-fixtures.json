@@ -1,0 +1,1133 @@
+{
+  "company": {
+    "id": true,
+    "name": "Lumora",
+    "legal_name": "Lumora Technologies Ltd.",
+    "tagline": "Build the tools that help clinicians spend more time with patients.",
+    "about_md": "Lumora builds scheduling, staffing and patient-flow software used by more\nthan 600 hospitals and clinics. Our products quietly remove hours of\nadmin work from every shift, so nurses and doctors can spend that time with\npatients instead.\n\nWe are a team of engineers, designers, clinicians and operators spread\nacross three hubs and a dozen time zones. We care about craft, we write\nthings down, and we measure ourselves by the outcomes of the people who\nrely on our software.",
+    "mission": "We make healthcare operations calm, fast and humane, so care teams can focus on care.",
+    "website_url": "https://example.com",
+    "logo_url": "/brand/logo.svg",
+    "hero_image_url": null,
+    "brand": {
+      "primary": "#0f5f5c",
+      "primary_foreground": "#ffffff",
+      "accent": "#f2a541",
+      "heading_font": "serif"
+    },
+    "stats": [
+      {
+        "label": "People",
+        "value": "420+"
+      },
+      {
+        "label": "Countries",
+        "value": "14"
+      },
+      {
+        "label": "Hospitals served",
+        "value": "600+"
+      },
+      {
+        "label": "Glassdoor rating",
+        "value": "4.7"
+      }
+    ],
+    "social_links": [
+      {
+        "network": "linkedin",
+        "url": "https://www.linkedin.com/"
+      },
+      {
+        "network": "github",
+        "url": "https://github.com/"
+      }
+    ],
+    "site_config": {
+      "sections": [
+        "about",
+        "stats",
+        "culture",
+        "perks",
+        "testimonials",
+        "locations",
+        "jobs"
+      ],
+      "hero_cta_label": "See open roles",
+      "jobs_heading": "Open roles",
+      "culture_heading": "How we work",
+      "locations_heading": "Where we work",
+      "privacy_notice_url": "/privacy",
+      "seo_description": "Join Lumora and build calm, fast software for healthcare teams. Explore open roles across engineering, product, data, sales and more.",
+      "equal_opportunity_statement": "Lumora is an equal opportunity employer. We welcome applicants of every background and do not discriminate on the basis of race, religion, colour, national origin, gender, sexual orientation, age, marital status, veteran status or disability status. Need an adjustment during the process? Tell us, and we will make it happen."
+    }
+  },
+  "culture_values": [
+    {
+      "id": "97a91488-1d1d-5e49-9478-fc3a68559c0b",
+      "title": "Patients first, always",
+      "description": "Every decision starts with the person in the hospital bed. When trade-offs get hard, we ask what is best for patient care, and go from there.",
+      "icon": "heart",
+      "position": 10
+    },
+    {
+      "id": "2be0432c-6b21-5dce-99de-0d5f73bd9740",
+      "title": "Write it down",
+      "description": "We are remote-friendly by design. Decisions, plans and context live in writing, so anyone can catch up, contribute and disagree, in any time zone.",
+      "icon": "pen",
+      "position": 20
+    },
+    {
+      "id": "100286d9-1ee3-5dba-8f93-4baf3c3a7012",
+      "title": "Calm urgency",
+      "description": "We move quickly on what matters and refuse to manufacture panic. Sustainable pace beats heroics, every time.",
+      "icon": "bolt",
+      "position": 30
+    },
+    {
+      "id": "40035a1e-3320-5e17-b779-1843cf33af3d",
+      "title": "Own the outcome",
+      "description": "Shipping is the start, not the finish. We follow our work into the world and stay with it until it actually helps.",
+      "icon": "target",
+      "position": 40
+    },
+    {
+      "id": "77e7a8ef-67a9-5261-a2a9-df4233a3bb2a",
+      "title": "Grow each other",
+      "description": "Mentorship is part of everyone's job. We share what we know, give direct and kind feedback, and celebrate each other's progress.",
+      "icon": "sprout",
+      "position": 50
+    },
+    {
+      "id": "2bad5361-4e8e-5c22-b1be-c7c91fcd1780",
+      "title": "Leave it better",
+      "description": "Code, processes, teams: we leave everything a little better than we found it.",
+      "icon": "leaf",
+      "position": 60
+    }
+  ],
+  "perks": [
+    {
+      "id": "95ba6d04-2c5d-5ccb-af7b-0171e8f27915",
+      "title": "Comprehensive health cover",
+      "description": "Medical, dental and vision for you and your dependants, 100% employer-paid.",
+      "category": "Health",
+      "icon": "shield",
+      "position": 10
+    },
+    {
+      "id": "8af86c05-9b6b-59fa-b9e6-f4a0bccb90b4",
+      "title": "Flexible hours, real time off",
+      "description": "28 days of paid leave plus local holidays, and a company-wide winter shutdown.",
+      "category": "Time off",
+      "icon": "sun",
+      "position": 20
+    },
+    {
+      "id": "643c946f-b512-58a7-86e3-e4d0a72d5a31",
+      "title": "Learning budget",
+      "description": "An annual budget for courses, books and conferences, plus dedicated learning days.",
+      "category": "Growth",
+      "icon": "book",
+      "position": 30
+    },
+    {
+      "id": "8d7b0fde-07c1-5dc5-8334-bab10956ec7c",
+      "title": "Equity for everyone",
+      "description": "Every permanent employee receives stock options, because we all build the company.",
+      "category": "Money",
+      "icon": "chart",
+      "position": 40
+    },
+    {
+      "id": "005559b4-15fd-5549-9624-09d8f3e7d76d",
+      "title": "Parental leave",
+      "description": "26 weeks fully paid for every parent, however your family grows.",
+      "category": "Family",
+      "icon": "baby",
+      "position": 50
+    },
+    {
+      "id": "0c138b86-70a9-51a3-9faa-71f5924efdec",
+      "title": "Home office setup",
+      "description": "A one-off setup budget and a monthly stipend for internet and co-working.",
+      "category": "Remote",
+      "icon": "home",
+      "position": 60
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "1f9282fc-a2c4-5d56-b8f7-0a5c964240fe",
+      "person_name": "Priya Raman",
+      "person_role": "Staff Engineer, Platform",
+      "quote": "I have never worked somewhere that writes things down this well. I joined from another time zone and was shipping in my second week.",
+      "photo_url": null,
+      "location_id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
+      "position": 10
+    },
+    {
+      "id": "0163b681-6c62-5e33-a7be-72f0759e3aba",
+      "person_name": "Tom Okafor",
+      "person_role": "Product Designer",
+      "quote": "We sit in on real hospital shifts. Watching a charge nurse use something I designed is the best feedback loop I have ever had.",
+      "photo_url": null,
+      "location_id": "4d107e77-26aa-566e-a3b8-6fd308bd1239",
+      "position": 20
+    },
+    {
+      "id": "4cb6a314-f4cd-5981-9c92-04c90d5d7eb2",
+      "person_name": "Maria Gonzalez",
+      "person_role": "Customer Success Lead",
+      "quote": "People here are genuinely kind and genuinely ambitious. Turns out you don't have to pick one.",
+      "photo_url": null,
+      "location_id": "04386359-d60f-5a09-a391-3728afee84e8",
+      "position": 30
+    }
+  ],
+  "departments": [
+    {
+      "id": "ddb01e1a-25ae-5890-a65e-db7615d021dc",
+      "slug": "engineering",
+      "name": "Engineering",
+      "description": "Platform, product engineering, infrastructure and security.",
+      "position": 10
+    },
+    {
+      "id": "55b94759-71c3-5545-a80c-190d717ee4a0",
+      "slug": "product-design",
+      "name": "Product & Design",
+      "description": "Product management, product design and user research.",
+      "position": 20
+    },
+    {
+      "id": "1f07629b-0076-59c1-8ac4-e3cff4733a75",
+      "slug": "data",
+      "name": "Data & AI",
+      "description": "Analytics, data engineering and applied machine learning.",
+      "position": 30
+    },
+    {
+      "id": "1a025d68-e4db-5879-b883-a235c31f3b79",
+      "slug": "sales",
+      "name": "Sales",
+      "description": "New business across health systems and clinic groups.",
+      "position": 40
+    },
+    {
+      "id": "394695f4-5f46-562e-9081-97385f9556d1",
+      "slug": "customer-success",
+      "name": "Customer Success",
+      "description": "Onboarding, support and long-term partnerships with our customers.",
+      "position": 50
+    },
+    {
+      "id": "b1dd4164-6e5f-5c23-b22b-aa22b7507289",
+      "slug": "people",
+      "name": "People",
+      "description": "Talent acquisition, people operations and workplace.",
+      "position": 60
+    }
+  ],
+  "locations": [
+    {
+      "id": "4d107e77-26aa-566e-a3b8-6fd308bd1239",
+      "slug": "london",
+      "name": "London",
+      "city": "London",
+      "region": null,
+      "country": "United Kingdom",
+      "country_code": "GB",
+      "address": "12 Clerkenwell Green, London EC1R 0DP",
+      "timezone": "Europe/London",
+      "is_remote": false,
+      "is_headquarters": true,
+      "description": "Our headquarters and home to product, design and most of our leadership team. Light-filled studio, three minutes from Farringdon station.",
+      "image_url": null,
+      "latitude": 51.5235,
+      "longitude": -0.1055,
+      "position": 10
+    },
+    {
+      "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
+      "slug": "bengaluru",
+      "name": "Bengaluru",
+      "city": "Bengaluru",
+      "region": "Karnataka",
+      "country": "India",
+      "country_code": "IN",
+      "address": "Indiranagar, Bengaluru 560038",
+      "timezone": "Asia/Kolkata",
+      "is_remote": false,
+      "is_headquarters": false,
+      "description": "Our largest engineering hub, covering platform, data and our integrations team. Hybrid, with team days twice a week.",
+      "image_url": null,
+      "latitude": 12.9719,
+      "longitude": 77.6412,
+      "position": 20
+    },
+    {
+      "id": "04386359-d60f-5a09-a391-3728afee84e8",
+      "slug": "austin",
+      "name": "Austin",
+      "city": "Austin",
+      "region": "Texas",
+      "country": "United States",
+      "country_code": "US",
+      "address": "East 6th Street, Austin, TX 78702",
+      "timezone": "America/Chicago",
+      "is_remote": false,
+      "is_headquarters": false,
+      "description": "Home of our North American go-to-market and customer teams, close to many of the health systems we serve.",
+      "image_url": null,
+      "latitude": 30.2638,
+      "longitude": -97.7264,
+      "position": 30
+    },
+    {
+      "id": "7ef5d7a8-278e-595a-a649-b0f635ea4c43",
+      "slug": "remote",
+      "name": "Remote",
+      "city": null,
+      "region": null,
+      "country": "Worldwide",
+      "country_code": null,
+      "address": null,
+      "timezone": null,
+      "is_remote": true,
+      "is_headquarters": false,
+      "description": "Many roles are fully remote within the listed regions. Remote teammates meet in person at least twice a year.",
+      "image_url": null,
+      "latitude": null,
+      "longitude": null,
+      "position": 40
+    }
+  ],
+  "jobs": [
+    {
+      "id": "27cd67dc-7aa0-52dc-8cc0-7999d2471b8f",
+      "slug": "talent-acquisition-partner",
+      "title": "Talent Acquisition Partner",
+      "summary": "Partner with engineering and product leaders to hire the people who will define Lumora's next chapter.",
+      "description_md": "## About the role\nYou will run full-cycle hiring for engineering and product roles across\nEMEA, acting as a trusted advisor to hiring managers and an outstanding\nguide for every candidate.\n\n## What you'll do\n- Own full-cycle recruiting for 8 to 12 open roles at a time\n- Source proactively and build long-term talent pipelines\n- Coach hiring managers on structured, fair interviewing\n- Use data to improve our process and candidate experience\n\n## What we're looking for\n- 3+ years in-house or agency tech recruiting\n- A track record of hiring senior engineers or designers\n- Good with numbers and comfortable with an ATS",
+      "employment_type": "full_time",
+      "workplace_type": "remote",
+      "experience_level": "mid",
+      "published_at": "2026-12-01T09:00:00Z",
+      "closes_at": null,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "department": {
+        "id": "b1dd4164-6e5f-5c23-b22b-aa22b7507289",
+        "slug": "people",
+        "name": "People"
+      },
+      "locations": [
+        {
+          "id": "4d107e77-26aa-566e-a3b8-6fd308bd1239",
+          "slug": "london",
+          "name": "London",
+          "city": "London",
+          "region": null,
+          "country": "United Kingdom",
+          "is_remote": false
+        },
+        {
+          "id": "7ef5d7a8-278e-595a-a649-b0f635ea4c43",
+          "slug": "remote",
+          "name": "Remote",
+          "city": null,
+          "region": null,
+          "country": "Worldwide",
+          "is_remote": true
+        }
+      ],
+      "standard_fields": {
+        "phone": "optional",
+        "location": "required",
+        "linkedin_url": "optional",
+        "portfolio_url": "hidden",
+        "resume": "required",
+        "cover_letter": "optional"
+      },
+      "questions": [
+        {
+          "key": "work_authorization",
+          "label": "Are you authorized to work in the country of this role?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "authorized",
+              "label": "Yes, no sponsorship needed"
+            },
+            {
+              "value": "needs_sponsorship",
+              "label": "I will need visa sponsorship"
+            },
+            {
+              "value": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "is_required": true,
+          "help_text": null
+        },
+        {
+          "key": "notice_period_days",
+          "label": "What is your notice period, in days?",
+          "field_type": "number",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "heard_about_us",
+          "label": "How did you hear about us?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "linkedin",
+              "label": "LinkedIn"
+            },
+            {
+              "value": "referral",
+              "label": "Referral from a Lumora employee"
+            },
+            {
+              "value": "job_board",
+              "label": "Job board"
+            },
+            {
+              "value": "event",
+              "label": "Event or meetup"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "referrer_name",
+          "label": "If you were referred, who referred you?",
+          "field_type": "text",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        }
+      ]
+    },
+    {
+      "id": "24c71483-ff08-5bcc-aac0-86a661807506",
+      "slug": "customer-success-manager",
+      "title": "Customer Success Manager",
+      "summary": "Be a trusted partner to a portfolio of hospital customers, from onboarding through renewal and growth.",
+      "description_md": "## About the role\nYou will be the main point of contact for a portfolio of hospitals and\nclinic groups, making sure they get real, measurable value from Lumora.\n\n## What you'll do\n- Lead onboarding and adoption plans for new customers\n- Run regular business reviews with operational and clinical leaders\n- Spot risks early and turn them around\n- Partner with sales on renewals and expansion\n\n## What we're looking for\n- 2+ years in customer success or account management for B2B software\n- Excellent communication with both clinical and technical audiences",
+      "employment_type": "full_time",
+      "workplace_type": "onsite",
+      "experience_level": "mid",
+      "published_at": "2026-11-28T09:00:00Z",
+      "closes_at": null,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "department": {
+        "id": "394695f4-5f46-562e-9081-97385f9556d1",
+        "slug": "customer-success",
+        "name": "Customer Success"
+      },
+      "locations": [
+        {
+          "id": "04386359-d60f-5a09-a391-3728afee84e8",
+          "slug": "austin",
+          "name": "Austin",
+          "city": "Austin",
+          "region": "Texas",
+          "country": "United States",
+          "is_remote": false
+        }
+      ],
+      "standard_fields": {
+        "phone": "optional",
+        "location": "required",
+        "linkedin_url": "optional",
+        "portfolio_url": "hidden",
+        "resume": "required",
+        "cover_letter": "optional"
+      },
+      "questions": [
+        {
+          "key": "work_authorization",
+          "label": "Are you authorized to work in the country of this role?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "authorized",
+              "label": "Yes, no sponsorship needed"
+            },
+            {
+              "value": "needs_sponsorship",
+              "label": "I will need visa sponsorship"
+            },
+            {
+              "value": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "is_required": true,
+          "help_text": null
+        },
+        {
+          "key": "notice_period_days",
+          "label": "What is your notice period, in days?",
+          "field_type": "number",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "heard_about_us",
+          "label": "How did you hear about us?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "linkedin",
+              "label": "LinkedIn"
+            },
+            {
+              "value": "referral",
+              "label": "Referral from a Lumora employee"
+            },
+            {
+              "value": "job_board",
+              "label": "Job board"
+            },
+            {
+              "value": "event",
+              "label": "Event or meetup"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "referrer_name",
+          "label": "If you were referred, who referred you?",
+          "field_type": "text",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        }
+      ]
+    },
+    {
+      "id": "92c2c795-9506-56d8-92b3-1b63129fa2eb",
+      "slug": "product-designer-clinical-workflows",
+      "title": "Product Designer, Clinical Workflows",
+      "summary": "Shape the tools nurses and coordinators use every shift, from discovery on the ward to polished, accessible interfaces.",
+      "description_md": "## About the role\nYou will join a cross-functional squad focused on how clinical teams plan\nand hand over shifts. Expect to spend real time with users in hospitals,\nand to turn messy, high-stakes workflows into calm and clear software.\n\n## What you'll do\n- Run discovery with clinicians, coordinators and operations leads\n- Prototype quickly, test with real users, and iterate\n- Deliver high-quality, accessible UI in our design system\n- Partner closely with engineers through build and launch\n\n## What we're looking for\n- 3+ years of product design experience in complex B2B or SaaS products\n- A portfolio showing end-to-end work, from research to shipped product\n- Strong interaction design and systems thinking",
+      "employment_type": "full_time",
+      "workplace_type": "remote",
+      "experience_level": "mid",
+      "published_at": "2026-11-25T09:00:00Z",
+      "closes_at": null,
+      "salary_min": 65000.0,
+      "salary_max": 82000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "department": {
+        "id": "55b94759-71c3-5545-a80c-190d717ee4a0",
+        "slug": "product-design",
+        "name": "Product & Design"
+      },
+      "locations": [
+        {
+          "id": "4d107e77-26aa-566e-a3b8-6fd308bd1239",
+          "slug": "london",
+          "name": "London",
+          "city": "London",
+          "region": null,
+          "country": "United Kingdom",
+          "is_remote": false
+        },
+        {
+          "id": "7ef5d7a8-278e-595a-a649-b0f635ea4c43",
+          "slug": "remote",
+          "name": "Remote",
+          "city": null,
+          "region": null,
+          "country": "Worldwide",
+          "is_remote": true
+        }
+      ],
+      "standard_fields": {
+        "phone": "optional",
+        "location": "required",
+        "linkedin_url": "optional",
+        "portfolio_url": "hidden",
+        "resume": "required",
+        "cover_letter": "optional"
+      },
+      "questions": [
+        {
+          "key": "work_authorization",
+          "label": "Are you authorized to work in the country of this role?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "authorized",
+              "label": "Yes, no sponsorship needed"
+            },
+            {
+              "value": "needs_sponsorship",
+              "label": "I will need visa sponsorship"
+            },
+            {
+              "value": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "is_required": true,
+          "help_text": null
+        },
+        {
+          "key": "notice_period_days",
+          "label": "What is your notice period, in days?",
+          "field_type": "number",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "heard_about_us",
+          "label": "How did you hear about us?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "linkedin",
+              "label": "LinkedIn"
+            },
+            {
+              "value": "referral",
+              "label": "Referral from a Lumora employee"
+            },
+            {
+              "value": "job_board",
+              "label": "Job board"
+            },
+            {
+              "value": "event",
+              "label": "Event or meetup"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "referrer_name",
+          "label": "If you were referred, who referred you?",
+          "field_type": "text",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        }
+      ]
+    },
+    {
+      "id": "f495490c-c903-5eb3-8a48-d31f8099496a",
+      "slug": "data-engineer",
+      "title": "Data Engineer",
+      "summary": "Build the pipelines and models behind our analytics and forecasting products, in Python, dbt and Postgres.",
+      "description_md": "## About the role\nOur Data & AI team turns operational data from hundreds of hospitals into\nstaffing forecasts and insights. You will own pipelines end to end, from\ningestion to well-modelled, well-tested datasets.\n\n## What you'll do\n- Build and maintain batch and streaming pipelines in Python\n- Model data in dbt with strong testing and documentation\n- Work with analysts and ML engineers to ship data products\n- Improve data quality monitoring and lineage\n\n## What we're looking for\n- 3+ years in data engineering\n- Strong Python and SQL\n- Experience with orchestration (Airflow, Dagster or similar)",
+      "employment_type": "full_time",
+      "workplace_type": "hybrid",
+      "experience_level": "mid",
+      "published_at": "2026-11-20T09:00:00Z",
+      "closes_at": null,
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "department": {
+        "id": "1f07629b-0076-59c1-8ac4-e3cff4733a75",
+        "slug": "data",
+        "name": "Data & AI"
+      },
+      "locations": [
+        {
+          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
+          "slug": "bengaluru",
+          "name": "Bengaluru",
+          "city": "Bengaluru",
+          "region": "Karnataka",
+          "country": "India",
+          "is_remote": false
+        }
+      ],
+      "standard_fields": {
+        "phone": "optional",
+        "location": "required",
+        "linkedin_url": "optional",
+        "portfolio_url": "optional",
+        "resume": "required",
+        "cover_letter": "hidden"
+      },
+      "questions": [
+        {
+          "key": "work_authorization",
+          "label": "Are you authorized to work in the country of this role?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "authorized",
+              "label": "Yes, no sponsorship needed"
+            },
+            {
+              "value": "needs_sponsorship",
+              "label": "I will need visa sponsorship"
+            },
+            {
+              "value": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "is_required": true,
+          "help_text": null
+        },
+        {
+          "key": "github_url",
+          "label": "GitHub or code sample link",
+          "field_type": "url",
+          "options": [],
+          "is_required": false,
+          "help_text": "Optional, but helpful. Public repos or a gist are both fine."
+        },
+        {
+          "key": "languages",
+          "label": "Which languages have you used in production?",
+          "field_type": "multi_select",
+          "options": [
+            {
+              "value": "typescript",
+              "label": "TypeScript"
+            },
+            {
+              "value": "python",
+              "label": "Python"
+            },
+            {
+              "value": "go",
+              "label": "Go"
+            },
+            {
+              "value": "kotlin",
+              "label": "Kotlin / Java"
+            },
+            {
+              "value": "sql",
+              "label": "SQL"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "expected_salary",
+          "label": "What are your salary expectations (annual)?",
+          "field_type": "number",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "proudest_work",
+          "label": "Tell us about a piece of work you are proud of.",
+          "field_type": "long_text",
+          "options": [],
+          "is_required": true,
+          "help_text": "A few paragraphs is perfect. Links welcome."
+        }
+      ]
+    },
+    {
+      "id": "3dc19ee6-cc93-5e97-b517-277583bdd59e",
+      "slug": "senior-backend-engineer-platform",
+      "title": "Senior Backend Engineer, Platform",
+      "summary": "Design and run the event-driven core that powers scheduling for 600+ hospitals, at a scale where every millisecond and every edge case matters.",
+      "description_md": "## About the role\nThe Platform team owns the services every Lumora product is built on:\nidentity, scheduling primitives, our event bus and the public API. You will\ndesign new capabilities, make the existing ones faster and more reliable,\nand help other teams build on top of them with confidence.\n\n## What you'll do\n- Design and build backend services in TypeScript and Go on Postgres and Kafka\n- Own reliability for critical paths, including on-call (one week in six)\n- Lead technical design reviews and write clear, decision-ready docs\n- Mentor engineers across the platform and product teams\n\n## What we're looking for\n- 6+ years building production backend systems\n- Deep experience with relational databases and data modelling\n- A track record of improving reliability in systems people depend on\n- Clear written communication\n\n## Nice to have\n- Experience in healthcare, scheduling or other regulated domains\n- Familiarity with event sourcing or CQRS",
+      "employment_type": "full_time",
+      "workplace_type": "hybrid",
+      "experience_level": "senior",
+      "published_at": "2026-11-18T09:00:00Z",
+      "closes_at": null,
+      "salary_min": 95000.0,
+      "salary_max": 125000.0,
+      "salary_currency": "GBP",
+      "salary_period": "year",
+      "department": {
+        "id": "ddb01e1a-25ae-5890-a65e-db7615d021dc",
+        "slug": "engineering",
+        "name": "Engineering"
+      },
+      "locations": [
+        {
+          "id": "4d107e77-26aa-566e-a3b8-6fd308bd1239",
+          "slug": "london",
+          "name": "London",
+          "city": "London",
+          "region": null,
+          "country": "United Kingdom",
+          "is_remote": false
+        },
+        {
+          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
+          "slug": "bengaluru",
+          "name": "Bengaluru",
+          "city": "Bengaluru",
+          "region": "Karnataka",
+          "country": "India",
+          "is_remote": false
+        }
+      ],
+      "standard_fields": {
+        "phone": "optional",
+        "location": "required",
+        "linkedin_url": "optional",
+        "portfolio_url": "optional",
+        "resume": "required",
+        "cover_letter": "hidden"
+      },
+      "questions": [
+        {
+          "key": "work_authorization",
+          "label": "Are you authorized to work in the country of this role?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "authorized",
+              "label": "Yes, no sponsorship needed"
+            },
+            {
+              "value": "needs_sponsorship",
+              "label": "I will need visa sponsorship"
+            },
+            {
+              "value": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "is_required": true,
+          "help_text": null
+        },
+        {
+          "key": "github_url",
+          "label": "GitHub or code sample link",
+          "field_type": "url",
+          "options": [],
+          "is_required": false,
+          "help_text": "Optional, but helpful. Public repos or a gist are both fine."
+        },
+        {
+          "key": "languages",
+          "label": "Which languages have you used in production?",
+          "field_type": "multi_select",
+          "options": [
+            {
+              "value": "typescript",
+              "label": "TypeScript"
+            },
+            {
+              "value": "python",
+              "label": "Python"
+            },
+            {
+              "value": "go",
+              "label": "Go"
+            },
+            {
+              "value": "kotlin",
+              "label": "Kotlin / Java"
+            },
+            {
+              "value": "sql",
+              "label": "SQL"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "expected_salary",
+          "label": "What are your salary expectations (annual)?",
+          "field_type": "number",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "proudest_work",
+          "label": "Tell us about a piece of work you are proud of.",
+          "field_type": "long_text",
+          "options": [],
+          "is_required": true,
+          "help_text": "A few paragraphs is perfect. Links welcome."
+        }
+      ]
+    },
+    {
+      "id": "b84a17fa-dfc7-551b-b242-2c745a8370cb",
+      "slug": "enterprise-account-executive",
+      "title": "Enterprise Account Executive",
+      "summary": "Lead complex sales cycles with large health systems across North America.",
+      "description_md": "## About the role\nYou will own the full sales cycle with large health systems, from first\nconversation through to signature, working with solutions engineering,\nsecurity and leadership to land multi-year partnerships.\n\n## What you'll do\n- Build and manage a pipeline of enterprise healthcare opportunities\n- Run multi-stakeholder sales cycles with clinical and executive buyers\n- Forecast accurately and keep CRM data clean\n- Feed customer insight back to product\n\n## What we're looking for\n- 5+ years of closing enterprise SaaS deals, ideally in healthcare\n- Experience with deal sizes above $250k ARR\n- Comfortable with travel (around 30%)",
+      "employment_type": "full_time",
+      "workplace_type": "hybrid",
+      "experience_level": "senior",
+      "published_at": "2026-11-10T09:00:00Z",
+      "closes_at": null,
+      "salary_min": 140000.0,
+      "salary_max": 170000.0,
+      "salary_currency": "USD",
+      "salary_period": "year",
+      "department": {
+        "id": "1a025d68-e4db-5879-b883-a235c31f3b79",
+        "slug": "sales",
+        "name": "Sales"
+      },
+      "locations": [
+        {
+          "id": "04386359-d60f-5a09-a391-3728afee84e8",
+          "slug": "austin",
+          "name": "Austin",
+          "city": "Austin",
+          "region": "Texas",
+          "country": "United States",
+          "is_remote": false
+        },
+        {
+          "id": "7ef5d7a8-278e-595a-a649-b0f635ea4c43",
+          "slug": "remote",
+          "name": "Remote",
+          "city": null,
+          "region": null,
+          "country": "Worldwide",
+          "is_remote": true
+        }
+      ],
+      "standard_fields": {
+        "phone": "optional",
+        "location": "required",
+        "linkedin_url": "optional",
+        "portfolio_url": "hidden",
+        "resume": "required",
+        "cover_letter": "optional"
+      },
+      "questions": [
+        {
+          "key": "work_authorization",
+          "label": "Are you authorized to work in the country of this role?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "authorized",
+              "label": "Yes, no sponsorship needed"
+            },
+            {
+              "value": "needs_sponsorship",
+              "label": "I will need visa sponsorship"
+            },
+            {
+              "value": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "is_required": true,
+          "help_text": null
+        },
+        {
+          "key": "notice_period_days",
+          "label": "What is your notice period, in days?",
+          "field_type": "number",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "heard_about_us",
+          "label": "How did you hear about us?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "linkedin",
+              "label": "LinkedIn"
+            },
+            {
+              "value": "referral",
+              "label": "Referral from a Lumora employee"
+            },
+            {
+              "value": "job_board",
+              "label": "Job board"
+            },
+            {
+              "value": "event",
+              "label": "Event or meetup"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "referrer_name",
+          "label": "If you were referred, who referred you?",
+          "field_type": "text",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        }
+      ]
+    },
+    {
+      "id": "ac25e9d4-9743-51b1-b2d9-7b71e72abf50",
+      "slug": "software-engineering-intern-2027",
+      "title": "Software Engineering Intern (Summer 2027)",
+      "summary": "A 12-week paid internship on a real product team, with a mentor, a real project and a real shot at a graduate offer.",
+      "description_md": "## About the programme\nInterns join a product or platform team for 12 weeks, ship real features\nto production, and present their work to the whole company at the end of\nthe summer.\n\n## What we're looking for\n- Currently studying computer science or a related subject, graduating in 2028\n- Some experience building software, through coursework, projects or open source\n- Curiosity, and a willingness to ask lots of questions",
+      "employment_type": "internship",
+      "workplace_type": "hybrid",
+      "experience_level": "entry",
+      "published_at": "2026-11-01T09:00:00Z",
+      "closes_at": "2027-02-28T23:59:00Z",
+      "salary_min": null,
+      "salary_max": null,
+      "salary_currency": null,
+      "salary_period": null,
+      "department": {
+        "id": "ddb01e1a-25ae-5890-a65e-db7615d021dc",
+        "slug": "engineering",
+        "name": "Engineering"
+      },
+      "locations": [
+        {
+          "id": "4d107e77-26aa-566e-a3b8-6fd308bd1239",
+          "slug": "london",
+          "name": "London",
+          "city": "London",
+          "region": null,
+          "country": "United Kingdom",
+          "is_remote": false
+        },
+        {
+          "id": "30596c99-ba25-5fb7-b88b-95ebdc320d56",
+          "slug": "bengaluru",
+          "name": "Bengaluru",
+          "city": "Bengaluru",
+          "region": "Karnataka",
+          "country": "India",
+          "is_remote": false
+        }
+      ],
+      "standard_fields": {
+        "phone": "optional",
+        "location": "required",
+        "linkedin_url": "optional",
+        "portfolio_url": "hidden",
+        "resume": "required",
+        "cover_letter": "optional"
+      },
+      "questions": [
+        {
+          "key": "work_authorization",
+          "label": "Are you authorized to work in the country of this role?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "authorized",
+              "label": "Yes, no sponsorship needed"
+            },
+            {
+              "value": "needs_sponsorship",
+              "label": "I will need visa sponsorship"
+            },
+            {
+              "value": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "is_required": true,
+          "help_text": null
+        },
+        {
+          "key": "notice_period_days",
+          "label": "What is your notice period, in days?",
+          "field_type": "number",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "heard_about_us",
+          "label": "How did you hear about us?",
+          "field_type": "single_select",
+          "options": [
+            {
+              "value": "linkedin",
+              "label": "LinkedIn"
+            },
+            {
+              "value": "referral",
+              "label": "Referral from a Lumora employee"
+            },
+            {
+              "value": "job_board",
+              "label": "Job board"
+            },
+            {
+              "value": "event",
+              "label": "Event or meetup"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "is_required": false,
+          "help_text": null
+        },
+        {
+          "key": "referrer_name",
+          "label": "If you were referred, who referred you?",
+          "field_type": "text",
+          "options": [],
+          "is_required": false,
+          "help_text": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+locations:
+  - slug: london
+    name: London
+    city: London
+    country: United Kingdom
+    country_code: GB
+    address: 12 Clerkenwell Green, London EC1R 0DP
+    timezone: Europe/London
+    is_headquarters: true
+    latitude: 51.5235
+    longitude: -0.1055
+    description: >-
+      Our headquarters and home to product, design and most of our leadership
+      team. Light-filled studio, three minutes from Farringdon station.
+
+  - slug: bengaluru
+    name: Bengaluru
+    city: Bengaluru
+    region: Karnataka
+    country: India
+    country_code: IN
+    address: Indiranagar, Bengaluru 560038
+    timezone: Asia/Kolkata
+    latitude: 12.9719
+    longitude: 77.6412
+    description: >-
+      Our largest engineering hub, covering platform, data and our integrations
+      team. Hybrid, with team days twice a week.
+
+  - slug: austin
+    name: Austin
+    city: Austin
+    region: Texas
+    country: United States
+    country_code: US
+    address: East 6th Street, Austin, TX 78702
+    timezone: America/Chicago
+    latitude: 30.2638
+    longitude: -97.7264
+    description: >-
+      Home of our North American go-to-market and customer teams, close to many
+      of the health systems we serve.
+
+  - slug: remote
+    name: Remote
+    country: Worldwide
+    is_remote: true
+    description: >-
+      Many roles are fully remote within the listed regions. Remote teammates
+      meet in person at least twice a year.

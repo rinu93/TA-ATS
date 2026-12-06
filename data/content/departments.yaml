@@ -1,0 +1,19 @@
+departments:
+  - slug: engineering
+    name: Engineering
+    description: Platform, product engineering, infrastructure and security.
+  - slug: product-design
+    name: Product & Design
+    description: Product management, product design and user research.
+  - slug: data
+    name: Data & AI
+    description: Analytics, data engineering and applied machine learning.
+  - slug: sales
+    name: Sales
+    description: New business across health systems and clinic groups.
+  - slug: customer-success
+    name: Customer Success
+    description: Onboarding, support and long-term partnerships with our customers.
+  - slug: people
+    name: People
+    description: Talent acquisition, people operations and workplace.
