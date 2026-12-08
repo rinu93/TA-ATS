@@ -111,7 +111,8 @@ export function Hero({ company, openRoles }: { company: CompanyProfile; openRole
             alt={heroImage === "/photos/hero-planning-desk.jpg" ? "A map, compass and travel journal on a sunlit desk" : ""}
             fetchPriority="high"
             className="aspect-[3/2] w-full rounded-2xl object-cover shadow-xl ring-1 ring-line"
-          /> : company.stats.length ? (
+          />
+        ) : company.stats.length ? (
           <dl className="grid grid-cols-2 gap-4">
             {company.stats.slice(0, 4).map((s, i) => (
               <div
