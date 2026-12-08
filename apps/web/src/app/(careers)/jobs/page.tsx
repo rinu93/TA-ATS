@@ -27,10 +27,10 @@ export default async function JobsPage() {
       <PageHeader
         eyebrow="Careers"
         title={company.site_config.jobs_heading}
-        image="/photos/banner-airport.webp"
-        intro={`${jobs.length} open ${jobs.length === 1 ? "role" : "roles"} across ${company.name}. Don't see the perfect fit? New roles open often, so check back soon.`}
+        variant="compact"
+        intro={`${jobs.length} open ${jobs.length === 1 ? "role" : "roles"} across ${company.name}.`}
       />
-      <Container className="py-12">
+      <Container className="py-6 sm:py-9">
         {/* Filters read the URL, so they render at request time. The static
             fallback lists every job, so the page is useful before JS loads. */}
         <Suspense fallback={<JobList jobs={jobs} />}>

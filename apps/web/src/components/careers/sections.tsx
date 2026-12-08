@@ -14,7 +14,7 @@ import type {
 
 import { JobList } from "./jobs";
 import { Container, ContentIcon, Markdown, Section } from "./primitives";
-import { TRANSPORT_ORDER, TransitBand, TransportBadge, TransportIcon, transportLabel } from "./transport";
+import { TRANSPORT_ORDER, TransitBand, TransportBadge, TransportIcon } from "./transport";
 
 const ROUTE = "M40 380 C 220 120, 430 430, 640 210 S 930 70, 1060 150";
 const STOPS = [
@@ -66,28 +66,29 @@ function HeroDecoration({ style }: { style: "glow" | "journey" }) {
 }
 
 export function Hero({ company, openRoles }: { company: CompanyProfile; openRoles: number }) {
+  const heroImage = company.hero_image_url === "/photos/hero-wing.webp"
+    ? "/photos/hero-planning-desk.jpg"
+    : company.hero_image_url;
+  const title = company.tagline === "Make every trip easier to plan, and every traveller feel looked after."
+    ? `Build better trips with ${company.name}.`
+    : (company.tagline ?? `Build your career at ${company.name}`);
+
   return (
     <section className="relative isolate overflow-hidden border-b border-line">
-      {/* eslint-disable-next-line @next/next/no-img-element -- local wallpaper */}
-      <img src="/photos/banner-marina.webp" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-35" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-paper via-paper/85 to-paper/30" />
       <HeroDecoration style={company.brand.hero_style} />
-      <Container className="relative grid gap-12 py-20 sm:py-28 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+      <Container className="relative grid gap-7 py-10 sm:gap-10 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
           <p className="glass-card inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-medium text-muted">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
-              <span className="relative inline-flex size-2 rounded-full bg-brand" />
-            </span>
+            <span aria-hidden className="size-2 rounded-full bg-brand" />
             {openRoles} open {openRoles === 1 ? "role" : "roles"} at {company.name}
           </p>
-          <h1 className="font-heading mt-6 text-4xl leading-[1.08] font-semibold sm:text-6xl">
-            {company.tagline ?? `Build your career at ${company.name}`}
+          <h1 className="font-heading mt-5 max-w-xl text-4xl leading-[1.08] font-semibold text-balance sm:text-6xl">
+            {title}
           </h1>
           {company.mission ? (
-            <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl">{company.mission}</p>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-muted sm:text-lg">{company.mission}</p>
           ) : null}
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/jobs"
               className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-brand-foreground shadow-sm transition hover:opacity-90"
@@ -102,41 +103,15 @@ export function Hero({ company, openRoles }: { company: CompanyProfile; openRole
               Life at {company.name}
             </Link>
           </div>
-          <ul aria-label="Ways our travellers move" className="mt-10 flex flex-wrap gap-2">
-            {TRANSPORT_ORDER.map((kind) => (
-              <li key={kind} className="glass-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm text-muted">
-                <span className="text-brand">
-                  <TransportIcon kind={kind} className="size-4" />
-                </span>
-                {transportLabel(kind)}
-              </li>
-            ))}
-          </ul>
         </div>
-        {company.hero_image_url ? (
-          <div className="relative">
-            {/* eslint-disable-next-line @next/next/no-img-element -- content-managed image on any host */}
-            <img
-              src={company.hero_image_url}
-              alt=""
-              className="aspect-[4/5] w-full rounded-3xl object-cover shadow-2xl ring-1 ring-brand/30"
-            />
-            <div className="glass-card anim-fly absolute -left-6 top-10 hidden rounded-2xl px-4 py-3 sm:block">
-              <p className="flex items-center gap-2 text-sm font-semibold">
-                <span className="text-brand"><TransportIcon kind="plane" className="size-4 rotate-45" /></span>
-                Chennai → Bali
-              </p>
-              <p className="text-xs text-muted">Planned by our team, door to door</p>
-            </div>
-            <div className="glass-card absolute -right-4 bottom-10 hidden rounded-2xl px-4 py-3 sm:block">
-              <p className="flex items-center gap-2 text-sm font-semibold">
-                <span className="text-brand"><TransportIcon kind="train" className="size-4" /></span>
-                Flights, trains and stays
-              </p>
-              <p className="text-xs text-muted">One itinerary, made for one traveller</p>
-            </div>
-          </div>
-        ) : company.stats.length ? (
+        {heroImage ? (
+          // eslint-disable-next-line @next/next/no-img-element -- content-managed image on any host
+          <img
+            src={heroImage}
+            alt={heroImage === "/photos/hero-planning-desk.jpg" ? "A map, compass and travel journal on a sunlit desk" : ""}
+            fetchPriority="high"
+            className="aspect-[3/2] w-full rounded-2xl object-cover shadow-xl ring-1 ring-line"
+          /> : company.stats.length ? (
           <dl className="grid grid-cols-2 gap-4">
             {company.stats.slice(0, 4).map((s, i) => (
               <div
@@ -178,12 +153,12 @@ export function AboutSection({ company, full = false }: { company: CompanyProfil
           <figure className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element -- local photo */}
             <img
-              src="/photos/team-whiteboard.webp"
-              alt="A Tripigo team planning an itinerary together"
+              src="/photos/hero-planning-studio.jpg"
+              alt="A sunlit travel-planning studio with maps on the table"
               className="aspect-[3/2] w-full rounded-3xl object-cover shadow-2xl ring-1 ring-line"
             />
             <figcaption className="glass-card absolute -bottom-5 left-6 max-w-[calc(100%-3rem)] rounded-full px-4 py-1.5 text-sm font-semibold shadow-lg">
-              Planning trips, together
+              Where trips begin
             </figcaption>
           </figure>
         ) : null}

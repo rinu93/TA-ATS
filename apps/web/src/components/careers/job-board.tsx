@@ -1,7 +1,8 @@
 "use client";
 
-import { Search, X } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useId, useState } from "react";
 
 import { EMPLOYMENT_TYPE_LABELS, WORKPLACE_TYPE_LABELS } from "@/lib/careers/format";
 import type { CareersJob, Department, EmploymentType, Location, WorkplaceType } from "@/lib/careers/types";
@@ -72,6 +73,8 @@ export function JobBoard({
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const filterPanelId = useId();
 
   const filters = Object.fromEntries(FILTER_KEYS.map((k) => [k, params.get(k) ?? ""])) as Record<
     FilterKey,
@@ -87,7 +90,8 @@ export function JobBoard({
   };
 
   const filtered = jobs.filter((j) => matches(j, filters));
-  const active = FILTER_KEYS.some((k) => filters[k]);
+  const selectedFilters = FILTER_KEYS.filter((key) => key !== "q" && filters[key]).length;
+  const active = Boolean(filters.q || selectedFilters);
 
   // Only offer options that have at least one job.
   const deptOptions = departments
@@ -110,7 +114,7 @@ export function JobBoard({
   for (const job of filtered) groups.get(job.department?.slug ?? "")?.jobs.push(job);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[17rem_1fr]">
+    <div className="grid gap-5 lg:grid-cols-[17rem_1fr] lg:gap-10">
       <aside aria-label="Filter jobs" className="lg:sticky lg:top-24 lg:self-start">
         <div className="space-y-4 glass-card rounded-2xl p-4 sm:p-5">
           <label className="flex flex-col gap-1.5 text-sm font-medium">
@@ -126,7 +130,17 @@ export function JobBoard({
               />
             </span>
           </label>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-4">
+          <button
+            type="button"
+            aria-controls={filterPanelId}
+            aria-expanded={filtersOpen}
+            onClick={() => setFiltersOpen((expanded) => !expanded)}
+            className="flex min-h-11 w-full items-center justify-between rounded-xl border border-line px-3 text-sm font-semibold hover:bg-brand-soft lg:hidden"
+          >
+            {selectedFilters ? `Filters (${selectedFilters})` : "Filters"}
+            <ChevronDown aria-hidden className={`size-4 transition-transform ${filtersOpen ? "rotate-180" : ""}`} />
+          </button>
+          <div id={filterPanelId} className={`grid-cols-2 gap-3 lg:grid lg:grid-cols-1 lg:gap-4 ${filtersOpen ? "grid" : "hidden"}`}>
             <Select label="Team" value={filters.department} onChange={(v) => setFilter("department", v)} options={deptOptions} />
             <Select label="Location" value={filters.location} onChange={(v) => setFilter("location", v)} options={locOptions} />
             <Select label="Workplace" value={filters.workplace} onChange={(v) => setFilter("workplace", v)} options={workplaceOptions} />
@@ -154,7 +168,7 @@ export function JobBoard({
             <p className="mt-1 text-sm text-muted">Try widening your search, or check back soon.</p>
           </div>
         ) : (
-          <div className="mt-6 space-y-10">
+          <div className="mt-4 space-y-8">
             {[...groups.values()]
               .filter((g) => g.jobs.length)
               .map((g) => (
