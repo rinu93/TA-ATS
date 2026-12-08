@@ -5,6 +5,7 @@ import { NAV_LINKS } from "@/lib/site";
 
 import { BrandMark } from "./brand-mark";
 import { MobileNav } from "./mobile-nav";
+import { CareersNavLink } from "./nav-link";
 
 export function Logo({ company }: { company: CompanyProfile }) {
   return (
@@ -31,13 +32,13 @@ export function SiteHeader({ company }: { company: CompanyProfile }) {
         <Logo company={company} />
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((link) => (
-            <Link
+            <CareersNavLink
               key={link.href}
               href={link.href}
               className="rounded-md px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-brand-soft hover:text-ink"
             >
               {link.label}
-            </Link>
+            </CareersNavLink>
           ))}
           <Link
             href="/jobs"

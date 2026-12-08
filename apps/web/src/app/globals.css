@@ -278,15 +278,59 @@ a:hover .logo-mark {
   }
 }
 
-/* Page transition: every careers page rises in. */
-.page-enter {
-  animation: page-enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+/* The active careers link stays visible while route content moves. */
+.careers-nav-link {
+  position: relative;
 }
-@keyframes page-enter {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-    filter: blur(4px);
+.careers-nav-link[aria-current] {
+  color: var(--ink);
+}
+.careers-nav-link[aria-current]::after {
+  position: absolute;
+  content: "";
+  inset: auto 0.75rem 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .careers-nav-link[aria-current]::after {
+    transform-origin: left;
+    animation: careers-nav-underline 180ms ease-out both;
+  }
+}
+@keyframes careers-nav-underline {
+  from { transform: scaleX(0); }
+}
+
+/* A subtle route pattern gives the compact jobs header a travel cue. */
+.careers-jobs-banner {
+  background-image:
+    radial-gradient(ellipse at 90% 0%, color-mix(in oklab, var(--accent) 15%, transparent), transparent 65%);
+}
+@media (min-width: 640px) {
+  .careers-jobs-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .careers-jobs-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 55%;
+    background: radial-gradient(circle, var(--brand) 1px, transparent 1.5px) 0 0 / 19px 19px;
+    opacity: 0.18;
+    mask-image: linear-gradient(to right, transparent, black);
+  }
+  .careers-jobs-banner::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 45% 7% auto 60%;
+    height: 5rem;
+    transform: rotate(-9deg);
+    border-top: 1px dashed color-mix(in oklab, var(--brand) 55%, transparent);
+    border-radius: 50%;
   }
 }
 

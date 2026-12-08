@@ -27,7 +27,7 @@ export default async function CulturePage() {
         eyebrow="Culture"
         title={`Life at ${company.name}`}
         intro="What we value, how we work together, and how we support each other."
-        image="/photos/culture-trek.webp"
+        image="/photos/hero-tea-hills.jpg"
       />
       <CultureGrid values={values} heading={company.site_config.culture_heading} />
       <PerksGrid perks={perks} />
@@ -35,8 +35,8 @@ export default async function CulturePage() {
         eyebrow="A day with us"
         title="Work that feels like a journey"
         photos={[
-          { src: "/photos/team-whiteboard.webp", alt: "Colleagues laughing at a whiteboard covered in trip plans", caption: "Stand-ups that end in a plan, not a meeting." },
-          { src: "/photos/banner-office.webp", alt: "A warm office with a world map on the wall", caption: "Our Chennai HQ: maps on the walls, filter coffee on the desks." },
+          { src: "/photos/hero-planning-desk.jpg", alt: "A travel map, camera and compass spread across a desk", caption: "The details that make a trip work." },
+          { src: "/photos/hero-planning-studio.jpg", alt: "A sunlit workspace decorated with maps", caption: "At our Chennai HQ, maps are always close at hand." },
           { src: "/photos/flatlay.webp", alt: "Travel journal and compass on a desk", caption: "Learning budgets and staff travel rates to explore more." },
         ]}
       />

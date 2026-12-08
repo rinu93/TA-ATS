@@ -124,6 +124,7 @@ export function PageHeader({
   title,
   intro,
   image,
+  variant = "standard",
   children,
 }: {
   eyebrow?: string;
@@ -131,39 +132,40 @@ export function PageHeader({
   intro?: ReactNode;
   /** Wallpaper photo behind the header; text sits on a dark fade on the left. */
   image?: string | null;
+  variant?: "standard" | "compact";
   children?: ReactNode;
 }) {
   if (image) {
     return (
       <div className="relative isolate overflow-hidden border-b border-line bg-[#05070c]">
         {/* eslint-disable-next-line @next/next/no-img-element -- local wallpaper */}
-        <img src={image} alt="" className="ken-burns absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img src={image} alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div
           aria-hidden
           className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/60 to-black/10"
         />
         <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-paper to-transparent" />
-        <Container className="on-wallpaper py-20 sm:py-28">
+        <Container className="on-wallpaper py-14 sm:py-24">
           {eyebrow ? (
             <p className="glass-card inline-flex rounded-full px-3 py-1 text-xs font-semibold tracking-[0.2em] text-[#f2c766] uppercase">
               {eyebrow}
             </p>
           ) : null}
           <h1 className="font-heading mt-3 max-w-3xl text-4xl font-semibold drop-shadow sm:text-6xl">{title}</h1>
-          {intro ? <div className="mt-5 max-w-2xl text-lg text-[#f7f1e5]/85">{intro}</div> : null}
+          {intro ? <div className="mt-4 max-w-xl text-base leading-relaxed text-[#f7f1e5] sm:text-lg">{intro}</div> : null}
           {children}
         </Container>
       </div>
     );
   }
   return (
-    <div className="border-b border-line bg-brand-soft">
-      <Container className="py-14 sm:py-20">
+    <div className={`border-b border-line bg-brand-soft ${variant === "compact" ? "careers-jobs-banner" : ""}`}>
+      <Container className={variant === "compact" ? "relative py-6 sm:py-9" : "py-14 sm:py-20"}>
         {eyebrow ? (
           <p className="text-sm font-semibold tracking-wide text-brand-strong uppercase">{eyebrow}</p>
         ) : null}
         <h1 className="font-heading mt-2 max-w-3xl text-4xl font-semibold sm:text-5xl">{title}</h1>
-        {intro ? <div className="mt-5 max-w-2xl text-lg text-muted">{intro}</div> : null}
+        {intro ? <div className="mt-3 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{intro}</div> : null}
         {children}
       </Container>
     </div>

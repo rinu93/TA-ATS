@@ -6,6 +6,8 @@ import { useState } from "react";
 
 import { NAV_LINKS } from "@/lib/site";
 
+import { CareersNavLink } from "./nav-link";
+
 export function MobileNav({ ctaLabel }: { ctaLabel: string }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -31,13 +33,13 @@ export function MobileNav({ ctaLabel }: { ctaLabel: string }) {
           <ul className="flex flex-col py-2">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <Link
+                <CareersNavLink
                   href={link.href}
                   onClick={close}
                   className="block rounded-md px-3 py-3 text-base font-medium hover:bg-brand-soft"
                 >
                   {link.label}
-                </Link>
+                </CareersNavLink>
               </li>
             ))}
           </ul>

@@ -18,7 +18,12 @@ export default async function AboutPage() {
   ]);
   return (
     <>
-      <PageHeader eyebrow="About us" title={company.tagline ?? `About ${company.name}`} image="/photos/banner-office.webp" />
+      <PageHeader
+        eyebrow="About us"
+        title="The people behind the trips"
+        intro={`Meet the teams that build, plan and support journeys at ${company.name}.`}
+        image="/photos/hero-planning-studio.jpg"
+      />
       <AboutSection company={company} full />
       <StatsBand company={company} />
       <PhotoMosaic
@@ -26,8 +31,8 @@ export default async function AboutPage() {
         title="Where trips begin"
         photos={[
           { src: "/photos/flatlay.webp", alt: "A travel journal, compass, map of India and photos on a desk", caption: "Every itinerary starts with a blank page and a good map." },
-          { src: "/photos/team-whiteboard.webp", alt: "A team planning a trip at a whiteboard", caption: "Product, catalog and travel experts plan side by side." },
-          { src: "/photos/culture-trek.webp", alt: "A team walking through tea gardens at sunrise", caption: "We test the trips we sell, often on our own offsites." },
+          { src: "/photos/banner-marina.webp", alt: "Fishing boats on the Chennai shore at sunrise", caption: "Chennai is home to our headquarters." },
+          { src: "/photos/hero-tea-hills.jpg", alt: "An empty trail through the tea hills", caption: "We test the trips we sell, often on our own offsites." },
         ]}
       />
       <Testimonials testimonials={testimonials} locations={locations} />
