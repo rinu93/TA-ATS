@@ -2,7 +2,6 @@ import { AlertTriangle, CalendarPlus, Clock, Link as LinkIcon, MapPin, Video } f
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { CopyButton, OutcomeForm } from "@/components/ats/scheduler-client";
 import { InterviewStatusBadge, ModeBadge } from "@/components/ats/scheduler-ui";
@@ -14,14 +13,15 @@ import { canSchedule, ROLE_LABELS } from "@/lib/ats/types";
 import { buildMessages, COMPANY } from "@/lib/scheduling/messages";
 import { addDays, durationLabel, isoWeekdayOf, rangeLabel, slotLabel, zonedParts } from "@/lib/scheduling/time";
 import { siteUrl } from "@/lib/site";
+import { NAV_FORWARD, PageReveal } from "@/components/transitions";
 
 export const metadata: Metadata = { title: "Interview" };
 
 export default function InterviewPage({ params, searchParams }: PageProps<"/ats/scheduler/interviews/[id]">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <PageReveal fallback={<PageSkeleton />}>
       <InterviewDetail params={params} searchParams={searchParams} />
-    </Suspense>
+    </PageReveal>
   );
 }
 
@@ -121,7 +121,7 @@ async function InterviewDetail({ params, searchParams }: PageProps<"/ats/schedul
         }
         description={
           <>
-            <Link href={`/ats/candidates/${iv.candidate_id}`} className="hover:text-ink hover:underline">
+            <Link href={`/ats/candidates/${iv.candidate_id}`} transitionTypes={NAV_FORWARD} className="hover:text-ink hover:underline">
               {iv.job_title}
               {iv.requisition_code ? ` · ${iv.requisition_code}` : ""}
             </Link>
@@ -335,7 +335,7 @@ async function InterviewDetail({ params, searchParams }: PageProps<"/ats/schedul
               </p>
             )}
             {iv.status !== "scheduled" && iv.status !== "awaiting_candidate" && (
-              <Link href={`/ats/candidates/${iv.candidate_id}`} className={`${buttonClass.secondary} mt-3`}>
+              <Link href={`/ats/candidates/${iv.candidate_id}`} transitionTypes={NAV_FORWARD} className={`${buttonClass.secondary} mt-3`}>
                 Open candidate
               </Link>
             )}

@@ -1,13 +1,13 @@
 import { CheckCircle2, CircleDashed } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 
 import { TatBadge, TatTrack, tatSummary } from "@/components/ats/tat";
 import { EmptyState, JobStatusBadge, PageHeader, PageSkeleton } from "@/components/ats/ui";
 import { listRequisitions } from "@/lib/ats/data";
 import { formatDate } from "@/lib/ats/format";
 import type { RequisitionTat, TatStatus } from "@/lib/ats/types";
+import { NAV_FORWARD, PageReveal } from "@/components/transitions";
 
 export const metadata: Metadata = { title: "Requisitions" };
 
@@ -20,9 +20,9 @@ export default function RequisitionsPage() {
         title="Requisitions"
         description="Every req against its Expected TAT, counted from the req open date."
       />
-      <Suspense fallback={<PageSkeleton />}>
+      <PageReveal fallback={<PageSkeleton />}>
         <Requisitions />
-      </Suspense>
+      </PageReveal>
     </>
   );
 }
@@ -89,7 +89,7 @@ function ReqRow({ req }: { req: RequisitionTat }) {
     <li className="glass grid gap-4 rounded-2xl p-4 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)_minmax(0,15rem)] lg:items-center">
       <div className="min-w-0">
         <p className="font-mono text-[11px] tracking-wider text-brand">{req.requisition_code ?? "No req code"}</p>
-        <Link href={`/ats/jobs/${req.job_id}`} className="block truncate font-semibold hover:underline">
+        <Link href={`/ats/jobs/${req.job_id}`} transitionTypes={NAV_FORWARD} className="block truncate font-semibold hover:underline">
           {req.title}
         </Link>
         <p className="truncate text-xs text-muted">

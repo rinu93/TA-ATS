@@ -1,13 +1,13 @@
 import { Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 
 import { buttonClass, EmptyState, JobStatusBadge, PageHeader, PageSkeleton } from "@/components/ats/ui";
 import { getStaff } from "@/lib/ats/auth";
 import { listJobs } from "@/lib/ats/data";
 import { ago, formatDate } from "@/lib/ats/format";
 import { canEditHiring, type JobStatus } from "@/lib/ats/types";
+import { NAV_FORWARD, PageReveal } from "@/components/transitions";
 
 export const metadata: Metadata = { title: "Jobs" };
 
@@ -19,9 +19,9 @@ const GROUPS: { title: string; statuses: JobStatus[] }[] = [
 
 export default function JobsPage() {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <PageReveal fallback={<PageSkeleton />}>
       <Jobs />
-    </Suspense>
+    </PageReveal>
   );
 }
 
@@ -67,7 +67,7 @@ async function Jobs() {
                     {rows.map((job) => (
                       <tr key={job.id} className="hover:bg-raised">
                         <td className="px-4 py-3">
-                          <Link href={`/ats/jobs/${job.id}`} className="font-medium hover:underline">
+                          <Link href={`/ats/jobs/${job.id}`} transitionTypes={NAV_FORWARD} className="font-medium hover:underline">
                             {job.title}
                           </Link>
                           <p className="text-xs text-muted">

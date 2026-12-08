@@ -2,7 +2,6 @@ import { ClipboardCheck, ExternalLink, Pencil } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { Board, type BoardCardView } from "@/components/ats/board";
 import { JobStatusControl } from "@/components/ats/job-status-control";
@@ -11,14 +10,15 @@ import { getStaff } from "@/lib/ats/auth";
 import { getBoard } from "@/lib/ats/data";
 import { daysSince, formatDate } from "@/lib/ats/format";
 import { canEditHiring } from "@/lib/ats/types";
+import { PageReveal } from "@/components/transitions";
 
 export const metadata: Metadata = { title: "Pipeline" };
 
 export default function JobPipelinePage({ params, searchParams }: PageProps<"/ats/jobs/[id]">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <PageReveal fallback={<PageSkeleton />}>
       <JobPipeline params={params} searchParams={searchParams} />
-    </Suspense>
+    </PageReveal>
   );
 }
 

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { KickoffForm, SignoffPanel } from "@/components/ats/kickoff";
 import { JobStatusBadge, PageHeader, PageSkeleton } from "@/components/ats/ui";
@@ -8,14 +7,15 @@ import { getStaff } from "@/lib/ats/auth";
 import { getKickoff } from "@/lib/ats/data";
 import { formatDate, isoToZoned } from "@/lib/ats/format";
 import { canEditHiring } from "@/lib/ats/types";
+import { PageReveal } from "@/components/transitions";
 
 export const metadata: Metadata = { title: "Kick-off & sign-off" };
 
 export default function KickoffPage({ params }: PageProps<"/ats/jobs/[id]/kickoff">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <PageReveal fallback={<PageSkeleton />}>
       <Kickoff params={params} />
-    </Suspense>
+    </PageReveal>
   );
 }
 

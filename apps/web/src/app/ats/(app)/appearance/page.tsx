@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 
 import { ThemePicker } from "@/components/ats/theme-picker";
 import { PageHeader, PageSkeleton } from "@/components/ats/ui";
 import { getStaff } from "@/lib/ats/auth";
+import { PageReveal } from "@/components/transitions";
 
 export const metadata: Metadata = { title: "Theme" };
 
@@ -14,9 +14,9 @@ export default function AppearancePage() {
         title="Your theme"
         description="Pick the trip you want behind your work. Only you see your choice."
       />
-      <Suspense fallback={<PageSkeleton />}>
+      <PageReveal fallback={<PageSkeleton />}>
         <Picker />
-      </Suspense>
+      </PageReveal>
     </>
   );
 }

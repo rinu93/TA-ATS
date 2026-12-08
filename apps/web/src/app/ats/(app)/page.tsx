@@ -1,7 +1,6 @@
 import { AlarmClock, ArrowRight, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 
 import { InterviewerHome } from "@/components/ats/interviewer-home";
 import { Card, EmptyState, PageHeader, PageSkeleton } from "@/components/ats/ui";
@@ -11,15 +10,16 @@ import { getDashboard, listRequisitions, myPendingSignoffs } from "@/lib/ats/dat
 import { getMyInterviews } from "@/lib/ats/scheduler";
 import { ago } from "@/lib/ats/format";
 import { APPLICATION_STATUS_LABELS, type ApplicationStatus } from "@/lib/ats/types";
+import { NAV_FORWARD, PageReveal } from "@/components/transitions";
 
 export const metadata: Metadata = { title: "Scorecard" };
 
 export default function DashboardPage({ searchParams }: PageProps<"/ats">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <PageReveal fallback={<PageSkeleton />}>
       <Forbidden searchParams={searchParams} />
       <Dashboard />
-    </Suspense>
+    </PageReveal>
   );
 }
 
@@ -169,7 +169,7 @@ async function Dashboard() {
               {watch.map((r) => (
                 <li key={r.job_id}>
                   <div className="mb-1 flex items-center justify-between gap-3 text-sm">
-                    <Link href={`/ats/jobs/${r.job_id}`} className="min-w-0 truncate font-medium hover:underline">
+                    <Link href={`/ats/jobs/${r.job_id}`} transitionTypes={NAV_FORWARD} className="min-w-0 truncate font-medium hover:underline">
                       <span className="mr-2 font-mono text-[11px] text-brand">{r.requisition_code}</span>
                       {r.title}
                     </Link>
@@ -197,11 +197,11 @@ async function Dashboard() {
               {data.overdue.map((o) => (
                 <li key={o.application_id} className="flex items-center justify-between gap-3 py-2.5">
                   <div className="min-w-0">
-                    <Link href={`/ats/candidates/${o.candidate_id}`} className="font-medium hover:underline">
+                    <Link href={`/ats/candidates/${o.candidate_id}`} transitionTypes={NAV_FORWARD} className="font-medium hover:underline">
                       {o.name}
                     </Link>
                     <p className="truncate text-xs text-muted">
-                      {o.stage} · <Link href={`/ats/jobs/${o.job_id}`} className="hover:underline">{o.job}</Link>
+                      {o.stage} · <Link href={`/ats/jobs/${o.job_id}`} transitionTypes={NAV_FORWARD} className="hover:underline">{o.job}</Link>
                     </p>
                   </div>
                   <span className="shrink-0 text-xs font-medium text-warning tabular-nums">
@@ -228,7 +228,7 @@ async function Dashboard() {
               {data.recent.map((e) => (
                 <li key={e.id} className="flex items-start justify-between gap-3 py-2.5 text-sm">
                   <p className="min-w-0">
-                    <Link href={`/ats/candidates/${e.candidate_id}`} className="font-medium hover:underline">
+                    <Link href={`/ats/candidates/${e.candidate_id}`} transitionTypes={NAV_FORWARD} className="font-medium hover:underline">
                       {e.name}
                     </Link>{" "}
                     <span className="text-muted">{e.is_new ? "applied" : describeEvent(e.status, e.to_stage)}</span>{" "}

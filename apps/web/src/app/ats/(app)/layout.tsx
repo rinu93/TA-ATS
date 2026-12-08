@@ -19,7 +19,9 @@ export default async function AtsAppLayout({ children }: LayoutProps<"/ats">) {
       <Suspense fallback={null}>
         <Wallpaper />
       </Suspense>
-      <aside className="glass flex shrink-0 items-center gap-4 rounded-2xl px-3 py-2 md:sticky md:top-5 md:h-[calc(100vh-2.5rem)] md:w-60 md:flex-col md:items-stretch md:px-3 md:py-5">
+      <aside
+        style={{ viewTransitionName: "ats-nav" }}
+        className="glass flex shrink-0 items-center gap-4 rounded-2xl px-3 py-2 md:sticky md:top-5 md:h-[calc(100vh-2.5rem)] md:w-60 md:flex-col md:items-stretch md:px-3 md:py-5">
         <Link href="/ats" className="flex items-center gap-2.5 px-2 font-semibold">
           <span
             aria-hidden

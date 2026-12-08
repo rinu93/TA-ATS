@@ -8,6 +8,7 @@ import {
   formatSalary,
 } from "@/lib/careers/format";
 import type { CareersJob } from "@/lib/careers/types";
+import { NAV_FORWARD, SharedText } from "@/components/transitions";
 
 export function JobMeta({ job, showSalary = true }: { job: CareersJob; showSalary?: boolean }) {
   const salary = showSalary ? formatSalary(job) : null;
@@ -40,6 +41,8 @@ export function JobCard({ job }: { job: CareersJob }) {
     <li>
       <Link
         href={`/jobs/${job.slug}`}
+        prefetch
+        transitionTypes={NAV_FORWARD}
         className="glass-card glass-hover group flex items-center gap-6 rounded-2xl p-6"
       >
         <div className="min-w-0 flex-1">
@@ -48,7 +51,9 @@ export function JobCard({ job }: { job: CareersJob }) {
               {job.department.name}
             </p>
           ) : null}
-          <h3 className="mt-1 text-lg font-semibold group-hover:text-brand-strong">{job.title}</h3>
+          <SharedText name={`job-title-${job.slug}`}>
+            <h3 className="mt-1 text-lg font-semibold text-balance group-hover:text-brand-strong">{job.title}</h3>
+          </SharedText>
           <div className="mt-3">
             <JobMeta job={job} />
           </div>

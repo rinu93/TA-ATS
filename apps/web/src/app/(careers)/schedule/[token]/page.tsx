@@ -7,6 +7,7 @@ import { OtherTimesForm, SlotPicker } from "@/components/careers/self-schedule";
 import { COMPANY } from "@/lib/scheduling/messages";
 import { getSelfSchedule, type SelfSchedule } from "@/lib/scheduling/self-schedule";
 import { durationLabel, rangeLabel, slotLabel } from "@/lib/scheduling/time";
+import { PageTransition } from "@/components/transitions";
 
 export const metadata: Metadata = {
   title: "Your interview",
@@ -16,11 +17,13 @@ export const metadata: Metadata = {
 
 export default function SchedulePage({ params }: PageProps<"/schedule/[token]">) {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-surface" />}>
-        <Schedule params={params} />
-      </Suspense>
-    </div>
+    <PageTransition>
+      <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+        <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-surface" />}>
+          <Schedule params={params} />
+        </Suspense>
+      </div>
+    </PageTransition>
   );
 }
 

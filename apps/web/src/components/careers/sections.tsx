@@ -119,6 +119,9 @@ export function Hero({ company, openRoles }: { company: CompanyProfile; openRole
             <img
               src={company.hero_image_url}
               alt=""
+              width={960}
+              height={1200}
+              fetchPriority="high"
               className="aspect-[4/5] w-full rounded-3xl object-cover shadow-2xl ring-1 ring-brand/30"
             />
             <div className="glass-card anim-fly absolute -left-6 top-10 hidden rounded-2xl px-4 py-3 sm:block">

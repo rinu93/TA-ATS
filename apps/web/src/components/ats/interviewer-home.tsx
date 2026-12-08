@@ -7,6 +7,7 @@ import { dayLabel, rangeLabel, slotLabel, zonedParts } from "@/lib/scheduling/ti
 
 import { InterviewStatusBadge, ModeBadge } from "./scheduler-ui";
 import { buttonClass, Card, EmptyState, PageHeader } from "./ui";
+import { NAV_FORWARD } from "@/components/transitions";
 
 /**
  * Home for interviewers: the panels they sit on, interviews to wrap up and
@@ -90,7 +91,7 @@ export function InterviewerHome({ me, firstName, data }: { me: string; firstName
                       </span>
                       <span className="block truncate text-xs text-muted">{i.starts_at ? slotLabel(i.starts_at, tz) : ""}</span>
                     </span>
-                    <Link href={`/ats/scheduler/interviews/${i.id}`} className={buttonClass.primary}>
+                    <Link href={`/ats/scheduler/interviews/${i.id}`} transitionTypes={NAV_FORWARD} className={buttonClass.primary}>
                       <CheckCircle2 aria-hidden className="size-4" /> Mark done
                     </Link>
                   </li>
@@ -140,7 +141,7 @@ function UpcomingRow({ interview: i, me, tz, away }: { interview: Interview; me:
         {i.starts_at && i.ends_at ? rangeLabel(i.starts_at, i.ends_at, tz) : "Time not set"}
       </span>
       <span className="mt-1 block min-w-0 flex-1 sm:mt-0">
-        <Link href={`/ats/scheduler/interviews/${i.id}`} className="block truncate font-medium hover:underline">
+        <Link href={`/ats/scheduler/interviews/${i.id}`} transitionTypes={NAV_FORWARD} className="block truncate font-medium hover:underline">
           {i.candidate_name} · {i.stage_name}
         </Link>
         <span className="block truncate text-xs text-muted">
@@ -160,7 +161,7 @@ function UpcomingRow({ interview: i, me, tz, away }: { interview: Interview; me:
           {others.length > 0 && <span className="text-muted">With {others.join(", ")}</span>}
         </span>
         <span className="mt-2 flex flex-wrap gap-2">
-          <Link href={`/ats/candidates/${i.candidate_id}`} className={buttonClass.ghost}>
+          <Link href={`/ats/candidates/${i.candidate_id}`} transitionTypes={NAV_FORWARD} className={buttonClass.ghost}>
             <UserRound aria-hidden className="size-4" /> Profile & CV
           </Link>
           {i.starts_at && (

@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { JobForm } from "@/components/ats/job-form";
 import { PageHeader, PageSkeleton } from "@/components/ats/ui";
 import { requireRole } from "@/lib/ats/auth";
 import { getJobForEdit, getJobFormOptions } from "@/lib/ats/data";
+import { PageReveal } from "@/components/transitions";
 
 export const metadata: Metadata = { title: "Edit job" };
 
 export default function EditJobPage({ params }: PageProps<"/ats/jobs/[id]/edit">) {
   return (
     <div className="max-w-4xl">
-      <Suspense fallback={<PageSkeleton />}>
+      <PageReveal fallback={<PageSkeleton />}>
         <EditJob params={params} />
-      </Suspense>
+      </PageReveal>
     </div>
   );
 }

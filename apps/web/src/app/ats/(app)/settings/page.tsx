@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 
 import {
   ActiveToggle,
@@ -18,6 +17,7 @@ import { RoomForm, SchedulingRulesForm } from "@/components/ats/scheduler-client
 import { getSettings, type Settings } from "@/lib/ats/data";
 import { ROLE_LABELS, type Staff } from "@/lib/ats/types";
 import { STANDARD_FIELD_DEFAULTS } from "@/lib/careers/types";
+import { PageReveal } from "@/components/transitions";
 
 export const metadata: Metadata = { title: "Settings" };
 
@@ -35,9 +35,9 @@ export default function SettingsPage({ searchParams }: PageProps<"/ats/settings"
   return (
     <>
       <PageHeader title="Settings" description="How hiring works here: stages, fields, forms and who can do what." />
-      <Suspense fallback={<PageSkeleton />}>
+      <PageReveal fallback={<PageSkeleton />}>
         <SettingsContent searchParams={searchParams} />
-      </Suspense>
+      </PageReveal>
     </>
   );
 }

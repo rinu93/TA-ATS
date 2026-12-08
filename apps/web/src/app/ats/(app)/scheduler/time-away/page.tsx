@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 
 import { RemoveTimeAwayButton, TimeAwayForm } from "@/components/ats/scheduler-client";
 import { Card, EmptyState, PageHeader, PageSkeleton } from "@/components/ats/ui";
@@ -7,6 +6,7 @@ import { getStaff } from "@/lib/ats/auth";
 import { getSchedulingSetup, listTimeAway } from "@/lib/ats/scheduler";
 import { canSchedule, type TimeAway } from "@/lib/ats/types";
 import { slotLabel, zonedParts } from "@/lib/scheduling/time";
+import { PageReveal } from "@/components/transitions";
 
 export const metadata: Metadata = { title: "Time away" };
 
@@ -18,9 +18,9 @@ export default function TimeAwayPage() {
         title="Time away"
         description="Leave, travel or focus time. Slot suggestions skip it, and booked interviews that overlap show as clashes."
       />
-      <Suspense fallback={<PageSkeleton />}>
+      <PageReveal fallback={<PageSkeleton />}>
         <TimeAwayContent />
-      </Suspense>
+      </PageReveal>
     </>
   );
 }

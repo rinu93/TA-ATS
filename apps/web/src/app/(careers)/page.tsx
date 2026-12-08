@@ -23,6 +23,7 @@ import {
   getTestimonials,
 } from "@/lib/careers/data";
 import type { SiteSection } from "@/lib/careers/types";
+import { PageTransition } from "@/components/transitions";
 
 export default async function CareersHome() {
   const [company, values, perks, testimonials, locations, jobs] = await Promise.all([
@@ -51,15 +52,17 @@ export default async function CareersHome() {
   };
 
   return (
-    <>
-      <Hero company={company} openRoles={jobs.length} />
-      {config.sections.map((key) => (
-        <Fragment key={key}>
-          {key === "jobs" ? <JourneyCta company={company} /> : null}
-          {key === "process" ? <TravelModes /> : null}
-          {sections[key]}
-        </Fragment>
-      ))}
-    </>
+    <PageTransition>
+      <>
+        <Hero company={company} openRoles={jobs.length} />
+        {config.sections.map((key) => (
+          <Fragment key={key}>
+            {key === "jobs" ? <JourneyCta company={company} /> : null}
+            {key === "process" ? <TravelModes /> : null}
+            {sections[key]}
+          </Fragment>
+        ))}
+      </>
+    </PageTransition>
   );
 }

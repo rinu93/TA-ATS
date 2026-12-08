@@ -1,11 +1,11 @@
 import { Search } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 
 import { ApplicationStatusBadge, EmptyState, inputClass, PageHeader, PageSkeleton, StageDot } from "@/components/ats/ui";
 import { listCandidates } from "@/lib/ats/data";
 import { ago } from "@/lib/ats/format";
+import { NAV_FORWARD, PageReveal } from "@/components/transitions";
 
 export const metadata: Metadata = { title: "Candidates" };
 
@@ -13,9 +13,9 @@ export default function CandidatesPage({ searchParams }: PageProps<"/ats/candida
   return (
     <>
       <PageHeader title="Candidates" description="Everyone who has applied, newest first." />
-      <Suspense fallback={<PageSkeleton />}>
+      <PageReveal fallback={<PageSkeleton />}>
         <Candidates searchParams={searchParams} />
-      </Suspense>
+      </PageReveal>
     </>
   );
 }
@@ -51,7 +51,7 @@ async function Candidates({ searchParams }: Pick<PageProps<"/ats/candidates">, "
               {candidates.map((c) => (
                 <tr key={c.id} className="align-top hover:bg-raised">
                   <td className="px-4 py-3">
-                    <Link href={`/ats/candidates/${c.id}`} className="font-medium hover:underline">
+                    <Link href={`/ats/candidates/${c.id}`} transitionTypes={NAV_FORWARD} className="font-medium hover:underline">
                       {c.name}
                     </Link>
                     <p className="text-xs text-muted">

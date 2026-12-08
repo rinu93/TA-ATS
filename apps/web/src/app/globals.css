@@ -278,16 +278,126 @@ a:hover .logo-mark {
   }
 }
 
-/* Page transition: every careers page rises in. */
-.page-enter {
-  animation: page-enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+/* Web interface guidelines: balanced headings, and no double-tap zoom delay
+   on touch screens. Kept in the base layer so utilities still win. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  a,
+  button,
+  input,
+  label,
+  select,
+  summary,
+  textarea {
+    touch-action: manipulation;
+  }
 }
-@keyframes page-enter {
+
+/*
+ * View transitions between pages (React <ViewTransition>, see
+ * components/transitions.tsx). Going deeper slides left, going back slides
+ * right, anything else crossfades; skeletons slide down as content rises.
+ */
+:root {
+  --vt-exit: 150ms;
+  --vt-enter: 210ms;
+  --vt-move: 400ms;
+}
+@keyframes vt-fade {
   from {
     opacity: 0;
-    transform: translateY(14px);
-    filter: blur(4px);
   }
+}
+@keyframes vt-slide {
+  from {
+    translate: var(--vt-offset);
+  }
+}
+@keyframes vt-slide-y {
+  from {
+    transform: translateY(12px);
+  }
+}
+::view-transition-old(.fade-out) {
+  animation: var(--vt-exit) ease-in both vt-fade reverse;
+}
+::view-transition-new(.fade-in) {
+  animation: var(--vt-enter) ease-out var(--vt-exit) both vt-fade;
+}
+::view-transition-old(.nav-forward) {
+  --vt-offset: -60px;
+  animation:
+    var(--vt-exit) ease-in both vt-fade reverse,
+    var(--vt-move) ease-in-out both vt-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --vt-offset: 60px;
+  animation:
+    var(--vt-enter) ease-out var(--vt-exit) both vt-fade,
+    var(--vt-move) ease-in-out both vt-slide;
+}
+::view-transition-old(.nav-back) {
+  --vt-offset: 60px;
+  animation:
+    var(--vt-exit) ease-in both vt-fade reverse,
+    var(--vt-move) ease-in-out both vt-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --vt-offset: -60px;
+  animation:
+    var(--vt-enter) ease-out var(--vt-exit) both vt-fade,
+    var(--vt-move) ease-in-out both vt-slide;
+}
+::view-transition-old(.slide-down) {
+  animation:
+    var(--vt-exit) ease-out both vt-fade reverse,
+    var(--vt-exit) ease-out both vt-slide-y reverse;
+}
+::view-transition-new(.slide-up) {
+  animation:
+    var(--vt-enter) ease-in var(--vt-exit) both vt-fade,
+    var(--vt-move) cubic-bezier(0.2, 0.7, 0.2, 1) both vt-slide-y;
+}
+/* A heading that grows from a list row into the page title, kept sharp. */
+::view-transition-group(.text-morph) {
+  animation-duration: var(--vt-move);
+}
+::view-transition-old(.text-morph) {
+  display: none;
+}
+::view-transition-new(.text-morph) {
+  animation: none;
+  object-fit: none;
+  object-position: left top;
+}
+/* Headers and the ATS sidebar stay put while pages move under them. They
+   use backdrop blur, so the old snapshot is hidden to avoid a flash. */
+::view-transition-group(site-header),
+::view-transition-group(ats-nav) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header),
+::view-transition-old(ats-nav) {
+  display: none;
+}
+::view-transition-new(site-header),
+::view-transition-new(ats-nav) {
+  animation: none;
+}
+/* Keep everything outside the moving page live and clickable. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
 }
 
 /* Scroll reveal, driven by CSS scroll timelines where supported. */
@@ -329,6 +439,12 @@ a:hover .logo-mark {
     scroll-behavior: auto !important;
     transition: none !important;
     animation: none !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }
 

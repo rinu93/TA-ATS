@@ -26,7 +26,9 @@ export function Logo({ company }: { company: CompanyProfile }) {
 
 export function SiteHeader({ company }: { company: CompanyProfile }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-paper/55 shadow-[0_10px_30px_-20px_rgb(0_0_0/0.7)] backdrop-blur-xl backdrop-saturate-150">
+    <header
+      style={{ viewTransitionName: "site-header" }}
+      className="sticky top-0 z-40 border-b border-white/10 bg-paper/55 shadow-[0_10px_30px_-20px_rgb(0_0_0/0.7)] backdrop-blur-xl backdrop-saturate-150">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Logo company={company} />
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">

@@ -5,6 +5,7 @@ import { JobBoard } from "@/components/careers/job-board";
 import { JobList } from "@/components/careers/jobs";
 import { Container, PageHeader } from "@/components/careers/primitives";
 import { getCompany, getDepartments, getJobs, getLocations } from "@/lib/careers/data";
+import { PageTransition } from "@/components/transitions";
 
 export async function generateMetadata(): Promise<Metadata> {
   "use cache";
@@ -23,20 +24,22 @@ export default async function JobsPage() {
     getLocations(),
   ]);
   return (
-    <>
-      <PageHeader
-        eyebrow="Careers"
-        title={company.site_config.jobs_heading}
-        image="/photos/banner-airport.webp"
-        intro={`${jobs.length} open ${jobs.length === 1 ? "role" : "roles"} across ${company.name}. Don't see the perfect fit? New roles open often, so check back soon.`}
-      />
-      <Container className="py-12">
-        {/* Filters read the URL, so they render at request time. The static
-            fallback lists every job, so the page is useful before JS loads. */}
-        <Suspense fallback={<JobList jobs={jobs} />}>
-          <JobBoard jobs={jobs} departments={departments} locations={locations} />
-        </Suspense>
-      </Container>
-    </>
+    <PageTransition>
+      <>
+        <PageHeader
+          eyebrow="Careers"
+          title={company.site_config.jobs_heading}
+          image="/photos/banner-airport.webp"
+          intro={`${jobs.length} open ${jobs.length === 1 ? "role" : "roles"} across ${company.name}. Don't see the perfect fit? New roles open often, so check back soon.`}
+        />
+        <Container className="py-12">
+          {/* Filters read the URL, so they render at request time. The static
+              fallback lists every job, so the page is useful before JS loads. */}
+          <Suspense fallback={<JobList jobs={jobs} />}>
+            <JobBoard jobs={jobs} departments={departments} locations={locations} />
+          </Suspense>
+        </Container>
+      </>
+    </PageTransition>
   );
 }

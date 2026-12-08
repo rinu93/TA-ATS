@@ -2,7 +2,6 @@ import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { ApplyForm } from "@/components/careers/apply-form";
 import { JobMeta } from "@/components/careers/jobs";
@@ -16,6 +15,7 @@ import {
 } from "@/lib/careers/format";
 import type { CareersJob, CompanyProfile } from "@/lib/careers/types";
 import { siteUrl } from "@/lib/site";
+import { NAV_BACK, PageTransition, Reveal, SharedText } from "@/components/transitions";
 
 export async function generateMetadata({ params }: PageProps<"/jobs/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -32,9 +32,11 @@ export async function generateMetadata({ params }: PageProps<"/jobs/[slug]">): P
 
 export default function JobPage({ params }: PageProps<"/jobs/[slug]">) {
   return (
-    <Suspense fallback={<JobSkeleton />}>
-      <JobDetail params={params} />
-    </Suspense>
+    <PageTransition>
+      <Reveal fallback={<JobSkeleton />}>
+        <JobDetail params={params} />
+      </Reveal>
+    </PageTransition>
   );
 }
 
@@ -113,10 +115,14 @@ async function JobDetail({ params }: Pick<PageProps<"/jobs/[slug]">, "params">) 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <div className="relative isolate overflow-hidden border-b border-line bg-[#05070c]">
         {/* eslint-disable-next-line @next/next/no-img-element -- content-managed photo */}
-        <img src={photo} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img src={photo} alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/70 to-black/20" />
         <Container className="py-14 sm:py-20">
-          <Link href="/jobs" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-strong">
+          <Link
+            href="/jobs"
+            transitionTypes={NAV_BACK}
+            className="inline-flex items-center gap-1 text-sm font-semibold text-brand-strong"
+          >
             <ArrowLeft aria-hidden className="size-4" /> All roles
           </Link>
           {job.department ? (
@@ -124,7 +130,9 @@ async function JobDetail({ params }: Pick<PageProps<"/jobs/[slug]">, "params">) 
               {job.department.name}
             </p>
           ) : null}
-          <h1 className="font-heading mt-2 max-w-3xl text-4xl font-semibold sm:text-5xl">{job.title}</h1>
+          <SharedText name={`job-title-${job.slug}`}>
+            <h1 className="font-heading mt-2 max-w-3xl text-4xl font-semibold text-balance sm:text-5xl">{job.title}</h1>
+          </SharedText>
           <div className="mt-5">
             <JobMeta job={job} />
           </div>

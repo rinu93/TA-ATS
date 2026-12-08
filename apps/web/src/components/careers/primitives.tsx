@@ -137,7 +137,7 @@ export function PageHeader({
     return (
       <div className="relative isolate overflow-hidden border-b border-line bg-[#05070c]">
         {/* eslint-disable-next-line @next/next/no-img-element -- local wallpaper */}
-        <img src={image} alt="" className="ken-burns absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img src={image} alt="" fetchPriority="high" className="ken-burns absolute inset-0 -z-20 h-full w-full object-cover" />
         <div
           aria-hidden
           className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/60 to-black/10"

@@ -2,7 +2,6 @@ import { FileText, Link as LinkIcon, UserRound, Mail, MapPin, Phone } from "luci
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 
 import { ApplicationActions, DeleteNoteButton, NoteForm } from "@/components/ats/application-actions";
 import { ApplicationStatusBadge, buttonClass, Card, Initials, PageSkeleton, StageDot } from "@/components/ats/ui";
@@ -13,14 +12,15 @@ import { InterviewStatusBadge, ModeBadge } from "@/components/ats/scheduler-ui";
 import { slotLabel } from "@/lib/scheduling/time";
 import { ago, daysSince, displayValue, formatDate, formatDateTime } from "@/lib/ats/format";
 import { APPLICATION_STATUS_LABELS, canEditHiring, canSchedule, type Interview, type ApplicationDetail, type HistoryEvent } from "@/lib/ats/types";
+import { NAV_BACK, NAV_FORWARD, PageReveal } from "@/components/transitions";
 
 export const metadata: Metadata = { title: "Candidate" };
 
 export default function CandidatePage({ params }: PageProps<"/ats/candidates/[id]">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <PageReveal fallback={<PageSkeleton />}>
       <Candidate params={params} />
-    </Suspense>
+    </PageReveal>
   );
 }
 
@@ -42,7 +42,7 @@ async function Candidate({ params }: Pick<PageProps<"/ats/candidates/[id]">, "pa
 
   return (
     <>
-      <Link href="/ats/candidates" className="mb-2 inline-block text-sm text-muted hover:text-ink">
+      <Link href="/ats/candidates" transitionTypes={NAV_BACK} className="mb-2 inline-block text-sm text-muted hover:text-ink">
         ← Candidates
       </Link>
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
@@ -130,7 +130,7 @@ function ApplicationCard({
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-line p-4">
         <div>
           <h2 id={`app-${app.id}`} className="text-lg font-semibold">
-            <Link href={`/ats/jobs/${app.job.id}`} className="hover:underline">{app.job.title}</Link>
+            <Link href={`/ats/jobs/${app.job.id}`} transitionTypes={NAV_FORWARD} className="hover:underline">{app.job.title}</Link>
           </h2>
           <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted">
             <span className="flex items-center gap-1.5 text-ink">

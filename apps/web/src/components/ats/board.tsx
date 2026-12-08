@@ -24,6 +24,7 @@ import {
 } from "@/lib/ats/types";
 
 import { buttonClass, cx, inputClass, StageDot } from "./ui";
+import { NAV_FORWARD } from "@/components/transitions";
 
 export type BoardCardView = BoardCard & { days_in_stage: number; overdue: boolean; applied_label: string };
 
@@ -213,7 +214,7 @@ function CardItem({
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <Link href={`/ats/candidates/${card.candidate_id}`} className="font-medium hover:underline">
+          <Link href={`/ats/candidates/${card.candidate_id}`} transitionTypes={NAV_FORWARD} className="font-medium hover:underline">
             {card.name}
           </Link>
           <p className="truncate text-xs text-muted">{card.location ?? card.email}</p>

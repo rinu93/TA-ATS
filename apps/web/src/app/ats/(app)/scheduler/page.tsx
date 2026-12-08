@@ -1,7 +1,6 @@
 import { AlertTriangle, CalendarOff, ChevronLeft, ChevronRight, Plane } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 
 import { ApplyFixButton } from "@/components/ats/scheduler-client";
 import { DayTimeline, InterviewStatusBadge, LoadBar, ModeBadge } from "@/components/ats/scheduler-ui";
@@ -10,14 +9,15 @@ import { getStaff } from "@/lib/ats/auth";
 import { getSchedulerHome } from "@/lib/ats/scheduler";
 import { canSchedule, QUEUE_STATE_LABELS, type QueueRow, type QueueState } from "@/lib/ats/types";
 import { addDays, dayLabel, daysUntil, rangeLabel, slotLabel, zonedParts } from "@/lib/scheduling/time";
+import { NAV_FORWARD, PageReveal } from "@/components/transitions";
 
 export const metadata: Metadata = { title: "Scheduler" };
 
 export default function SchedulerPage({ searchParams }: PageProps<"/ats/scheduler">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <PageReveal fallback={<PageSkeleton />}>
       <Scheduler searchParams={searchParams} />
-    </Suspense>
+    </PageReveal>
   );
 }
 
@@ -214,11 +214,11 @@ async function Scheduler({ searchParams }: Pick<PageProps<"/ats/scheduler">, "se
                       {c.kind === "panel_clash" ? (
                         <>
                           <b>{c.person}</b> is on two panels at {slotLabel(c.starts_at, tz)}:{" "}
-                          <Link href={`/ats/scheduler/interviews/${c.interview_id}`} className="underline">
+                          <Link href={`/ats/scheduler/interviews/${c.interview_id}`} transitionTypes={NAV_FORWARD} className="underline">
                             {c.interview?.candidate_name}
                           </Link>{" "}
                           and{" "}
-                          <Link href={`/ats/scheduler/interviews/${c.other_interview_id}`} className="underline">
+                          <Link href={`/ats/scheduler/interviews/${c.other_interview_id}`} transitionTypes={NAV_FORWARD} className="underline">
                             {c.other?.candidate_name}
                           </Link>
                           .
@@ -226,7 +226,7 @@ async function Scheduler({ searchParams }: Pick<PageProps<"/ats/scheduler">, "se
                       ) : (
                         <>
                           <b>{c.person}</b> is away ({c.reason ?? "time away"}) during{" "}
-                          <Link href={`/ats/scheduler/interviews/${c.interview_id}`} className="underline">
+                          <Link href={`/ats/scheduler/interviews/${c.interview_id}`} transitionTypes={NAV_FORWARD} className="underline">
                             {c.interview?.candidate_name}&apos;s {c.interview?.stage_name}
                           </Link>{" "}
                           at {slotLabel(c.starts_at, tz)}.
@@ -244,7 +244,7 @@ async function Scheduler({ searchParams }: Pick<PageProps<"/ats/scheduler">, "se
                             <ApplyFixButton interviewId={move.id} startsAt={c.fix.starts_at} />
                           </>
                         ) : (
-                          <Link href={`/ats/scheduler/interviews/${move.id}`} className={buttonClass.secondary}>
+                          <Link href={`/ats/scheduler/interviews/${move.id}`} transitionTypes={NAV_FORWARD} className={buttonClass.secondary}>
                             Find another time
                           </Link>
                         )}
@@ -288,7 +288,7 @@ async function Scheduler({ searchParams }: Pick<PageProps<"/ats/scheduler">, "se
             <ul className="space-y-2">
               {home.mine.map((i) => (
                 <li key={i.id}>
-                  <Link href={`/ats/scheduler/interviews/${i.id}`} className="flex items-center justify-between gap-3 rounded-lg p-2 text-sm hover:bg-raised">
+                  <Link href={`/ats/scheduler/interviews/${i.id}`} transitionTypes={NAV_FORWARD} className="flex items-center justify-between gap-3 rounded-lg p-2 text-sm hover:bg-raised">
                     <span className="min-w-0">
                       <span className="block truncate font-medium">
                         {i.candidate_name} · {i.stage_name}
@@ -347,7 +347,7 @@ function QueueItem({ q, scheduler }: { q: QueueRow; scheduler: boolean }) {
         <Initials name={name} className="size-8" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">
-            <Link href={`/ats/candidates/${q.candidate_id}`} className="hover:underline">
+            <Link href={`/ats/candidates/${q.candidate_id}`} transitionTypes={NAV_FORWARD} className="hover:underline">
               {name}
             </Link>{" "}
             · {q.stage_name}

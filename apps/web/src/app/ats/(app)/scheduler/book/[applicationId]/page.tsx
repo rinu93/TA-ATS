@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { Suspense } from "react";
 
 import { Planner, type PanelPick } from "@/components/ats/scheduler-planner";
 import { Badge, Card, PageHeader, PageSkeleton } from "@/components/ats/ui";
@@ -10,14 +9,15 @@ import type { InterviewMode } from "@/lib/ats/types";
 import { COMPANY } from "@/lib/scheduling/messages";
 import { siteUrl } from "@/lib/site";
 import { addDays, dayLabel, isoWeekdayOf, zonedParts } from "@/lib/scheduling/time";
+import { PageReveal } from "@/components/transitions";
 
 export const metadata: Metadata = { title: "Schedule interview" };
 
 export default function BookPage({ params, searchParams }: PageProps<"/ats/scheduler/book/[applicationId]">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <PageReveal fallback={<PageSkeleton />}>
       <Book params={params} searchParams={searchParams} />
-    </Suspense>
+    </PageReveal>
   );
 }
 
