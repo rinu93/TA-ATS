@@ -15,7 +15,9 @@ export function CareersNavigationMotion() {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motionPreference.matches) return;
 
-    const page = document.querySelector("#main [data-careers-route]");
+    // Cache Components can keep prior routes mounted but hidden.
+    const page = [...document.querySelectorAll("#main [data-careers-route]")]
+      .find((route) => route.getClientRects().length > 0);
     if (!page?.animate) return;
 
     let offset = "translateY(6px)";
